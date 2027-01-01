@@ -1,0 +1,23 @@
+{
+  "name": "UniEase",
+  "short_name": "UniEase",
+  "lang": "vi",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff9eb",
+  "theme_color": "#fff9eb",
+  "icons": [
+    {
+      "src": "./icon192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "./icon512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

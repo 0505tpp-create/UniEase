@@ -1,0 +1,2638 @@
+<!DOCTYPE html><html data-pack67="tangkali.html"><head><meta http-equiv="Content-Security-Policy" content="connect-src data: blob:; script-src 'unsafe-inline'; worker-src blob:; img-src 'self' data: blob:; style-src 'unsafe-inline' 'self'; font-src data: 'self'; form-action 'none'">
+
+
+
+<meta charset="utf-8"><meta name="download_date" content="2026-12-22T14:46:53.216Z"/>
+  
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07192f">
+  <meta name="description" content="Cong cu ho tro phan tang va xu tri tang kali mau theo huong dan Bo Y te Viet Nam.">
+  <title>Xử trí tăng kali máu</title>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Xử trí tăng kali máu">
+  <style>
+    :root{
+      --navy:#07192f;--navy2:#0b2748;--blue:#1167b1;--cyan:#12b8c4;
+      --ink:#10223a;--muted:#607086;--line:#dbe4ed;--soft:#f4f7fa;
+      --red:#d62828;--red2:#a8171d;--redsoft:#fff0f1;--orange:#ed7c21;
+      --green:#0c8c63;--greensoft:#ebfaf4;--yellow:#b56a00;--yellowsoft:#fff7e6;
+      --shadow:0 16px 45px rgba(7,25,47,.12);--r:20px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    @media(pointer:coarse){html{scroll-behavior:auto}}
+    body{
+      margin:0;color:var(--ink);line-height:1.48;overflow-x:hidden;
+      font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+      min-height:100vh;min-height:100dvh;
+      background-color:#EEF4FF;
+      background-image:
+        linear-gradient(rgba(37,99,235,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,.06) 1px, transparent 1px),
+        radial-gradient(circle at 12% 8%, rgba(37,99,235,.16), transparent 42%),
+        radial-gradient(circle at 92% 0%, rgba(14,165,233,.18), transparent 46%),
+        linear-gradient(160deg,#EEF4FF 0%,#E7EEFC 45%,#DCEBFF 100%);
+      background-size:42px 42px,42px 42px,auto,auto,auto;
+      background-attachment:fixed;
+      overscroll-behavior-y:contain;
+    }
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .hidden{display:none!important}
+    button,a,.chk label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+    /* PULL TO REFRESH */
+    .ptr-indicator{position:fixed;top:0;left:50%;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.18);display:flex;align-items:center;justify-content:center;z-index:400;opacity:0;pointer-events:none;transform:translate(-50%,-60px)}
+    .ptr-indicator.visible{opacity:1}
+    .ptr-indicator.animate{transition:transform .2s ease,opacity .2s ease}
+    .ptr-spinner{width:20px;height:20px;border:2.5px solid var(--line);border-top-color:var(--cyan);border-radius:50%}
+    .ptr-spinner.spin{animation:ptrSpin .7s linear infinite}
+    @keyframes ptrSpin{to{transform:rotate(360deg)}}
+
+    /* HEADER */
+    .hub-header-wrap{max-width:1180px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 0;width:100%}
+    .app-header{
+      background:linear-gradient(135deg,var(--navy),#0b355d 62%,#0b6875);
+      color:#fff;padding:16px 18px;border-radius:14px;width:100%;
+      display:flex;align-items:center;gap:14px;position:relative;
+      box-shadow:0 2px 8px rgba(0,0,0,.18);flex-wrap:nowrap;min-width:0;overflow:hidden;
+    }
+    .app-header:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;right:-92px;top:-104px;background:rgba(35,220,215,.10);border:32px solid rgba(255,255,255,.045);pointer-events:none}
+    .back-btn{background:none;border:none;padding:0 2px;margin:0;color:rgba(255,255,255,.78);font-size:22px;line-height:1;font-weight:300;flex-shrink:0;align-self:center}
+    .back-btn:hover{color:#fff}
+    .app-header .icon{flex-shrink:0;width:44px;height:44px;position:relative;z-index:1}
+    .app-header .icon img{width:100%;height:100%;object-fit:cover;border-radius:22%;display:block}
+    .app-header .header-text{flex:1;min-width:0;padding-right:96px;position:relative;z-index:1}
+    .app-header h1{font-size:clamp(.95rem,3vw,1.3rem);font-weight:800;letter-spacing:.2px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+    .app-header .header-sub1{font-size:clamp(.7rem,2vw,.8rem);opacity:.85;margin:3px 0 0}
+    .auth-btn{position:absolute;top:14px;right:18px;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:#fff;opacity:.85;text-decoration:none;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:none;font-family:inherit;max-width:150px;overflow:hidden;white-space:nowrap}
+    .auth-btn:hover{opacity:1;background:rgba(255,255,255,.18)}
+    .auth-btn.logged-in{padding:3px 10px 3px 3px}
+    .auth-btn .avatar{width:20px;height:20px;border-radius:50%;display:block;flex-shrink:0}
+
+    /* SUMMARY BAR */
+    .summary-wrap{position:sticky;top:0;z-index:38;padding:8px 16px 0;max-width:1180px;margin:0 auto;pointer-events:none}
+    .summary-bar{
+      pointer-events:auto;display:none;align-items:center;gap:10px;
+      background:rgba(255,255,255,.93);backdrop-filter:blur(14px);
+      border:1px solid var(--line);border-left:5px solid var(--muted);
+      border-radius:13px;padding:9px 12px;box-shadow:0 8px 22px rgba(7,25,47,.13);
+      animation:slideDown .28s cubic-bezier(.2,.8,.2,1);
+    }
+    .summary-bar.show{display:flex}
+    @keyframes slideDown{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:none}}
+    .summary-k{font-weight:950;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .summary-k small{font-weight:700;font-size:10.5px;color:var(--muted);display:block;letter-spacing:.04em}
+    .summary-sep{width:1px;align-self:stretch;background:var(--line);flex:none}
+    .summary-mid{flex:1;min-width:0}
+    .summary-tier{font-size:12.5px;font-weight:900;letter-spacing:.03em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .summary-flags{font-size:11px;color:var(--muted);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .summary-go{flex:none;border:0;border-radius:10px;background:var(--navy);color:#fff;font-size:11.5px;font-weight:850;padding:8px 11px}
+    .summary-reset{flex:none;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:10px;font-size:11.5px;font-weight:800;padding:8px 10px}
+    .summary-bar.t0{border-left-color:#64748b}.summary-bar.t1{border-left-color:var(--yellow)}
+    .summary-bar.t2{border-left-color:var(--orange)}.summary-bar.t3{border-left-color:#e04a1d}
+    .summary-bar.t4{border-left-color:var(--red)}
+    .summary-bar.t0 .summary-tier{color:#475569}.summary-bar.t1 .summary-tier{color:var(--yellow)}
+    .summary-bar.t2 .summary-tier{color:#c2600a}.summary-bar.t3 .summary-tier{color:#c33c12}
+    .summary-bar.t4 .summary-tier{color:var(--red2)}
+
+    /* LAYOUT */
+    .shell{max-width:1180px;margin:auto;padding:14px 16px 90px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px}
+    .side{position:sticky;top:70px;align-self:start}
+    .side-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:9px;box-shadow:0 8px 24px rgba(7,25,47,.06)}
+    .side a{display:flex;gap:9px;align-items:center;text-decoration:none;color:var(--ink);padding:10px 11px;border-radius:11px;font-weight:700;font-size:13.5px}
+    .side a:hover{background:#eef6fb;color:var(--blue)}
+    .side a .n{font-size:11px;font-weight:900;color:var(--muted);min-width:18px}
+    .side a.danger-link{color:var(--red2);background:var(--redsoft)}
+    .side a.danger-link .n{color:var(--red)}
+    .side a.on{background:#eaf3f9;color:var(--blue)}
+    .side a.on .n{color:var(--blue)}
+    .side-note{margin:12px 4px 0;color:var(--muted);font-size:11.5px;line-height:1.5}
+    .content{min-width:0}
+    .section{scroll-margin-top:76px;margin-top:18px}
+    #buoc-1,#buoc-2,#ket-qua{scroll-margin-top:84px}
+    .section:first-child{margin-top:0}
+
+    /* CARD */
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 28px rgba(7,25,47,.06);overflow:hidden}
+    .card-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:13px}
+    .card-head h2{margin:0;font-size:18px;letter-spacing:.01em}
+    .card-head p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+    .step{width:30px;height:30px;border-radius:10px;background:#e9f5fb;color:var(--blue);display:grid;place-items:center;font-weight:900;flex:none;font-size:14px}
+    .step.hot{background:var(--redsoft);color:var(--red)}
+    .card-body{padding:20px}
+
+    /* MENU */
+    .menu-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 28px rgba(7,25,47,.06);overflow:hidden}
+    .menu-head{padding:14px 18px;border-bottom:1px solid var(--line);background:var(--soft)}
+    .menu-head strong{display:block;font-size:11.5px;letter-spacing:.12em;color:var(--muted)}
+    .menu-list{display:grid}
+    .menu-item{
+      display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+      border:0;border-bottom:1px solid #eef2f6;background:#fff;padding:15px 18px;
+      color:var(--ink);text-decoration:none;transition:background .15s;font-family:inherit;
+    }
+    a.menu-item{text-decoration:none;color:var(--ink)}
+    .menu-item:last-child{border-bottom:0}
+    .menu-item:hover{background:#f2f8fc}
+    .menu-item .mi-n{flex:none;width:30px;height:30px;border-radius:9px;background:#eaf3f9;color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:12px}
+    .menu-item .mi-t{flex:1;min-width:0}
+    .menu-item .mi-t b{display:block;font-size:14.5px;font-weight:800;line-height:1.3}
+    .menu-item .mi-t span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+    .menu-item .mi-a{flex:none;color:var(--muted);font-weight:900;font-size:15px}
+    .menu-item.primary{background:var(--redsoft);border-bottom:1px solid #f2c8ca;animation:menuPulse 2.2s ease-in-out infinite}
+    .menu-item.primary:hover{background:#ffe8ea}
+    .menu-item.primary .mi-n{background:var(--red);color:#fff}
+    .menu-item.primary .mi-t b{color:var(--red2)}
+    .menu-item.primary .mi-t span{color:#8d5f61}
+    .menu-item.primary .mi-a{color:var(--red)}
+    @keyframes menuPulse{0%,100%{box-shadow:inset 0 0 0 2px rgba(214,40,40,.62)}50%{box-shadow:inset 0 0 0 2px rgba(214,40,40,.10)}}
+    @media(prefers-reduced-motion:reduce){.menu-item.primary{animation:none;box-shadow:inset 0 0 0 2px rgba(214,40,40,.5)}}
+
+    /* Liên kết phụ dưới menu */
+    .menu-quick{display:flex;flex-direction:column;gap:8px;padding:14px 18px;border-top:1px solid var(--line);background:var(--soft)}
+    .menu-quick a{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 13px;font-size:12.5px;font-weight:850;color:var(--navy);text-decoration:none}
+    .menu-quick a:hover{border-color:var(--blue);color:var(--blue)}
+
+    /* THEO DÕI dạng thẻ */
+    .watch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .watch-card{border:1px solid var(--line);border-radius:15px;padding:15px;background:#fff}
+    .watch-card h4{margin:0 0 9px;font-size:15px;color:var(--navy)}
+    .watch-lines{margin:0;padding-left:18px;font-size:13px;line-height:1.5}
+    .watch-lines li + li{margin-top:5px}
+    .watch-goal{margin:11px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.5}
+    .watch-goal b{display:block;font-size:10.5px;font-weight:900;letter-spacing:.1em;color:var(--muted);margin-bottom:3px}
+
+    /* VIEW BAR */
+    .view-bar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+    .view-bar button{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 14px;font-weight:850;font-size:13px;color:var(--navy);box-shadow:0 4px 14px rgba(7,25,47,.06)}
+    .view-bar button:hover{border-color:var(--blue);color:var(--blue)}
+    .view-bar span{font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+    /* MEGA SECTION */
+    .mega{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+    .mega-head{background:linear-gradient(135deg,var(--navy),#0b355d 62%,#0b6875);color:#fff;padding:22px 24px;position:relative;overflow:hidden}
+    .mega-head:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-90px;top:-100px;background:rgba(35,220,215,.10);border:30px solid rgba(255,255,255,.045);pointer-events:none}
+    .mega-eyebrow{font-size:10.5px;font-weight:900;letter-spacing:.16em;color:#7fe3e3;position:relative;z-index:1}
+    .mega-head h2{margin:6px 0 7px;font-size:clamp(20px,3.6vw,26px);letter-spacing:.02em;position:relative;z-index:1}
+    .mega-head p{margin:0;font-size:13px;color:#c8d9e9;max-width:680px;position:relative;z-index:1}
+    .mega-body{padding:18px;display:grid;gap:16px;background:#f7fafc}
+    .mega-body .card{box-shadow:0 4px 16px rgba(7,25,47,.05)}
+
+    /* K SELECTOR - mỗi thẻ 1 dòng */
+    .k-list{display:grid;gap:9px}
+    .k-btn{
+      display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+      border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px 15px;transition:.16s;
+    }
+    .k-btn:hover{border-color:#9db3c7}
+    .k-btn .k-dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--line)}
+    .k-btn[data-level="0"] .k-dot{background:#94a3b8}
+    .k-btn[data-level="1"] .k-dot{background:#eab308}
+    .k-btn[data-level="2"] .k-dot{background:var(--orange)}
+    .k-btn[data-level="3"] .k-dot{background:#e04a1d}
+    .k-btn[data-level="4"] .k-dot{background:var(--red)}
+    .k-range{flex:none;min-width:104px;font-size:17px;font-weight:950;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+    .k-range small{display:block;font-size:9px;font-weight:800;color:var(--muted);letter-spacing:.08em;margin-top:2px}
+    .k-label{flex:1;min-width:0;font-size:13px;font-weight:800;color:var(--muted);line-height:1.3}
+    .k-btn.active{color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(7,25,47,.18)}
+    .k-btn.active .k-range,.k-btn.active .k-label,.k-btn.active .k-range small{color:#fff}
+    .k-btn.active .k-dot{background:rgba(255,255,255,.92)}
+    .k-btn.active[data-level="0"]{background:linear-gradient(100deg,#475569,#334155)}
+    .k-btn.active[data-level="1"]{background:linear-gradient(100deg,#c98a05,#a86e00)}
+    .k-btn.active[data-level="2"]{background:linear-gradient(100deg,#f08a2a,#d1600d)}
+    .k-btn.active[data-level="3"]{background:linear-gradient(100deg,#e8551f,#bf3a10)}
+    .k-btn.active[data-level="4"]{background:linear-gradient(100deg,#d62828,#8f1019)}
+    .k-foot{margin-top:12px;font-size:12px;color:var(--muted);background:var(--soft);border-radius:12px;padding:11px 13px;line-height:1.55}
+    .k-foot b{color:var(--ink)}
+
+    /* CHECKLIST */
+    .locked{opacity:.45;pointer-events:none;filter:grayscale(.35);transition:.25s}
+    .group-title{font-weight:900;font-size:11px;margin:0 0 9px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;display:flex;align-items:center;gap:8px}
+    .group-title:after{content:"";flex:1;height:1px;background:var(--line)}
+    .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .checks + .group-title{margin-top:18px}
+    .chk{position:relative}
+    .chk input{position:absolute;opacity:0;pointer-events:none}
+    .chk label{display:block;border:1px solid var(--line);border-radius:13px;padding:12px 13px 12px 42px;min-height:62px;background:#fff;cursor:pointer;transition:.16s;height:100%}
+    .chk label:before{content:"";position:absolute;left:13px;top:15px;width:19px;height:19px;border:2px solid #9aacbd;border-radius:6px;background:#fff;transition:.16s}
+    .chk label:after{content:"";position:absolute;left:19px;top:19px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(.4);opacity:0;transition:.16s}
+    .chk label strong{display:block;font-size:13.5px;line-height:1.3}
+    .chk label span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+    .chk input:checked+label{border-color:#4aa8c3;background:#effbfc}
+    .chk input:checked+label:before{background:var(--cyan);border-color:var(--cyan)}
+    .chk input:checked+label:after{opacity:1;transform:rotate(45deg) scale(1)}
+    .chk.severe input:checked+label{border-color:#e46568;background:var(--redsoft)}
+    .chk.severe input:checked+label:before{background:var(--red);border-color:var(--red)}
+    .chk.severe input:checked+label strong{color:var(--red2)}
+    .chk input:focus-visible+label{outline:3px solid rgba(17,103,177,.35);outline-offset:2px}
+    .conflict-box{border:1.5px solid #e46568;background:var(--redsoft);border-radius:14px;padding:13px 14px;margin-bottom:12px}
+    .conflict-box .cf-head{display:flex;align-items:center;gap:8px;font-weight:900;font-size:13.5px;color:var(--red2);margin-bottom:8px;line-height:1.3}
+    .conflict-box .cf-head .ic{flex:none;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:900}
+    .conflict-box .cf-item{font-size:12.5px;line-height:1.45;color:#7a2226;padding:6px 0 6px 12px;border-left:2px solid rgba(214,40,40,.35);margin-bottom:4px}
+    .conflict-box .cf-item b{color:var(--red2)}
+    .conflict-box .cf-foot{font-size:11.5px;color:#8d5f61;margin-top:8px;line-height:1.4}
+    .treat-text{margin:0;font-size:12.8px;line-height:1.55;color:#2b3f57}
+    .fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:7px}
+    .fact{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+    .fact b{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:2px}
+    .fact span{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.35}
+    .caution-box{margin-top:9px;border:1px solid #f0c9a0;background:#fff8ef;border-radius:12px;padding:10px 12px}
+    .caution-box .cb-head{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:900;color:#a85a09;margin-bottom:6px}
+    .caution-box .cb-head i{flex:none;width:17px;height:17px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900}
+    .caution-box ul{margin:0;padding-left:17px}
+    .caution-box li{font-size:12.3px;line-height:1.5;color:#6d4413;margin-bottom:4px}
+    .caution-box li:last-child{margin-bottom:0}
+    .caution-box li b{color:#8a3d06}
+    .chk-empty{margin:0;font-size:12.5px;color:var(--muted);text-align:center;background:var(--soft);border-radius:12px;padding:14px}
+    .confirm-row{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .btn-solid{border:0;border-radius:13px;background:var(--navy);color:#fff;font-weight:900;font-size:14px;padding:14px 20px;box-shadow:0 8px 20px rgba(7,25,47,.22)}
+    .btn-solid:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+    .btn-solid.hot{background:var(--red);box-shadow:0 8px 20px rgba(214,40,40,.28)}
+    .btn-ghost{border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);font-weight:800;font-size:13.5px;padding:13px 17px}
+    .confirm-hint{font-size:12px;color:var(--muted)}
+
+    /* RESULT */
+    .result-placeholder{background:#fff;border:2px dashed #c8d6e3;border-radius:var(--r);padding:30px 22px;text-align:center;color:var(--muted)}
+    .result-placeholder strong{display:block;color:var(--ink);font-size:15px;margin-bottom:5px}
+    .result-placeholder p{margin:0;font-size:13px}
+    .result{border-radius:var(--r);overflow:hidden;box-shadow:0 8px 28px rgba(7,25,47,.10);border:1px solid var(--line);background:#fff}
+    .result.pop{animation:resPop .45s cubic-bezier(.2,.8,.2,1)}
+    @keyframes resPop{0%{transform:scale(.985);opacity:.6}100%{transform:scale(1);opacity:1}}
+    .result-top{padding:18px 20px;color:#fff;display:flex;gap:14px;align-items:flex-start;position:relative;overflow:hidden}
+    .result-top:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-88px;top:-96px;background:rgba(255,255,255,.07);border:28px solid rgba(255,255,255,.05);pointer-events:none}
+    .result.t0 .result-top{background:linear-gradient(135deg,#475569,#1e293b)}
+    .result.t1 .result-top{background:linear-gradient(135deg,#b98105,#8a5c00)}
+    .result.t2 .result-top{background:linear-gradient(135deg,#e07f21,#b1550a)}
+    .result.t3 .result-top{background:linear-gradient(135deg,#dd4f1c,#a52f0d)}
+    .result.t4 .result-top{background:linear-gradient(135deg,#c62222,#7e0d16)}
+    .result-kbox{flex:none;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 12px;text-align:center;min-width:92px;position:relative;z-index:1}
+    .result-kbox b{display:block;font-size:18px;font-weight:950;line-height:1.15;font-variant-numeric:tabular-nums}
+    .result-kbox span{display:block;font-size:9px;letter-spacing:.07em;font-weight:800;opacity:.85;margin-top:3px}
+    .result-copy{min-width:0;position:relative;z-index:1}
+    .urgency{display:inline-block;background:#fff;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:950;letter-spacing:.06em;margin-bottom:6px}
+    .result.t0 .urgency{color:#334155}.result.t1 .urgency{color:#8a5c00}
+    .result.t2 .urgency{color:#b1550a}.result.t3 .urgency{color:#a52f0d}
+    .result.t4 .urgency{color:var(--red2);animation:urgBlink 1.6s ease-in-out infinite}
+    @keyframes urgBlink{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
+    .result-copy h2{margin:0 0 2px;font-size:clamp(17px,3.2vw,21px);line-height:1.22}
+    .result-action{margin:0 0 6px;font-size:13.5px;font-weight:800;opacity:.96;line-height:1.3}
+    .result-why{margin:0;font-size:12px;opacity:.92;line-height:1.4}
+    .result-body{padding:18px 20px}
+    .alert{border-radius:13px;padding:11px 13px;margin-bottom:10px;font-size:12.8px;display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+    .alert .ic{flex:none;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff}
+    .alert strong{display:block;margin-bottom:2px}
+    .alert.danger{background:var(--redsoft);border:2px solid #eda3a6}
+    .alert.danger .ic{background:var(--red)}.alert.danger strong{color:var(--red2)}
+    .alert.warn{background:var(--yellowsoft);border:1px solid #e9c66c}
+    .alert.warn .ic{background:var(--yellow)}.alert.warn strong{color:#7b4a00}
+    .alert.info{background:#eaf3f9;border:1px solid #b8c9d8}
+    .alert.info .ic{background:var(--blue)}.alert.info strong{color:var(--navy)}
+    .todo-title{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:4px 0 10px;display:flex;align-items:center;gap:8px}
+    .todo-title:after{content:"";flex:1;height:1px;background:var(--line)}
+    .todo{display:grid;gap:7px}
+    .todo-item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:11px;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;align-items:center;animation:itemIn .3s ease both}
+    @keyframes itemIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .todo-item .n{width:28px;height:28px;border-radius:9px;background:#eaf3f9;color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:13px}
+    .todo-item .tt{font-size:14px;font-weight:850;line-height:1.32}
+    .todo-tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--greensoft);color:var(--green);font-size:10.5px;font-weight:900;letter-spacing:.04em;vertical-align:middle}
+    .todo-item .td{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+    .todo-item.urgent{border-color:#efb4b7;background:#fffafb}
+    .todo-item.urgent .n{background:var(--red);color:#fff}
+    .todo-item.urgent .tt{color:var(--red2)}
+    .result-more{margin-top:13px;display:flex;gap:9px;flex-wrap:wrap}
+    .result-more a{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 13px;font-size:12.5px;font-weight:850;color:var(--navy);text-decoration:none}
+    .result-more a:hover{border-color:var(--blue);color:var(--blue)}
+    .result-source{margin-top:13px;padding-top:11px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted);line-height:1.5}
+
+    /* ECG FIGURES */
+
+    /* TREATMENT */
+    .treat-group{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+    .treat-group + .treat-group{margin-top:12px}
+    .treat-group-head{display:flex;align-items:center;gap:11px;padding:13px 15px;background:var(--soft);border-bottom:1px solid var(--line)}
+    .treat-index{width:27px;height:27px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;flex:none}
+    .treat-group-head h4{margin:0;font-size:13.5px;letter-spacing:.05em}
+    .treat-group-head .sub{font-size:11px;color:var(--muted);font-weight:650}
+    .treat-list{padding:13px 15px;display:grid;gap:12px}
+    .treat-item{border:1px solid var(--line);border-radius:13px;padding:13px;transition:.2s;position:relative;scroll-margin-top:84px}
+    .treat-item.active-row{border-color:var(--red);background:#fffafb;box-shadow:0 6px 18px rgba(214,40,40,.10)}
+    .treat-item.active-row:before{content:"PHÙ HỢP";position:absolute;top:-9px;left:12px;background:var(--red);color:#fff;font-size:9px;font-weight:900;letter-spacing:.06em;padding:2px 8px;border-radius:999px}
+    .treat-item.avoid-row{border-color:#475569;background:#f8fafc}
+    .treat-item.avoid-row:before{content:"THẬN TRỌNG / TRÁNH";position:absolute;top:-9px;left:12px;background:#475569;color:#fff;font-size:9px;font-weight:900;letter-spacing:.06em;padding:2px 8px;border-radius:999px}
+    .treat-name{font-size:15px;font-weight:900;margin-bottom:9px;line-height:1.3}
+    .treat-block{font-size:12.8px;line-height:1.5}
+    .treat-block + .treat-block{margin-top:9px}
+    .treat-label{display:block;font-size:9.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+    .dose-box{background:transparent;border:0;border-radius:0;padding:0}
+    .treat-block.dose-hl{background:linear-gradient(180deg,#f3f9fe,#e9f2fb);border:1px solid #c6dcf0;border-left:4px solid var(--blue);border-radius:12px;padding:11px 13px 12px}
+    .treat-block.dose-hl .treat-label{display:inline-block;background:var(--navy2);color:#fff;padding:3px 10px;border-radius:999px;font-size:9.5px;letter-spacing:.1em;margin-bottom:8px}
+    .treat-block.dose-hl .dose-line{color:var(--navy);font-weight:700}
+    .treat-block.dose-hl .dose-line b{color:var(--navy)}
+    .treat-block.dose-hl .dose-alt{color:#1a5a8c}
+    .treat-block.dose-hl .note-list li{color:var(--navy)}
+    .dose-line{position:relative;padding-left:16px;font-size:13.3px;font-weight:600;color:var(--ink);line-height:1.5}
+    .dose-line:before{content:"";position:absolute;left:3px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+    .dose-line b{font-weight:900;color:var(--navy)}
+    .dose-line + .dose-line{margin-top:10px;padding-top:0;border-top:0}
+    .dose-alt{display:block;font-size:10.5px;font-weight:900;color:var(--muted);letter-spacing:.07em;margin-bottom:2px;text-transform:uppercase}
+    .dose-src{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-top:3px}
+    .dose-caution{display:block;position:relative;padding-left:11px;font-size:11.8px;font-weight:800;color:var(--red2);margin-top:4px}
+    .dose-caution:before{content:"";position:absolute;left:0;top:.6em;width:5px;height:2px;background:var(--red)}
+    .note-list{margin:0;padding-left:18px}
+    .note-list li{margin:0}
+    .note-list li + li{margin-top:5px}
+    .treat-foot{margin:0 15px 13px;background:var(--yellowsoft);border-left:4px solid #e0b23c;border-radius:0 11px 11px 0;padding:10px 12px;font-size:12.5px;line-height:1.5}
+    .treat-source{margin:0;padding:10px 15px 13px;font-size:11px;color:var(--muted);line-height:1.5}
+    .tag{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:900;letter-spacing:.03em;margin-left:6px;vertical-align:2px;white-space:nowrap}
+    .tag.gray{background:#eef2f6;color:#51637a}
+    .tag.blue{background:#e9f2f9;color:var(--blue)}
+
+    /* TABLES */
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+    table.tbl{width:100%;border-collapse:collapse;font-size:13px;background:#fff;min-width:520px}
+    table.tbl th{background:var(--soft);text-align:left;padding:11px 13px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+    table.tbl td{padding:11px 13px;border-bottom:1px solid #eef2f6;vertical-align:top;line-height:1.45}
+    table.tbl tr:last-child td{border-bottom:0}
+    table.tbl tr.danger-row td{background:#fffafb}
+    @media(max-width:720px){
+      table.tbl{min-width:0;font-size:12.2px}
+      table.tbl th,table.tbl td{padding:9px 9px;word-break:break-word;overflow-wrap:anywhere}
+      table.tbl th{font-size:10px;letter-spacing:.04em}
+      table.tbl{table-layout:fixed}
+      table.tbl th[style*="width"]{width:auto!important}
+      table.tbl th:last-child,table.tbl td:last-child{width:112px;padding-left:6px;padding-right:7px}
+      table.tbl th:last-child{word-break:normal;overflow-wrap:normal}
+      table.tbl .badge{white-space:nowrap;font-size:9.5px;padding:3px 7px}
+      .table-wrap{overflow-x:hidden}
+    }
+    .info-btn{margin-left:7px;width:20px;height:20px;border-radius:50%;border:1px solid #b8c9d8;background:#fff;color:var(--blue);font-size:11px;font-weight:900;line-height:1;padding:0;vertical-align:1px}
+    .info-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .badge{display:inline-block;border-radius:999px;padding:3px 9px;font-size:10px;font-weight:900;letter-spacing:.03em;white-space:nowrap}
+    .badge.red{background:var(--red);color:#fff}
+    .badge.orange{background:#fff1e2;color:#b1550a;border:1px solid #f0c79a}
+    .dialysis-note{margin-top:13px;background:var(--yellowsoft);border:1px solid #e9c66c;border-radius:14px;padding:14px 15px}
+    .dialysis-note h4{margin:0 0 8px;font-size:12.5px;color:#7b4a00;letter-spacing:.06em}
+    .dialysis-note ul{margin:0;padding-left:19px;font-size:12.8px}
+    .dialysis-note li+li{margin-top:6px}
+
+    /* CAUSE */
+    .cause-path{display:grid;gap:10px}
+    .cause-step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff}
+    .cause-step.cause-danger{border-color:#efb4b7;background:#fffafb}
+    .cause-num{width:40px;height:40px;border-radius:12px;background:#eaf3f9;color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:13px}
+    .cause-step.cause-danger .cause-num{background:var(--red);color:#fff}
+    .cause-main h4{margin:0 0 5px;font-size:14.5px}
+    .cause-question{font-size:12.5px;font-weight:800;color:var(--blue);margin-bottom:8px}
+    .cause-step.cause-danger .cause-question{color:var(--red2)}
+    .cause-line{font-size:12.8px;line-height:1.5}
+    .cause-line + .cause-line{margin-top:5px}
+    .cause-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+    .cause-tag{background:#eef4f8;color:#24384d;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:800}
+
+    /* CALLOUT */
+    .callout{border-radius:14px;padding:13px 15px;margin-bottom:10px;font-size:12.8px;line-height:1.5;border:1px solid}
+    .callout:last-child{margin-bottom:0}
+    .callout strong{display:block;margin-bottom:5px;font-size:14px}
+    .callout ul{margin:0;padding-left:18px}
+    .callout li + li{margin-top:4px}
+    .callout.red{background:var(--redsoft);border-color:#eda3a6}.callout.red strong{color:var(--red2)}
+    .callout.yellow{background:var(--yellowsoft);border-color:#e9c66c}.callout.yellow strong{color:#7b4a00}
+    .callout.blue{background:#eaf3f9;border-color:#b8c9d8}.callout.blue strong{color:var(--navy)}
+
+    /* ARTICLE */
+    .article{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:0 8px 28px rgba(7,25,47,.06)}
+    .article h2{margin:0 0 12px;font-size:21px}
+    .article h3{margin:22px 0 8px;font-size:15.5px;color:var(--navy)}
+    .article p{margin:0 0 10px;font-size:13.8px;line-height:1.62;color:#22364d}
+    .article .lead{font-size:14.5px;color:var(--ink);background:var(--soft);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:13px 15px}
+    .source-note{background:var(--yellowsoft);border:1px solid #f0d596;border-radius:12px;padding:12px 14px;font-size:12.5px;margin:10px 0 12px}
+    .ref-list{margin:0;padding-left:20px;font-size:13px;line-height:1.55}
+    .ref-list li+li{margin-top:9px}
+    .ref-list a{color:var(--blue);font-weight:700}
+
+    /* MODAL */
+    .info-modal{position:fixed;inset:0;z-index:120;background:rgba(7,25,47,.66);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px}
+    .info-panel{background:#fff;border-radius:18px;width:min(520px,100%);max-height:84vh;overflow:auto;box-shadow:0 25px 70px rgba(0,0,0,.3);animation:resPop .28s ease}
+    .info-head{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+    .info-head h4{margin:0;font-size:15px;flex:1}
+    .info-close{width:32px;height:32px;border:0;border-radius:10px;background:#edf3f7;color:var(--ink);font-size:20px;line-height:1;flex:none}
+    .info-body{padding:16px 18px;font-size:13.5px;line-height:1.6}
+    .info-body .source{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted)}
+    .cfm-k{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-bottom:14px;background:var(--soft)}
+    .cfm-k b{font-size:18px;font-weight:950;font-variant-numeric:tabular-nums}
+    .cfm-k span{font-size:12px;color:var(--muted);font-weight:750}
+    .cfm-group{font-size:10.5px;font-weight:900;letter-spacing:.1em;color:var(--muted);margin:0 0 7px}
+    .cfm-list{display:grid;gap:7px;margin-bottom:14px}
+    .cfm-row{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:13px;font-weight:750;line-height:1.35}
+    .cfm-row.sev{border-color:#eda3a6;background:var(--redsoft);color:var(--red2)}
+    .cfm-row .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-top:6px}
+    .cfm-row.sev .dot{background:var(--red)}
+    .cfm-none{border:1px dashed #c8d6e3;border-radius:11px;padding:13px;text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:14px}
+    .cfm-actions{display:grid;grid-template-columns:1fr 1.3fr;gap:9px}
+
+    /* MISC */
+    .nav-focus{outline:3px solid rgba(17,103,177,.55)!important;outline-offset:3px;border-radius:14px}
+    .nav-pop{animation:navPop .55s cubic-bezier(.2,.8,.2,1)}
+    @keyframes navPop{0%{transform:scale(.99)}45%{transform:scale(1.012)}100%{transform:scale(1)}}
+    .footer-note{margin-top:22px;text-align:center;color:var(--muted);font-size:11.5px;line-height:1.6}
+    .fab{display:none;position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:36;border:0;border-radius:15px;padding:14px;font-weight:900;color:#fff;background:var(--navy);box-shadow:0 14px 30px rgba(7,25,47,.35);transition:opacity .2s}
+    .fab.t4{background:var(--red);box-shadow:0 14px 30px rgba(214,40,40,.4)}
+
+    @media(max-width:900px){
+      .shell{grid-template-columns:1fr;padding:12px 12px 96px}
+      .side{display:none}
+      .hub-header-wrap{padding:calc(12px + env(safe-area-inset-top)) 12px 0}
+      .summary-wrap{padding:8px 12px 0}
+      .app-header .header-text{padding-right:90px}
+      .checks{grid-template-columns:1fr}
+      .watch-grid{grid-template-columns:1fr}
+      .card-head,.card-body{padding:16px}
+      .mega-head{padding:18px}
+      .mega-body{padding:12px;gap:12px}
+      .result-top,.result-body{padding:16px}
+      .article{padding:18px}
+      .fab.show{display:block}
+      .section{scroll-margin-top:66px}
+      #buoc-1,#buoc-2,#ket-qua{scroll-margin-top:74px}
+      .treat-item{scroll-margin-top:74px}
+    }
+    @media(max-width:480px){
+      .app-header h1{white-space:normal;overflow:visible;text-overflow:clip;font-size:1rem;line-height:1.22}
+      .app-header .header-text{padding-right:84px}
+      .app-header .header-sub1{font-size:.7rem}
+    }
+    @media(max-width:420px){
+      .result-kbox{min-width:72px;padding:9px 8px}
+      .result-kbox b{font-size:15px}
+      .summary-go{display:none}
+      .k-range{min-width:92px;font-size:16px}
+      .cfm-actions{grid-template-columns:1fr}
+    }
+    @media print{
+      .app-header,.side,.ptr-indicator,.fab,.summary-wrap,.info-modal,.menu-card,.view-bar{display:none!important}
+      body{background:#fff!important}
+      .shell{display:block;padding:0}
+      .card,.result,.article,.mega{box-shadow:none;break-inside:avoid}
+    }
+  </style>
+<style id="drdtt-hide-vd-header">
+header.vdtop,
+.vdtop-cho,
+.app-header,
+.app-header-wrap,
+.hub-header-wrap,
+.vdp-install-banner,
+.vdp-banner-backdrop,
+.vdp-install-overlay,
+#vdpInstallBanner,
+#vdpBanner,
+#severe-guide-banner,
+.severe-guide-banner,
+#vdpMigrateBanner,
+.vdp-migrate-banner,
+.assistant-banner,
+.assistant-popup {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+html {
+  scroll-padding-top: 18px !important;
+}
+body {
+  padding-top: 16px !important;
+  margin-top: 0 !important;
+}
+.side {
+  top: 16px !important;
+}
+.col-r {
+  top: 16px !important;
+}
+.summary-wrap,
+.appbar {
+  top: 0 !important;
+}
+</style>
+<style id="drdtt-vdp-theme-sync">
+:root, html[data-drdtt-theme="dark"] {
+  --vdp-primary: #7da9c9 !important;
+  --vdp-primary-dark: #5f8fb3 !important;
+  --vdp-card: #111419 !important;
+  --vdp-border: rgba(255,255,255,0.12) !important;
+  --vdp-text: #e6edf3 !important;
+  --vdp-muted: #9aa7b6 !important;
+  --vdp-warn-bg: rgba(125,169,201,0.10) !important;
+  --vdp-warn-text: #b7d2e6 !important;
+  --vdp-shadow: 0 24px 64px rgba(0,0,0,0.58) !important;
+  --vdp-backdrop: rgba(6,8,12,0.72) !important;
+  --vdp-btn-text: #0b0d10 !important;
+}
+html[data-drdtt-theme="light"] {
+  --vdp-primary: #1d5d8c !important;
+  --vdp-primary-dark: #164b73 !important;
+  --vdp-card: #ffffff !important;
+  --vdp-border: #cbd5e1 !important;
+  --vdp-text: #0f172a !important;
+  --vdp-muted: #475569 !important;
+  --vdp-warn-bg: rgba(29,93,140,0.08) !important;
+  --vdp-warn-text: #164b73 !important;
+  --vdp-shadow: 0 20px 50px rgba(15,23,42,0.18) !important;
+  --vdp-backdrop: rgba(15,23,42,0.45) !important;
+  --vdp-btn-text: #ffffff !important;
+}
+html[data-drdtt-theme="slate"] {
+  --vdp-primary: #88a4be !important;
+  --vdp-primary-dark: #6f8ca8 !important;
+  --vdp-card: #2a303c !important;
+  --vdp-border: rgba(216,222,233,0.14) !important;
+  --vdp-text: #dce3ee !important;
+  --vdp-muted: #9aa7ba !important;
+  --vdp-warn-bg: rgba(136,164,190,0.14) !important;
+  --vdp-warn-text: #c2d4e6 !important;
+  --vdp-shadow: 0 24px 64px rgba(0,0,0,0.48) !important;
+  --vdp-backdrop: rgba(18,22,28,0.68) !important;
+  --vdp-btn-text: #181c24 !important;
+}
+html[data-drdtt-theme="night"] {
+  --vdp-primary: #b89f78 !important;
+  --vdp-primary-dark: #9c8460 !important;
+  --vdp-card: #1c1b18 !important;
+  --vdp-border: rgba(255,245,230,0.12) !important;
+  --vdp-text: #ebe6de !important;
+  --vdp-muted: #a8a095 !important;
+  --vdp-warn-bg: rgba(184,159,120,0.12) !important;
+  --vdp-warn-text: #dfd0b8 !important;
+  --vdp-shadow: 0 24px 64px rgba(0,0,0,0.58) !important;
+  --vdp-backdrop: rgba(10,9,8,0.72) !important;
+  --vdp-btn-text: #151412 !important;
+}
+.vdp-overlay {
+  background: var(--vdp-backdrop) !important;
+  backdrop-filter: blur(10px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(130%) !important;
+}
+.vdp-modal {
+  background: var(--vdp-card) !important;
+  border: 1px solid var(--vdp-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--vdp-shadow) !important;
+  color: var(--vdp-text) !important;
+}
+.vdp-modal .vdp-head,
+.vdp-modal .vdp-modal-head {
+  background: transparent !important;
+  border-bottom: 1px solid var(--vdp-border) !important;
+}
+.vdp-modal .vdp-eyebrow,
+.vdp-modal .vdp-kicker {
+  color: var(--vdp-primary) !important;
+}
+.vdp-modal h2,
+.vdp-modal .vdp-title,
+.vdp-modal strong {
+  color: var(--vdp-text) !important;
+}
+.vdp-modal .vdp-lead,
+.vdp-modal li,
+.vdp-modal label,
+.vdp-modal p {
+  color: var(--vdp-muted) !important;
+}
+.vdp-modal label strong,
+.vdp-modal .vdp-check strong,
+.vdp-modal .vdp-lead strong {
+  color: var(--vdp-text) !important;
+}
+.vdp-modal hr,
+.vdp-modal .vdp-divider,
+.vdp-modal .vdp-foot,
+.vdp-modal .vdp-modal-actions {
+  border-color: var(--vdp-border) !important;
+}
+.vdp-modal input[type="checkbox"] {
+  accent-color: var(--vdp-primary) !important;
+}
+.vdp-modal .vdp-btn-primary,
+.vdp-modal button.vdp-primary,
+.vdp-modal .vdp-actions button:last-child,
+.vdp-modal .vdp-modal-actions button.primary,
+.vdp-modal .vdp-modal-actions .vdp-btn-ok {
+  background: var(--vdp-primary) !important;
+  border-color: var(--vdp-primary) !important;
+  color: var(--vdp-btn-text) !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+.vdp-modal .vdp-btn-primary:hover,
+.vdp-modal button.vdp-primary:hover,
+.vdp-modal .vdp-modal-actions .vdp-btn-ok:hover {
+  background: var(--vdp-primary-dark) !important;
+  border-color: var(--vdp-primary-dark) !important;
+}
+</style>
+<script id="drdtt-vdp-theme-js">
+(function(){
+  var VALID = ['light','dark','slate','night'];
+  function apply(m){
+    document.documentElement.setAttribute('data-drdtt-theme', VALID.indexOf(m) !== -1 ? m : 'dark');
+  }
+  window.addEventListener('message', function(e){
+    if (e.data && e.data.type === 'drdtt-gem-theme' && e.data.vars && e.data.vars.uiTheme) {
+      apply(e.data.vars.uiTheme);
+    }
+  });
+  try { apply((new URLSearchParams(window.frameElement?.dataset.search67||location.search).get('theme') || 'light') || 'dark'); } catch (_) { apply('dark'); }
+})();
+</script>
+</head>
+<body><!-- VDOCTOR TOP HEADER (22/09/2026) ==========================================
+     Header MỘT TẦNG cho màn hình ĐIỆN THOẠI: logo + chữ Hỗ trợ LS bên trái,
+     tài khoản bên phải. Neo đầu trang khi cuộn. Dưới 1024px mới hiện; từ
+     1024px trở lên (vỏ PC đặt lớp `pc` lên <html>) thì ẩn hẳn, PC giữ nguyên.
+
+     NGUỒN DUY NHẤT, dùng ở ba nơi:
+       · trang chủ hub + các trang tĩnh: build_pwa_worker_vdoctor.py nhúng
+         ngay sau <body> bằng inject_top_header() (data-che="an");
+       · app con có cờ injectHeader trong PROXY_MAP: hub tiêm lúc proxy
+         bằng injectTopHeader() trong WORKER_TMPL (data-che="tieude").
+       · /article KHÔNG dùng tệp này: app tin tự dựng header trong topBar()
+         (có nhãn vai trò + nút cài đặt riêng), CSS mobile ở article-app.html.
+
+     data-che:
+       an     — ẩn hẳn .app-header cũ của trang (hub, /hop-tac). Trang nào
+                không có .app-header (ba trang tĩnh) thì chỉ thêm header.
+       tieude — app con: GIỮ .app-header cũ nhưng lột nó thành dòng TIÊU ĐỀ
+                đầu nội dung (tên app + dòng mô tả), bỏ icon, nút ‹, nhãn
+                trực tuyến, nút đăng nhập — những thứ đó đã lên header mới.
+                Chỉ hiện header mới khi trang THẬT SỰ có .app-header
+                (:has). App không theo banner chuẩn thì giữ nguyên như cũ,
+                không bao giờ ra hai header chồng nhau.
+
+     Phải nằm NGAY SAU <body>: luật ẩn/lột dùng bộ chọn anh-em `~`, chỉ khớp
+     những gì đứng SAU header trong cùng một cha.
+     Tên lớp tiền tố vdtop- để không đụng CSS của trang chứa nó.
+     =========================================================================== -->
+<style>
+.vdtop,.vdtop-cho,.vdtop-tieude{display:none;}
+.vdtop,.vdtop *{box-sizing:border-box;}
+.vdtop{
+  position:fixed;top:0;left:0;right:0;
+  /* 60: trên nội dung trang (thẻ ghim ô tìm 36, thanh công cụ 30) nhưng
+     DƯỚI mọi hộp thoại (70 trở lên) và vòng kéo-làm-mới (400) — header
+     không được đè lên lớp phủ tối của hộp thoại. */
+  z-index:60;
+  height:calc(54px + env(safe-area-inset-top,0px));
+  /* Khoảng tai thỏ cộng vào padding TRÊN. Từng cộng nhầm vào padding dưới
+     và header đè lên đồng hồ, pin (sổ tay mục lỗi đã gặp). */
+  padding:env(safe-area-inset-top,0px) 12px 0 10px;
+  align-items:center;gap:10px;
+  /* Nen nam o ::before chu khong o day: xem khoi DAI CHE ben duoi. */
+  color:#fff;
+  box-shadow:0 1px 0 rgba(255,255,255,.06),0 2px 10px rgba(15,23,42,.18);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.2;letter-spacing:normal;text-align:left;
+}
+/* DAI CHE (22/09/2026): nen gradient keo nguoc len tren 100px. Mo tu man
+   hinh chinh iPhone, thanh trang thai trong suot (black-translucent) ma
+   trang khong khai viewport-fit=cover — vung sau gio/pin nam TREN header
+   va noi dung cuon lo ra o do. Mot khoi gradient lien nen khong co duong
+   noi mau. Hop header van cao 54px. */
+.vdtop::before{content:"";position:absolute;left:0;right:0;top:-100px;bottom:0;z-index:-1;
+  background:linear-gradient(135deg,#0F172A,#1E3A8A);pointer-events:none;}
+.vdtop a{color:inherit;text-decoration:none;}
+.vdtop-lui{display:none;width:30px;height:40px;align-items:center;justify-content:center;
+  font-size:30px;line-height:1;margin-right:-6px;opacity:.9;flex:none;}
+.vdtop[data-che="tieude"] .vdtop-lui{display:flex;}
+.vdtop-nha{display:flex;align-items:center;gap:10px;min-width:0;flex:none;}
+.vdtop-ic{width:32px;height:32px;border-radius:8px;overflow:hidden;flex:none;display:block;}
+.vdtop-ic img,.vdtop-wm{display:block;}
+.vdtop-ic img{width:100%;height:100%;object-fit:cover;}
+.vdtop-wm{height:19px;width:auto;max-width:none;}
+.vdtop-dan{flex:1;min-width:0;}
+.vdtop-dn{font-size:12px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.35);
+  padding:6px 12px;border-radius:999px;white-space:nowrap;flex:none;}
+.vdtop-tk{position:relative;width:32px;height:32px;border-radius:50%;flex:none;padding:0;
+  border:0;cursor:pointer;background:#0EA5E9;color:#fff;font:700 13px/32px -apple-system,
+  BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;}
+.vdtop-tk img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;}
+/* Chấm trạng thái mạng — thay nhãn "Trực tuyến" của header cũ. */
+.vdtop-tk::after,.vdtop-dn::after{content:"";position:absolute;right:-1px;bottom:-1px;
+  width:9px;height:9px;border-radius:50%;background:#4ADE80;border:2px solid #16295C;}
+.vdtop-dn{position:relative;}
+.vdtop.mat-mang .vdtop-tk::after,.vdtop.mat-mang .vdtop-dn::after{background:#F87171;}
+.vdtop-menu{position:absolute;top:calc(100% - 4px);right:10px;min-width:210px;display:none;
+  background:#fff;color:#0F172A;border-radius:12px;padding:6px;
+  box-shadow:0 14px 40px rgba(16,24,40,.24);border:1px solid #E1E8F5;}
+.vdtop-menu.mo{display:block;}
+.vdtop-menu b{display:block;font-size:13px;padding:8px 10px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.vdtop-menu small{display:block;font-size:11.5px;color:#64748B;padding:0 10px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.vdtop-menu button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;
+  font-size:13px;color:#B91C1C;padding:9px 10px;border-radius:8px;cursor:pointer;border-top:1px solid #EEF2F7;}
+.vdtop-cho{height:calc(54px + env(safe-area-inset-top,0px));flex:none;}
+.vdtop-tieude{margin:14px 0 0;font-size:19px;font-weight:800;line-height:1.3;color:#0F172A;}
+
+@media (max-width:1023.98px){
+  html:not(.pc) .vdtop[data-che="an"],
+  html:not(.pc) body:has(.app-header) > .vdtop[data-che="tieude"]{display:flex;}
+  html:not(.pc) .vdtop[data-che="an"] + .vdtop-cho,
+  html:not(.pc) body:has(.app-header) > .vdtop[data-che="tieude"] + .vdtop-cho{display:block;}
+  /* NEN DAI GIO/PIN (23/09/2026). Do that tren iPhone: phan tu co dinh khong
+     duoc ve ra ngoai mep vung hien thi, nhung dai sau gio/pin lai lay NEN CUA
+     TRANG (canvas). Cho <html> mau dam nhat cua header thi dai do lien mau voi
+     header. Body giu nen sang cua no va phu kin man hinh nen noi dung khong doi. */
+  html:not(.pc):has(> body > .vdtop[data-che="an"]),
+  html:not(.pc):has(> body > .vdtop[data-che="tieude"]):has(.app-header){background:#0F172A;}
+  body:has(> .vdtop[data-che="an"]),
+  body:has(.app-header):has(> .vdtop[data-che="tieude"]){min-height:100vh;min-height:100dvh;}
+  /* Neo nằm dưới header: nhảy tới #mục nào cũng không bị header che. */
+  html:not(.pc):has(.vdtop[data-che="an"]),
+  html:not(.pc):has(body > .vdtop[data-che="tieude"]):has(.app-header){
+    scroll-padding-top:calc(62px + env(safe-area-inset-top,0px));}
+
+  /* che="an": bỏ hẳn băng thương hiệu cũ. */
+  html:not(.pc) .vdtop[data-che="an"] ~ .app-header,
+  html:not(.pc) .vdtop[data-che="an"] ~ * .app-header{display:none !important;}
+  html:not(.pc) .vdtop[data-che="an"] ~ * .vdtop-tieude{display:block;}
+
+  /* che="tieude": lột .app-header thành dòng tiêu đề. !important vì CSS của
+     từng app con viết .app-header theo cách riêng, không biết trước độ ưu
+     tiên. Chỉ lột khi có .header-text — thiếu nó thì không biết giữ gì. */
+  html:not(.pc) .vdtop[data-che="tieude"] ~ .app-header:has(.header-text),
+  html:not(.pc) .vdtop[data-che="tieude"] ~ * .app-header:has(.header-text){
+    background:none !important;box-shadow:none !important;border:0 !important;
+    border-radius:0 !important;padding:0 !important;min-height:0 !important;
+    margin:14px 0 4px !important;position:static !important;overflow:visible !important;
+    color:#0F172A !important;display:block !important;}
+  html:not(.pc) .vdtop[data-che="tieude"] ~ .app-header:has(.header-text) > :not(.header-text),
+  html:not(.pc) .vdtop[data-che="tieude"] ~ * .app-header:has(.header-text) > :not(.header-text){
+    display:none !important;}
+  html:not(.pc) .vdtop[data-che="tieude"] ~ .app-header .header-text,
+  html:not(.pc) .vdtop[data-che="tieude"] ~ * .app-header .header-text{
+    padding:0 !important;margin:0 !important;}
+  html:not(.pc) .vdtop[data-che="tieude"] ~ .app-header .header-text h1,
+  html:not(.pc) .vdtop[data-che="tieude"] ~ * .app-header .header-text h1{
+    color:#0F172A !important;font-size:19px !important;font-weight:800 !important;
+    line-height:1.3 !important;margin:0 !important;}
+  html:not(.pc) .vdtop[data-che="tieude"] ~ .app-header .header-text > :not(h1),
+  html:not(.pc) .vdtop[data-che="tieude"] ~ * .app-header .header-text > :not(h1){
+    color:#64748B !important;opacity:1 !important;white-space:normal !important;
+    font-size:12.5px !important;margin:2px 0 0 !important;}
+}
+</style>
+<header class="vdtop" data-che="tieude">
+  <a class="vdtop-lui" href="index.html" aria-label="Về trang chủ">‹</a>
+  <a class="vdtop-nha" href="index.html" aria-label="Trang chủ">
+    <span class="vdtop-ic"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ctext x=%225%22 y=%2225%22 fill=%22%23ffffff%22 font-size=%2224%22%3EU%3C/text%3E%3C/svg%3E" alt="" width="32" height="32"></span>
+    <img class="vdtop-wm" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ctext x=%225%22 y=%2225%22 fill=%22%23ffffff%22 font-size=%2224%22%3EU%3C/text%3E%3C/svg%3E" alt="ANAESTHESIA" height="19">
+  </a>
+  <span class="vdtop-dan"></span>
+  <span class="vdtop-phai"></span>
+  <div class="vdtop-menu" role="menu"></div>
+</header>
+<div class="vdtop-cho" aria-hidden="true"></div>
+<script>
+(function(){
+  'use strict';
+  var h = document.querySelector('header.vdtop');
+  if(!h) return;
+  // Body khong co nen rieng thi nen dam cua <html> se lo ra khap trang —
+  // dat nen trang cho body truoc. Chi lam khi header dang hien.
+  try{
+    if(getComputedStyle(h).display !== 'none'){
+      var nen = getComputedStyle(document.body).backgroundColor;
+      if(!nen || nen === 'transparent' || /rgba\(0,\s*0,\s*0,\s*0\)/.test(nen))
+        document.body.style.backgroundColor = '#fff';
+    }
+  }catch(e){}
+  // Trạng thái mạng: chấm xanh / đỏ ở góc tài khoản.
+  function mang(){ h.classList.toggle('mat-mang', navigator.onLine === false); }
+  window.addEventListener('online', mang);
+  window.addEventListener('offline', mang);
+  mang();
+
+  // Chạy SAU DOMContentLoaded: trang chủ định nghĩa window.vdMe ở một khối
+  // script NẰM DƯỚI header này. Đợi thì dùng lại đúng một lần gọi /api/me
+  // của trang, không bắn thêm request thứ hai.
+  function me(){
+    if(typeof window.vdMe === 'function') return window.vdMe();
+    return Promise.resolve(new Response(null,{status:404}))
+      .then(function(r){ return r.json(); })
+      .catch(function(){ return { ok:false }; });
+  }
+  function dung(){
+    var phai = h.querySelector('.vdtop-phai');
+    var menu = h.querySelector('.vdtop-menu');
+    me().then(function(d){
+      phai.textContent = '';
+      if(d && d.ok && d.user){
+        var u = d.user;
+        var nut = document.createElement('button');
+        nut.type = 'button'; nut.className = 'vdtop-tk';
+        nut.setAttribute('aria-label', 'Tài khoản');
+        nut.setAttribute('aria-haspopup', 'menu');
+        if(u.avatar_url){
+          var im = document.createElement('img');
+          im.alt = ''; im.referrerPolicy = 'no-referrer'; im.src = u.avatar_url;
+          nut.appendChild(im);
+        } else {
+          nut.textContent = String(u.name || u.email || '?').trim().charAt(0).toUpperCase();
+        }
+        phai.appendChild(nut);
+        // Bấm avatar MỞ menu chứ không đăng xuất ngay: nút 32px ở góc màn
+        // hình rất dễ chạm nhầm.
+        var b = document.createElement('b'); b.textContent = u.name || 'Tài khoản';
+        var sm = document.createElement('small'); sm.textContent = u.email || '';
+        var ra = document.createElement('button'); ra.type = 'button'; ra.textContent = 'Đăng xuất';
+        menu.textContent = ''; menu.appendChild(b); menu.appendChild(sm); menu.appendChild(ra);
+        nut.addEventListener('click', function(e){
+          e.stopPropagation(); menu.classList.toggle('mo');
+        });
+        document.addEventListener('click', function(e){
+          if(!menu.contains(e.target)) menu.classList.remove('mo');
+        });
+        ra.addEventListener('click', function(){
+          ra.disabled = true;
+          fetch('/api/auth/logout', { method:'POST', credentials:'same-origin' })
+            .then(function(){ location.reload(); })
+            .catch(function(){ ra.disabled = false; });
+        });
+      } else {
+        var a = document.createElement('a');
+        a.className = 'vdtop-dn';
+        a.href = '/api/auth/login?next=' + encodeURIComponent(location.pathname + location.search);
+        a.textContent = 'Đăng nhập';
+        phai.appendChild(a);
+      }
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dung);
+  else dung();
+})();
+</script>
+<!-- /VDOCTOR TOP HEADER -->
+
+<div class="ptr-indicator" id="ptrIndicator"><div class="ptr-spinner" id="ptrSpinner"></div></div>
+
+<div class="hub-header-wrap">
+  <div class="app-header">
+    <button class="back-btn" onclick="goToHub()" title="Quay lại Hub" aria-label="Quay lại Hub">‹</button>
+    <div class="icon"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ctext x=%225%22 y=%2225%22 fill=%22%23ffffff%22 font-size=%2224%22%3EU%3C/text%3E%3C/svg%3E" alt="Tăng kali máu"></div>
+    <div class="header-text">
+      <h1>XỬ TRÍ TĂNG KALI MÁU</h1>
+      <p class="header-sub1">Phân tầng · Xử trí · Phác đồ Bộ Y tế</p>
+    </div>
+    <a class="auth-btn hidden" id="authBtn" href="api/auth/login.html">Đăng nhập</a>
+  </div>
+</div>
+
+<div class="summary-wrap">
+  <div class="summary-bar" id="summaryBar">
+    <div class="summary-k" id="sumK">-<small>mmol/L</small></div>
+    <div class="summary-sep"></div>
+    <div class="summary-mid">
+      <div class="summary-tier" id="sumTier">Chưa phân mức</div>
+      <div class="summary-flags" id="sumFlags">Chưa chọn dấu hiệu</div>
+    </div>
+    <button class="summary-go" type="button" id="sumGo">Xem xử trí</button>
+    <button class="summary-reset" type="button" id="sumReset" title="Chọn lại từ đầu">Làm lại</button>
+  </div>
+</div>
+
+<div class="shell">
+  <aside class="side" aria-label="Điều hướng">
+    <div class="side-card">
+      <a href="#menu" data-menu="1"><span class="n">00</span> Trang hướng dẫn</a>
+      <a href="#huong-dan-xu-tri" class="danger-link"><span class="n">01</span> Hướng dẫn xử trí</a>
+      <a href="article/bai/tang-kali-mau-chan-doan-xu-tri.html"><span class="n">02</span> Phác đồ điều trị</a>
+      <a href="#ecg"><span class="n">03</span> ECG tăng kali máu</a>
+      <a href="#phac-do"><span class="n">04</span> Các phương pháp hạ Kali máu</a>
+      <a href="#theo-doi"><span class="n">05</span> Theo dõi sau xử trí</a>
+      <a href="#loc-mau"><span class="n">06</span> Lọc máu cấp cứu</a>
+      <a href="#nguyen-nhan"><span class="n">07</span> Định hướng nguyên nhân</a>
+      <a href="#dac-biet"><span class="n">08</span> Tình huống đặc biệt</a>
+      <a href="#bai-viet"><span class="n">09</span> Bài viết &amp; tham khảo</a>
+    </div>
+    <p class="side-note">Hỗ trợ LS · Công cụ hỗ trợ quyết định lâm sàng, dành cho nhân viên y tế. Không thay thế đánh giá trực tiếp người bệnh và phác đồ của cơ sở.</p>
+  </aside>
+
+  <main class="content">
+
+    <!-- HƯỚNG DẪN (menu) -->
+    <div class="menu-card section" id="menuView">
+      <div class="menu-head"><strong>HƯỚNG DẪN</strong></div>
+      <div class="menu-list">
+        <button class="menu-item primary" type="button" data-view="huong-dan-xu-tri"><span class="mi-n">01</span><span class="mi-t"><b>Hướng dẫn xử trí</b><span>Chọn mức kali, xác nhận tình trạng bệnh nhân, thứ tự ưu tiên xử trí</span></span><span class="mi-a">›</span></button>
+        <a class="menu-item" href="article/bai/tang-kali-mau-chan-doan-xu-tri.html"><span class="mi-n">02</span><span class="mi-t"><b>Phác đồ điều trị</b><span>Bộ Y tế Việt Nam và VUNA + VNACCEMT 2026</span></span><span class="mi-a">›</span></a>
+        <button class="menu-item" type="button" data-view="phac-do"><span class="mi-n">03</span><span class="mi-t"><b>Các phương pháp hạ Kali máu</b><span>Cơ chế, chỉ định, liều và lưu ý của từng biện pháp</span></span><span class="mi-a">›</span></button>
+        <button class="menu-item" type="button" data-view="ecg"><span class="mi-n">04</span><span class="mi-t"><b>ECG tăng kali máu</b><span>Hình ảnh điển hình theo mức độ nặng dần</span></span><span class="mi-a">›</span></button>
+        <button class="menu-item" type="button" data-view="phac-do" data-anchor="lieu-insulin"><span class="mi-n">05</span><span class="mi-t"><b>Liều Insulin tĩnh mạch</b><span>Insulin nhanh phối hợp Glucose ưu trương</span></span><span class="mi-a">›</span></button>
+        <button class="menu-item" type="button" data-view="phac-do" data-anchor="lieu-calci"><span class="mi-n">06</span><span class="mi-t"><b>Liều Calci tĩnh mạch</b><span>Bảo vệ cơ tim khi có độc tính tim</span></span><span class="mi-a">›</span></button>
+        <button class="menu-item" type="button" data-view="loc-mau"><span class="mi-n">07</span><span class="mi-t"><b>Chỉ định lọc máu cấp cứu</b><span>Bảng tình huống và mức ưu tiên</span></span><span class="mi-a">›</span></button>
+        <button class="menu-item" type="button" data-view="theo-doi"><span class="mi-n">08</span><span class="mi-t"><b>Theo dõi sau xử trí</b><span>Mốc theo dõi kali, glucose và ECG</span></span><span class="mi-a">›</span></button>
+      </div>
+      <div class="menu-quick">
+        <a href="#nguyen-nhan">Định hướng nguyên nhân <span>›</span></a>
+        <a href="#dac-biet">Tình huống đặc biệt <span>›</span></a>
+        <a href="#bai-viet">Bài viết và tham khảo <span>›</span></a>
+      </div>
+    </div>
+
+    <div class="view-bar hidden" id="viewBar">
+      <button type="button" id="backMenu">‹ Hướng dẫn</button>
+      <span id="viewTitle"></span>
+    </div>
+
+    <!-- ══════════ MỤC LỚN: HƯỚNG DẪN XỬ TRÍ ══════════ -->
+    <section class="mega section view hidden" id="huong-dan-xu-tri">
+      <div class="mega-head">
+        <div class="mega-eyebrow">CÔNG CỤ HỖ TRỢ QUYẾT ĐỊNH</div>
+        <h2>HƯỚNG DẪN XỬ TRÍ</h2>
+        <p>Ba bước: chọn mức kali, xác nhận tình trạng bệnh nhân, nhận thứ tự xử trí. Con số kali đơn thuần không quyết định mức khẩn cấp.</p>
+      </div>
+      <div class="mega-body">
+
+        <!-- CARD 1 -->
+        <section class="card" id="buoc-1">
+          <div class="card-head">
+            <div class="step">1</div>
+            <div><h2>Chọn mức kali máu hiện tại</h2><p>Một chạm. Chọn xong sẽ chuyển sang bước xác nhận tình trạng bệnh nhân.</p></div>
+          </div>
+          <div class="card-body">
+            <div class="k-list" role="group" aria-label="Chọn mức kali máu">
+              <button class="k-btn" type="button" data-level="0"><span class="k-dot"></span><span class="k-range">≤ 5,0<small>MMOL/L</small></span><span class="k-label">Chưa xác nhận tăng kali</span></button>
+              <button class="k-btn" type="button" data-level="1"><span class="k-dot"></span><span class="k-range">5,1-5,9<small>MMOL/L</small></span><span class="k-label">Tăng kali nhẹ</span></button>
+              <button class="k-btn" type="button" data-level="2"><span class="k-dot"></span><span class="k-range">6,0-6,4<small>MMOL/L</small></span><span class="k-label">Tăng kali trung bình</span></button>
+              <button class="k-btn" type="button" data-level="3"><span class="k-dot"></span><span class="k-range">6,5-6,9<small>MMOL/L</small></span><span class="k-label">Tăng kali nặng, nguy cơ cao</span></button>
+              <button class="k-btn" type="button" data-level="4"><span class="k-dot"></span><span class="k-range">≥ 7,0<small>MMOL/L</small></span><span class="k-label">Tăng kali rất nặng, xử trí cấp cứu</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD 2 -->
+        <section class="card hidden" id="buoc-2">
+          <div class="card-head">
+            <div class="step">2</div>
+            <div><h2>Tình trạng bệnh nhân</h2><p>Bật hoặc tắt các dấu hiệu đang có. Không có dấu hiệu nào thì để trống rồi bấm xác nhận.</p></div>
+          </div>
+          <div class="card-body">
+            <div id="checkArea">
+              <p class="group-title">A · Dấu hiệu độc tính, nâng mức xử trí</p>
+              <div class="checks">
+                <div class="chk severe">
+                  <input type="checkbox" id="f_ecgLate" data-flag="ecgLate">
+                  <label for="f_ecgLate"><strong>Bất thường ECG: QRS giãn, mất sóng P</strong><span>QRS giãn rộng, sóng P dẹt hoặc mất, sóng hình sin</span></label>
+                </div>
+                <div class="chk">
+                  <input type="checkbox" id="f_ecgEarly" data-flag="ecgEarly">
+                  <label for="f_ecgEarly"><strong>Bất thường ECG: sóng T cao nhọn</strong><span>Sóng T cao nhọn, đối xứng, đáy hẹp</span></label>
+                </div>
+                <div class="chk">
+                  <input type="checkbox" id="f_noEcg" data-flag="noEcg">
+                  <label for="f_noEcg"><strong>Chưa làm được ECG</strong><span>Chưa có điện tâm đồ tại thời điểm quyết định. Kali từ 6,5 trở lên thì không chờ ECG mới dùng Calci</span></label>
+                </div>
+                <div class="chk severe">
+                  <input type="checkbox" id="f_unstable" data-flag="unstable">
+                  <label for="f_unstable"><strong>Loạn nhịp hoặc huyết động không ổn định</strong><span>Nhịp chậm nặng, nhịp nhanh thất, rung thất, tụt huyết áp</span></label>
+                </div>
+                <div class="chk severe">
+                  <input type="checkbox" id="f_weak" data-flag="weak">
+                  <label for="f_weak"><strong>Yếu cơ hoặc liệt tiến triển</strong><span>Yếu chi tăng dần, dị cảm nặng, giảm phản xạ</span></label>
+                </div>
+                <div class="chk severe">
+                  <input type="checkbox" id="f_rapid" data-flag="rapid">
+                  <label for="f_rapid"><strong>Kali đang tăng nhanh</strong><span>Tăng rõ so với xét nghiệm trước, hoặc còn nguồn giải phóng kali</span></label>
+                </div>
+              </div>
+
+              <p class="group-title">B · Bối cảnh làm đổi hướng xử trí</p>
+              <div class="checks">
+                <div class="chk">
+                  <input type="checkbox" id="f_anuria" data-flag="anuria">
+                  <label for="f_anuria"><strong>Vô niệu hoặc thiểu niệu nặng</strong><span>Nước tiểu rất ít hoặc không có, thận gần như không thải được kali</span></label>
+                </div>
+                <div class="chk">
+                  <input type="checkbox" id="f_esrd" data-flag="esrd">
+                  <label for="f_esrd"><strong>Bệnh thận giai đoạn cuối, đang lọc máu chu kỳ</strong><span>Lọc màng bụng, lọc máu chu kỳ</span></label>
+                </div>
+                <div class="chk">
+                  <input type="checkbox" id="f_fluid" data-flag="fluid">
+                  <label for="f_fluid"><strong>Quá tải dịch hoặc phù phổi</strong><span>Không kiểm soát được bằng nội khoa</span></label>
+                </div>
+                <div class="chk">
+                  <input type="checkbox" id="f_acidosis" data-flag="acidosis">
+                  <label for="f_acidosis"><strong>Toan chuyển hóa nặng</strong><span>Đặc biệt toan tăng chloride, khoảng trống anion bình thường</span></label>
+                </div>
+                <div class="chk">
+                  <input type="checkbox" id="f_refractory" data-flag="refractory">
+                  <label for="f_refractory"><strong>Đáp ứng kém với điều trị nội khoa</strong><span>Kali không giảm hoặc tái tăng sau lợi tiểu và biện pháp chuyển kali</span></label>
+                </div>
+                <div class="chk severe">
+                  <input type="checkbox" id="f_digitalis" data-flag="digitalis">
+                  <label for="f_digitalis"><strong>Nghi ngộ độc digitalis</strong><span>Cần áp dụng phác đồ ngộ độc digitalis và hội chẩn ICU</span></label>
+                </div>
+                <div class="chk">
+                  <input type="checkbox" id="f_chronic" data-flag="chronic">
+                  <label for="f_chronic"><strong>Tăng kali mạn tính, ổn định</strong><span>Bệnh thận mạn hoặc lọc máu chu kỳ, kali vẫn quanh mức cũ, không tăng thêm so với mức nền</span></label>
+                </div>
+                <div class="chk">
+                  <input type="checkbox" id="f_pseudo" data-flag="pseudo">
+                  <label for="f_pseudo"><strong>Nghi giả tăng kali</strong><span>Mẫu tan máu, garo lâu, lấy máu khó, tăng tiểu cầu hoặc bạch cầu</span></label>
+                </div>
+              </div>
+
+              <div class="confirm-row">
+                <button class="btn-solid" type="button" id="confirmBtn">XÁC NHẬN</button>
+                <span class="confirm-hint" id="confirmHint">Bấm để xem lại một lần nữa trước khi ra hướng xử trí.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD 3 -->
+        <section id="ket-qua" class="hidden">
+          <div class="result hidden" id="resultCard" aria-live="polite">
+            <div class="result-top">
+              <div class="result-kbox"><b id="resKRange">-</b><span>MMOL/L</span></div>
+              <div class="result-copy">
+                <span class="urgency" id="resUrgency">CHƯA PHÂN MỨC</span>
+                <h2 id="resTitle">-</h2>
+                <p class="result-action" id="resAction"></p>
+                <p class="result-why" id="resWhy"></p>
+              </div>
+            </div>
+            <div class="result-body">
+              <div id="resAlerts"></div>
+              <p class="todo-title">Ưu tiên xử trí</p>
+              <div class="todo" id="resTodo"></div>
+              <div class="result-more">
+                <a href="#phac-do">Phác đồ điều trị đầy đủ ›</a>
+                <a href="#theo-doi">Theo dõi sau xử trí ›</a>
+                <a href="#nguyen-nhan">Định hướng nguyên nhân ›</a>
+              </div>
+              <div class="result-source" id="resSource"></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ══════════ ECG ══════════ -->
+    <section class="section card view hidden" id="ecg">
+      <div class="card-head">
+        <div class="step">02</div>
+        <div><h2>ECG trong tăng kali máu</h2><p>Hình ảnh minh họa theo mức độ nặng dần. Đây là hình vẽ mô phỏng, không phải ECG thật của người bệnh.</p></div>
+      </div>
+      <div class="card-body">
+        <div class="treat-name">Biến đổi điện tim theo mức độ tăng kali máu</div>
+        <p style="margin:0 0 20px;line-height:1.55">Sự tương quan giữa nồng độ kali huyết thanh và các biểu hiện trên điện tim không phải lúc nào cũng chặt chẽ. Tuy nhiên, các biến đổi ECG trong tăng kali máu thường diễn tiến theo một trình tự sinh lý bệnh học tương đối điển hình, từ rối loạn tái cực, đến rối loạn dẫn truyền, và cuối cùng có thể tiến triển đến ngừng tuần hoàn.</p>
+        <div class="treat-name">Giai đoạn sớm</div>
+        <p style="margin:0 0 10px;line-height:1.55">Các biến đổi chủ yếu liên quan đến quá trình tái cực thất.</p>
+        <ul class="note-list" style="margin-bottom:22px"><li>Sóng T cao, nhọn, đối xứng, đáy hẹp, thường rõ ở các chuyển đạo trước tim, đặc biệt V2–V3.</li><li>Khoảng QT ngắn lại do thời gian tái cực bị rút ngắn.</li></ul>
+        <div class="treat-name">Khi kali tiếp tục tăng</div>
+        <p style="margin:0 0 10px;line-height:1.55">Hệ thống dẫn truyền bắt đầu bị ức chế, đặc biệt tại tâm nhĩ và nút nhĩ–thất.</p>
+        <ul class="note-list" style="margin-bottom:22px"><li>Sóng P dẹt, giãn rộng rồi giảm dần biên độ.</li><li>Khoảng PR kéo dài do giảm dẫn truyền qua nút nhĩ–thất.</li><li>Phức bộ QRS bắt đầu giãn rộng, ban đầu vẫn còn giữ hình dạng, sau đó biến dạng dần.</li></ul>
+        <div class="treat-name">Giai đoạn nặng</div>
+        <p style="margin:0 0 10px;line-height:1.55">Rối loạn dẫn truyền trở nên rõ rệt và nguy cơ loạn nhịp đe dọa tính mạng tăng cao.</p>
+        <ul class="note-list" style="margin-bottom:22px"><li>Sóng P có thể mất hoàn toàn.</li><li>Có thể xuất hiện nhịp thoát bộ nối hoặc nhịp thoát thất.</li><li>QRS giãn rộng rõ, có thể xuất hiện block nhánh hoặc các rối loạn dẫn truyền mới.</li><li>Khi QRS tiếp tục giãn và hòa lẫn với sóng T, ECG tạo thành dạng sóng hình sin.</li></ul>
+        <p style="margin:0 0 20px;line-height:1.55">Sóng hình sin là dấu hiệu tiền ngừng tuần hoàn. Nếu không được xử trí kịp thời, người bệnh có thể tiến triển đến rung thất hoặc vô tâm thu.</p>
+        <img loading="lazy" decoding="async" src="./tangkali-97b0538a1c46.png" alt="6 hình minh họa biến đổi ECG trong tăng kali máu: sóng T cao nhọn, nhịp bộ nối mất sóng P, PR kéo dài, QRS giãn rộng, nhịp chậm, sóng hình sin" style="display:block;width:100%;height:auto">
+      </div>
+    </section>
+
+    <!-- ══════════ PHÁC ĐỒ ══════════ -->
+    <section class="section card view hidden" id="phac-do">
+      <div class="card-head">
+        <div class="step hot">03</div>
+        <div><h2>Các phương pháp hạ Kali máu</h2><p>Cơ chế, chỉ định, liều và lưu ý của từng biện pháp. Bốn nhóm theo thứ tự: bảo vệ cơ tim, chuyển kali vào tế bào, loại kali khỏi cơ thể, chặn nguồn kali. Thuốc đang được chỉ định theo lựa chọn của bạn sẽ được đánh dấu.</p></div>
+      </div>
+      <div class="card-body">
+        <div id="treatmentGroups">
+
+          <section class="treat-group">
+            <div class="treat-group-head">
+              <div class="treat-index">1</div>
+              <div><h4>BẢO VỆ CƠ TIM</h4><div class="sub">Tác dụng trong vài phút, không làm giảm kali máu</div></div>
+            </div>
+            <div class="treat-list">
+              <div class="treat-item" data-treat="calcium" id="lieu-calci">
+                <div class="treat-name">Calci gluconat 10% tĩnh mạch</div>
+                <div class="treat-block">
+                  <span class="treat-label">Cơ chế</span>
+                  <p class="treat-text">Tăng kali máu làm giảm điện thế nghỉ của màng tế bào cơ tim, dẫn đến tăng tính kích thích và nguy cơ loạn nhịp. Calci đường tĩnh mạch đối kháng trực tiếp tác động điện sinh lý của kali, ổn định điện thế màng tế bào cơ tim và giảm nguy cơ rung thất, nhịp nhanh thất, ngừng tim.</p>
+                </div>
+                <div class="treat-block">
+                  <span class="treat-label">Chỉ định</span>
+                  <ul class="note-list"><li>Tăng kali máu có thay đổi điện tim.</li><li>Loạn nhịp hoặc ngừng tim do tăng kali máu.</li><li>Có thể cân nhắc điều trị theo kinh nghiệm nếu kali từ <b>6,5 mmol/L</b> trở lên trong khi chưa kịp làm điện tim.</li></ul>
+                </div>
+                <div class="treat-block">
+                  <span class="treat-label">Khởi phát và thời gian</span>
+                  <div class="fact-grid"><div class="fact"><b>Bắt đầu</b><span>1 - 3 phút</span></div><div class="fact"><b>Kéo dài</b><span>30 - 60 phút</span></div></div>
+                </div>
+                <div class="treat-block dose-hl">
+                  <span class="treat-label">Liều</span>
+                  <div class="dose-box">
+                    <div class="dose-line"><span class="dose-alt">Cách 1</span><b>Calci gluconat 10% ống 10 mL (1 g) x 01 ống</b>, tiêm tĩnh mạch chậm trong <b>2-3 phút</b>.<span class="dose-src">Nguồn: QĐ 2388/BYT (2024)</span></div>
+                    <div class="dose-line"><span class="dose-alt">Cách 2</span><b>Calci gluconat 10% ống 10 mL x 03 ống (3 g)</b>, tiêm tĩnh mạch chậm trong <b>10 phút</b>.<span class="dose-caution">Có thể lặp lại sau 5 phút nếu ECG chưa cải thiện.</span><span class="dose-src">Nguồn: Khuyến cáo VUNA + VNACCEMT 2026</span></div>
+                    <div class="dose-line"><span class="dose-alt">Nếu chỉ có Calci clorid</span><b>Calci clorid 10% ống 5 mL (0,5 g) x 02 ống</b>, tiêm tĩnh mạch chậm trong <b>3-5 phút</b> qua tĩnh mạch lớn, ưu tiên khi đe dọa ngừng tim.<span class="dose-caution">Có thể lặp lại sau 5 phút nếu ECG chưa cải thiện.</span><span class="dose-src">Nguồn: Khuyến cáo VUNA + VNACCEMT 2026</span></div>
+                  </div>
+                </div>
+                <div class="caution-box"><div class="cb-head"><i>!</i>Cảnh báo và lưu ý</div><ul><li><b>Calci không làm giảm kali máu.</b> Vai trò là ổn định màng tế bào cơ tim trong lúc các biện pháp hạ kali bắt đầu tác dụng, luôn phải phối hợp biện pháp chuyển và loại kali khỏi cơ thể.</li><li><b>Không trì hoãn</b> khi đã có chỉ định, kể cả khi đang chờ kết quả xét nghiệm lặp lại.</li><li><b>Không dùng thường quy trong ngộ độc digitalis</b>, cân nhắc dùng thay thế bằng <b>Magie sulfat</b> tĩnh mạch.</li><li>Theo dõi ECG trong và sau khi tiêm để đánh giá đáp ứng.</li><li><b>Không trộn muối Calci với Natri bicarbonat</b> trong cùng bơm tiêm, dịch truyền hoặc đường truyền.</li><li>Thoát mạch gây <b>hoại tử mô</b>, nguy cơ cao hơn với Calci clorid. Ưu tiên tĩnh mạch lớn hoặc catheter trung tâm.</li></ul></div>
+              </div>
+            </div>
+            <p class="treat-source">Nguồn: Bộ Y tế, Quyết định 2388/QĐ-BYT (2024); Khuyến cáo VUNA + VNACCEMT 2026.</p>
+          </section>
+
+          <section class="treat-group">
+            <div class="treat-group-head">
+              <div class="treat-index">2</div>
+              <div><h4>CHUYỂN KALI VÀO TẾ BÀO</h4><div class="sub">Hạ kali tạm thời trong vài giờ, không loại kali khỏi cơ thể</div></div>
+            </div>
+            <div class="treat-list">
+              <div class="treat-item" data-treat="insulin" id="lieu-insulin">
+                <div class="treat-name">Insulin nhanh phối hợp Glucose</div>
+                <div class="treat-block">
+                  <span class="treat-label">Cơ chế</span>
+                  <p class="treat-text">Insulin hoạt hóa bơm Na<sup>+</sup>/K<sup>+</sup>-ATPase và huy động các thành phần bơm nội bào ra màng tế bào, đẩy natri ra ngoài và tăng thu nhận kali vào trong tế bào. Tác dụng này <b>độc lập</b> với tác dụng gây hạ đường máu của insulin.</p>
+                </div>
+                <div class="treat-block">
+                  <span class="treat-label">Chỉ định</span>
+                  <ul class="note-list"><li>Tăng kali máu mức độ trung bình đến nặng, kali từ <b>6,0 mmol/L</b> trở lên.</li><li>Là <b>liệu pháp nền tảng</b> trong điều trị tăng kali máu cấp.</li></ul>
+                </div>
+                <div class="treat-block">
+                  <span class="treat-label">Khởi phát và thời gian</span>
+                  <div class="fact-grid"><div class="fact"><b>Bắt đầu</b><span>10 - 20 phút</span></div><div class="fact"><b>Đỉnh</b><span>30 - 60 phút</span></div><div class="fact"><b>Kéo dài</b><span>2 - 6 giờ</span></div><div class="fact"><b>Mức hạ kali</b><span>0,5 - 1,2 mmol/L</span></div></div>
+                </div>
+                <div class="treat-block dose-hl">
+                  <span class="treat-label">Liều</span>
+                  <div class="dose-box">
+                    <div class="dose-line"><span class="dose-alt">Cách 1</span><b>Insulin nhanh 10-15 IU</b> (lọ 100 IU/mL, tương đương 0,1-0,15 mL), pha vào <b>Glucose 10% chai 500 mL x 01 chai</b>, truyền tĩnh mạch trong <b>15-30 phút</b>.<span class="dose-src">Nguồn: QĐ 2388/BYT (2024)</span></div>
+                    <div class="dose-line"><span class="dose-alt">Cách 2 · ưu tiên khi có quá tải dịch hoặc phù phổi</span><b>Insulin nhanh 10 IU</b>, pha vào <b>Glucose 50% 50 mL</b> (hoặc Glucose 20% 125 mL), truyền tĩnh mạch trong <b>15-30 phút</b>.<span class="dose-src">Nguồn: Khuyến cáo VUNA + VNACCEMT 2026</span></div>
+                  </div>
+                </div>
+                <div class="caution-box"><div class="cb-head"><i>!</i>Cảnh báo và lưu ý</div><ul><li>Nếu đường máu mao mạch trước điều trị <b>dưới 7,0 mmol/L</b>: sau liều glucose ban đầu, truyền <b>Glucose 10% 50 mL/giờ trong 5 giờ</b> (25 g).</li><li>Khi glucose máu <b>trên 11,1 mmol/L</b>, có thể dùng insulin mà không cần bổ sung glucose.</li><li>Tác dụng chỉ kéo dài vài giờ, <b>kali có thể tái tăng</b> nếu chưa loại được kali khỏi cơ thể.</li></ul></div>
+              </div>
+
+              <div class="treat-item" data-treat="salbutamol">
+                <div class="treat-name">Salbutamol khí dung</div>
+                <div class="treat-block">
+                  <span class="treat-label">Cơ chế</span>
+                  <p class="treat-text">Salbutamol là chất chủ vận thụ thể β<sub>2</sub>-adrenergic, thúc đẩy dịch chuyển kali vào trong tế bào thông qua hoạt hóa bơm Na<sup>+</sup>/K<sup>+</sup>-ATPase. Đường tĩnh mạch và đường khí dung có hiệu quả tương đương.</p>
+                </div>
+                <div class="treat-block">
+                  <span class="treat-label">Chỉ định</span>
+                  <ul class="note-list"><li>Điều trị <b>hỗ trợ</b>, phối hợp với Insulin và Glucose.</li><li><b>Không</b> khuyến cáo dùng đơn trị trong tăng kali máu nặng.</li><li>Phối hợp Salbutamol với Insulin và Glucose hiệu quả hơn từng liệu pháp đơn độc.</li></ul>
+                </div>
+                <div class="treat-block">
+                  <span class="treat-label">Khởi phát và thời gian</span>
+                  <div class="fact-grid"><div class="fact"><b>Bắt đầu</b><span>Khoảng 30 phút</span></div><div class="fact"><b>Đỉnh</b><span>60 - 120 phút</span></div><div class="fact"><b>Kéo dài</b><span>Từ 2 giờ trở lên</span></div><div class="fact"><b>Mức hạ kali</b><span>0,5 - 1,0 mmol/L</span></div></div>
+                </div>
+                <div class="treat-block dose-hl">
+                  <span class="treat-label">Liều</span>
+                  <div class="dose-box">
+                    <div class="dose-line"><b>Salbutamol dung dịch khí dung 5 mg/mL x 4 mL</b> (tổng 20 mg), khí dung trong khoảng <b>10 phút</b>.</div>
+                    <div class="dose-line"><span class="dose-alt">Nếu dùng dạng nang</span><b>Salbutamol nang khí dung 5 mg/2,5 mL x 04 nang</b> (tổng 20 mg).</div>
+                  </div>
+                </div>
+                <div class="caution-box"><div class="cb-head"><i>!</i>Cảnh báo và lưu ý</div><ul><li><b>Không thay thế được Insulin và Glucose</b> khi cần hạ kali khẩn.</li><li><b>20 - 40% người bệnh không đáp ứng</b>, đặc biệt ở bệnh thận mạn giai đoạn cuối và người đang dùng thuốc chẹn beta không chọn lọc.</li><li>Liều khí dung 10 - 20 mg <b>cao gấp 4 - 8 lần</b> liều điều trị hen, nên đối chiếu kỹ trước khi ra y lệnh.</li><li>Nếu không khí dung được, có thể dùng <b>Salbutamol 0,5 mg tiêm tĩnh mạch</b>, nhưng vẫn ưu tiên khí dung vì dễ dùng và ít tác dụng phụ hơn.</li><li>Run tay, hồi hộp, nhịp nhanh và tăng đường máu nhẹ. Thận trọng ở bệnh mạch vành và loạn nhịp nhanh.</li></ul></div>
+              </div>
+
+              <div class="treat-item" data-treat="bicarbonate">
+                <div class="treat-name">Natri bicarbonat <span class="tag gray">KHÔNG THƯỜNG QUY</span></div>
+                <div class="treat-block">
+                  <span class="treat-label">Cơ chế</span>
+                  <p class="treat-text">Truyền Natri bicarbonat thúc đẩy thu nhận kali vào cơ vân thông qua tăng đồng vận chuyển natri - bicarbonat và trao đổi Na<sup>+</sup> - H<sup>+</sup>, từ đó làm tăng nồng độ natri nội bào và tăng hoạt tính bơm Na<sup>+</sup>/K<sup>+</sup>-ATPase.</p>
+                </div>
+                <div class="treat-block">
+                  <span class="treat-label">Chỉ định</span>
+                  <ul class="note-list"><li>Khuyến cáo VUNA + VNACCEMT 2026 chỉ định khi có <b>toan chuyển hóa nặng, pH dưới 7,10</b>.</li><li>Liều theo khuyến cáo 2026: <b>50 - 100 mmol truyền tĩnh mạch trong 30 phút</b>, ưu tiên dung dịch đẳng trương 1,4%.</li><li>Bộ Y tế: dùng khi có toan chuyển hóa cấp tăng chloride hoặc khoảng trống anion bình thường, tức là khi có chỉ định kiềm hóa phù hợp.</li></ul>
+                </div>
+                <div class="treat-block dose-hl">
+                  <span class="treat-label">Liều</span>
+                  <div class="dose-box">
+                    <div class="dose-line"><b>Natri bicarbonat 1,4% x 300 mL</b>, truyền tĩnh mạch, tương đương khoảng 50 mmol.</div>
+                    <div class="dose-line"><span class="dose-alt">Nếu dùng dạng ống ưu trương</span><b>Natri bicarbonat 8,4% ống 10 mL x 05 ống</b> (50 mmol), pha loãng trước khi truyền.</div>
+                  </div>
+                </div>
+                <div class="caution-box"><div class="cb-head"><i>!</i>Cảnh báo và lưu ý</div><ul><li><b>Không truyền chung đường</b> với dung dịch chứa Calci.</li><li><b>Tránh bolus bicarbonat ưu trương</b> nếu không thật cần thiết, đặc biệt khi đang phù phổi, tăng huyết áp hoặc vô niệu.</li><li>Quá tải natri và dịch, kiềm chuyển hóa, tăng natri máu. Thận trọng quá tải dịch ở người suy thận và suy tim.</li><li>Hiệu quả hạ kali khi dùng đơn độc yếu, <b>không thay thế Insulin và Glucose</b>.</li></ul></div>
+              </div>
+            </div>
+            <p class="treat-source">Nguồn: Bộ Y tế, Quyết định 2388/QĐ-BYT (2024); Khuyến cáo VUNA + VNACCEMT 2026.</p>
+          </section>
+
+          <section class="treat-group">
+            <div class="treat-group-head">
+              <div class="treat-index">3</div>
+              <div><h4>LOẠI KALI KHỎI CƠ THỂ</h4><div class="sub">Nhóm biện pháp duy nhất làm giảm tổng lượng kali</div></div>
+            </div>
+            <div class="treat-list">
+              <div class="treat-item" data-treat="dialysis">
+                <div class="treat-name">Lọc máu <span class="tag blue">BIỆN PHÁP QUYẾT ĐỊNH</span></div>
+                <div class="treat-block">
+                  <span class="treat-label">Cơ chế</span>
+                  <p class="treat-text">Máu được dẫn qua màng lọc, tiếp xúc với dịch lọc có nồng độ kali thấp, kali khuếch tán từ huyết tương vào dịch lọc; siêu lọc góp phần nhỏ. Lọc máu liên tục loại kali chủ yếu bằng đối lưu hoặc kết hợp khuếch tán và đối lưu nên kali thay đổi từ từ, ổn định hơn. Lọc màng bụng loại kali bằng khuếch tán thụ động qua phúc mạc vào dịch lọc gần như không chứa kali.</p>
+                </div>
+                <div class="treat-block">
+                  <span class="treat-label">Chỉ định</span>
+                  <ul class="note-list"><li><b>Lọc máu ngắt quãng</b>: kali từ 6,5 mmol/L trở lên; tăng kali kèm biến đổi điện tim; tăng kali không đáp ứng điều trị nội khoa; kali từ 5,5 mmol/L trở lên trong bệnh cảnh phân huỷ mô mạnh. Ưu tiên khi huyết động ổn định.</li><li><b>Lọc máu liên tục</b>: tăng kali nặng ở người huyết động không ổn định, đang dùng vận mạch, suy đa tạng, ARDS, tiêu cơ vân hoặc ly giải khối u kéo dài, hoặc nơi không sẵn có lọc ngắt quãng.</li><li><b>Lọc màng bụng</b>: khi không thể lọc máu ngoài thận, khó tiếp cận mạch máu, nguy cơ tụt huyết áp cao, người bệnh đã có sẵn catheter lọc màng bụng, hoặc trẻ sơ sinh và trẻ nhỏ.</li></ul>
+                </div>
+                <div class="treat-block">
+                  <span class="treat-label">Khởi phát và thời gian</span>
+                  <div class="fact-grid"><div class="fact"><b>Bắt đầu</b><span>20 - 30 phút</span></div><div class="fact"><b>Đỉnh</b><span>2 - 3 giờ</span></div><div class="fact"><b>Tốc độ hạ kali</b><span>1 - 1,5 mmol/L trong giờ đầu</span></div><div class="fact"><b>Tái tăng sau lọc</b><span>Mất 35% mức giảm sau 1 giờ, gần 70% sau 6 giờ</span></div></div>
+                </div>
+                <div class="treat-block">
+                  <span class="treat-label">Kỹ thuật lọc máu liên tục</span>
+                  <ul class="note-list"><li>Dịch lọc hoặc dịch thay thế có nồng độ kali <b>0 - 2 mmol/L</b>. Không dùng dịch tiêu chuẩn 4 mmol/L vì sẽ hạn chế khả năng đào thải.</li><li>Tốc độ dịch thay thế khuyến cáo <b>25 - 35 mL/kg/giờ</b>.</li><li>Theo dõi điện giải đồ <b>mỗi 6 giờ</b> để điều chỉnh nồng độ kali trong dịch lọc kịp thời.</li></ul>
+                </div>
+                <div class="treat-block dose-hl">
+                  <span class="treat-label">Phương thức</span>
+                  <div class="dose-box">
+                    <div class="dose-line"><b>Thận nhân tạo ngắt quãng</b>: loại kali nhanh nhất, ưu tiên khi huyết động cho phép.</div>
+                    <div class="dose-line"><b>Lọc máu liên tục</b>: khi cần lọc kéo dài hoặc người bệnh không ổn định huyết động.</div>
+                  </div>
+                </div>
+                <div class="caution-box"><div class="cb-head"><i>!</i>Cảnh báo và lưu ý</div><ul><li><b>Hội chẩn Thận nhân tạo hoặc Hồi sức sớm</b>, không chờ đến khi các biện pháp nội khoa thất bại hoàn toàn.</li><li>Trong lúc chuẩn bị lọc, <b>vẫn tiếp tục</b> bảo vệ cơ tim và chuyển kali vào tế bào theo chỉ định.</li><li><b>Tăng kali trở lại sau lọc luôn xảy ra</b> do kali từ nội bào tái phân bố ra ngoài. Không kết thúc theo dõi ngay sau cuộc lọc.</li><li>Lọc máu ngắt quãng có nguy cơ <b>tụt huyết áp</b>, chuột rút, đau ngực, đau lưng, loạn nhịp, đau đầu, buồn nôn.</li><li>Lọc máu liên tục có thể gây hạ kali, hạ phosphat, hạ magie, giảm thân nhiệt, tắc sợi lọc và chảy máu do thuốc chống đông.</li><li><b>Chống chỉ định lọc màng bụng</b>: viêm phúc mạc, viêm ruột thừa, tắc ruột, thủng ruột, rò ổ bụng, rò cơ hoành. Tốc độ loại kali chậm hơn lọc máu.</li></ul></div>
+              </div>
+
+              <div class="treat-item" data-treat="diuretic">
+                <div class="treat-name">Furosemid</div>
+                <div class="treat-block">
+                  <span class="treat-label">Cơ chế</span>
+                  <p class="treat-text">Ức chế tái hấp thu Na<sup>+</sup>, K<sup>+</sup> và Cl<sup>-</sup> tại vùng đỉnh màng tế bào đoạn lên quai Henle do cạnh tranh với kênh Cl<sup>-</sup> của hệ đồng vận chuyển.</p>
+                </div>
+                <div class="treat-block">
+                  <span class="treat-label">Chỉ định</span>
+                  <ul class="note-list"><li>Người bệnh <b>còn bài niệu</b>, đủ hoặc thừa dịch, và <b>không có tắc nghẽn đường bài xuất</b>.</li><li>Liều tăng dần theo đáp ứng. Khuyến cáo 2026 cho cấp cứu: khởi đầu 40 - 80 mg tiêm tĩnh mạch, tối đa 1000 mg/ngày, truyền liên tục hoặc chia tiêm mỗi 3 giờ.</li><li>Nếu có Bumetanid: tác dụng mạnh hơn Furosemid khoảng 40 lần, khởi đầu 0,5 - 1 mg tiêm tĩnh mạch.</li></ul>
+                </div>
+                <div class="treat-block">
+                  <span class="treat-label">Khởi phát và thời gian</span>
+                  <div class="fact-grid"><div class="fact"><b>Bắt đầu</b><span>5 - 10 phút tĩnh mạch</span></div><div class="fact"><b>Đường uống</b><span>30 - 60 phút</span></div><div class="fact"><b>Kéo dài</b><span>2 giờ tĩnh mạch, 6 - 8 giờ uống</span></div><div class="fact"><b>Mức hạ kali</b><span>0,5 - 1,0 mmol/L</span></div></div>
+                </div>
+                <div class="treat-block dose-hl">
+                  <span class="treat-label">Liều</span>
+                  <div class="dose-box">
+                    <div class="dose-line"><b>Furosemid ống 20 mg/2 mL x 02-03 ống</b> (tổng 40-60 mg), tiêm tĩnh mạch.</div>
+                  </div>
+                </div>
+                <div class="caution-box"><div class="cb-head"><i>!</i>Cảnh báo và lưu ý</div><ul><li><b>Không hiệu quả khi vô niệu</b> và không dùng thay cho lọc máu ở người bệnh vô niệu.</li><li>Không phải biện pháp hạ kali cấp cứu chính, hữu ích nhất khi kèm quá tải dịch.</li><li>Đánh giá thể tích trước khi dùng. Gây mất nước và rối loạn điện giải, hạ huyết áp, giảm thể tích tuần hoàn và <b>tổn thương thận cấp</b>.</li><li>Hạ magie máu có thể gây loạn nhịp, hạ calci máu, và làm tăng độc tính của <b>Digoxin</b>.</li><li>Tăng acid uric, thận trọng ở người bệnh gút. Dùng kéo dài gây nhiễm kiềm chuyển hóa giảm clo.</li><li>Liều cao kéo dài có độc tính trên dây VIII gây điếc, không phối hợp với kháng sinh nhóm aminosid.</li><li>Tiền hôn mê gan ở người bệnh xơ gan.</li></ul></div>
+              </div>
+
+              <div class="treat-item" data-treat="binder">
+                <div class="treat-name">Thuốc gắn kali đường tiêu hóa</div>
+                <div class="treat-block">
+                  <span class="treat-label">Cơ chế</span>
+                  <p class="treat-text">Các thuốc gắn kali giữ ion K<sup>+</sup> trong lòng ống tiêu hóa và thải ra ngoài theo phân. <b>SZC</b> có tính chọn lọc cao với K<sup>+</sup>, trao đổi K<sup>+</sup> lấy H<sup>+</sup> và Na<sup>+</sup> trên toàn bộ đường tiêu hóa. <b>Patiromer</b> là polymer trao đổi cation không hấp thu, dùng calci làm cation trao đổi, ion hóa hoàn toàn ở pH đại tràng. <b>Polystyren sulfonat</b> là nhựa resin trao đổi cation thế hệ cũ, trao đổi natri hoặc calci lấy kali chủ yếu tại ruột già.</p>
+                </div>
+                <div class="treat-block">
+                  <span class="treat-label">Chỉ định</span>
+                  <ul class="note-list"><li>Trong tăng kali máu nặng: <b>dùng sớm, không trì hoãn</b>, đồng thời với Insulin - Glucose và Salbutamol. Chọn một loại theo thứ tự ưu tiên tuỳ sự sẵn có của đơn vị.</li><li>Tăng kali mức trung bình, phối hợp với lợi tiểu quai để loại kali khỏi cơ thể.</li><li>Kali 5,5 - 5,9 mmol/L: xem xét dùng chất gắn kali thế hệ mới ngay từ mức này nếu có bệnh thận mạn, đang dùng thuốc ức chế hệ renin - angiotensin - aldosteron, hoặc không thể tiếp cận lọc máu.</li></ul>
+                </div>
+                <div class="treat-block dose-hl">
+                  <span class="treat-label">Cách dùng</span>
+                  <div class="dose-box">
+                    <div class="dose-line"><span class="dose-alt">SZC · ưu tiên 1</span><b>Sodium zirconium cyclosilicate 10 g x 3 lần/ngày</b>, tối đa 48 giờ. Khuấy toàn bộ thuốc trong khoảng 45 mL nước, uống ngay, tráng ly và uống hết. Duy trì 5 - 10 g/lần/ngày.<span class="dose-caution">Bắt đầu tác dụng khoảng 1 giờ, rõ rệt sau 4 giờ.</span></div>
+                    <div class="dose-line"><span class="dose-alt">Patiromer · ưu tiên 2</span><b>8,4 g/ngày</b>, tăng dần mỗi 8,4 g sau mỗi tuần theo kali máu, tối đa 25,2 g/ngày.<span class="dose-caution">Bắt đầu tác dụng khoảng 7 giờ.</span></div>
+                    <div class="dose-line"><span class="dose-alt">Polystyren sulfonat · ưu tiên 3</span><b>Uống 15 g/lần x 1 - 4 lần/ngày</b>, pha 1 g với 3 - 4 mL nước hoặc siro. <b>Thụt trực tràng 30 - 50 g mỗi 6 giờ</b> khi nôn, tắc ruột hoặc liệt ruột.<span class="dose-caution">Bắt đầu tác dụng từ trên 4 giờ đến vài ngày.</span></div>
+                    <div class="dose-line">Liều và thời gian dùng tuỳ mức độ nặng và tình trạng kháng trị, theo thuốc sẵn có và phác đồ của cơ sở.</div>
+                  </div>
+                </div>
+                <div class="caution-box"><div class="cb-head"><i>!</i>Cảnh báo và lưu ý</div><ul><li><b>Không được coi là đã loại kali</b> khi mới chỉ dùng thuốc gắn kali.</li><li><b>Không dùng thay cho Calci, Insulin - Glucose hay lọc máu</b> khi có độc tính tim, vì khởi phát tính bằng giờ.</li><li><b>Tương tác hấp thu thuốc uống</b>: SZC cách các thuốc uống khác ít nhất 2 giờ trước và sau; Patiromer và Polystyren sulfonat cách ít nhất 3 giờ, riêng người bệnh liệt dạ dày cần cách 6 giờ.</li><li>Polystyren sulfonat có thể gây <b>thiếu máu cục bộ đường tiêu hóa, loét, hoại tử và thủng ruột</b>, phần lớn ca báo cáo có phối hợp sorbitol. Ứ phân sau thụt, kết sỏi sau uống, chít hẹp hoặc tắc ruột khi pha không đủ loãng. Thận trọng ở người có bệnh lý đường tiêu hóa hoặc giảm nhu động ruột.</li><li>Hạ magie máu với cả Patiromer và Polystyren sulfonat, cần theo dõi và bù khi cần. Calci polystyren sulfonat gây tăng calci máu, Natri polystyren sulfonat gây tăng natri và hạ calci máu.</li><li>SZC làm tăng tạm thời pH dạ dày, có thể gây hạ kali máu và phù. Patiromer gây táo bón, tiêu chảy, đau bụng, đầy hơi.</li></ul></div>
+              </div>
+            </div>
+            <p class="treat-source">Nguồn: Bộ Y tế, Quyết định 3931/QĐ-BYT (2015), Quyết định 1493/QĐ-BYT (2015) và Quyết định 2388/QĐ-BYT (2024); Khuyến cáo VUNA + VNACCEMT 2026.</p>
+          </section>
+
+          <section class="treat-group">
+            <div class="treat-group-head">
+              <div class="treat-index">4</div>
+              <div><h4>CHẶN NGUỒN KALI ĐƯA VÀO</h4><div class="sub">Không hạ kali ngay, nhưng quyết định việc kali có tái tăng hay không</div></div>
+            </div>
+            <div class="treat-list">
+              <div class="treat-item">
+                <div class="treat-name">Nguồn kali ngoại sinh</div>
+                <div class="treat-block">
+                  <span class="treat-label">Việc cần làm</span>
+                  <ul class="note-list"><li><b>Ngừng ngay</b> thuốc uống, dịch truyền và thực phẩm chứa kali.</li><li>Rà soát dịch nuôi dưỡng tĩnh mạch, không bổ sung kali khi kali huyết thanh chưa về ngưỡng an toàn.</li><li>Hạn chế truyền các đơn vị máu đã lưu trữ <b>trên 1 tuần</b> vì nồng độ kali trong túi máu tăng theo thời gian.</li></ul>
+                </div>
+                <div class="treat-block">
+                  <span class="treat-label">Thuốc làm tăng kali</span>
+                  <ul class="note-list"><li><b>Ức chế men chuyển và chẹn thụ thể angiotensin</b>: giảm liều hoặc tạm ngừng nếu kali trên 5,5 mmol/L. Nếu đây là điều trị nền tảng, tìm biện pháp hạ kali khác trước khi quyết định ngừng.</li><li><b>Kháng viêm không steroid</b>: tránh dùng ở người bệnh thận mạn.</li><li><b>Lợi tiểu giữ kali</b>: thận trọng tuyệt đối khi phối hợp với ức chế men chuyển.</li><li><b>Trimethoprim</b>: theo dõi sát kali ở người già và người suy thận.</li></ul>
+                </div>
+                <div class="treat-block">
+                  <span class="treat-label">Chế độ ăn</span>
+                  <ul class="note-list"><li>Hạn chế nghiêm ngặt: chuối, cam, bơ, khoai tây, khoai lang, cà chua, rau xanh đậm, các loại đậu và <b>muối thay thế có chứa kali</b>.</li><li>Ưu tiên: táo, lê, dưa gang, bắp cải, dưa chuột, gạo trắng, mì.</li><li>Rau củ nên <b>luộc chần hai lần</b> trước khi chế biến. Tránh nước hầm xương và nước luộc rau vì chứa nhiều kali hòa tan.</li></ul>
+                </div>
+                <div class="caution-box"><div class="cb-head"><i>!</i>Cảnh báo và lưu ý</div><ul><li>Không bỏ sót <b>nguồn kali nội sinh</b>: cắt lọc sớm ổ hoại tử và ổ mủ, điều trị triệt để ổ nhiễm khuẩn, kiểm soát xuất huyết tiêu hóa để chặn giải phóng kali tiếp diễn.</li><li>Đây là nhóm quyết định việc kali <b>có tái tăng sau khi đã hạ hay không</b>. Bỏ qua nhóm này là lý do thường gặp khiến kali tăng lại sau điều trị.</li></ul></div>
+              </div>
+            </div>
+            <p class="treat-source">Nguồn: Khuyến cáo chẩn đoán và điều trị tăng kali máu, VUNA + VNACCEMT 2026, mục 4.1.4 và 4.2.1.3.</p>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ THEO DÕI ══════════ -->
+    <section class="section card view hidden" id="theo-doi">
+      <div class="card-head">
+        <div class="step">04</div>
+        <div><h2>Theo dõi sau xử trí</h2><p>Nhắc theo dõi theo từng thông số. App không chạy đồng hồ, các mốc giờ dùng để đối chiếu với y lệnh.</p></div>
+      </div>
+      <div class="card-body">
+        <div class="watch-grid">
+
+          <div class="watch-card">
+            <h4>ECG và monitor</h4>
+            <ul class="watch-lines">
+              <li>Theo dõi liên tục ở ca nặng.</li>
+              <li>Theo dõi liên tục khi có biến đổi ECG phù hợp tăng kali.</li>
+              <li>Đo lại ECG khi lâm sàng xấu đi, kể cả khi ECG trước đó bình thường.</li>
+            </ul>
+            <p class="watch-goal"><b>MỤC TIÊU</b>Phát hiện sớm block dẫn truyền, QRS giãn, nhịp chậm, nhịp nhanh thất và rung thất.</p>
+          </div>
+
+          <div class="watch-card">
+            <h4>Kali máu</h4>
+            <ul class="watch-lines">
+              <li>Đánh giá lại sớm sau khi bắt đầu điều trị.</li>
+              <li>Theo dõi tiếp để phát hiện kali tái tăng.</li>
+              <li>UKKA gợi ý các mốc 1, 2, 4, 6 và 24 giờ ở tăng kali vừa và nặng.</li>
+            </ul>
+            <p class="watch-goal"><b>MỤC TIÊU</b>Xác nhận đáp ứng và quyết định lặp lại hay chuyển chiến lược.</p>
+          </div>
+
+          <div class="watch-card">
+            <h4>Glucose</h4>
+            <ul class="watch-lines">
+              <li>Theo dõi sát sau khi dùng Insulin và Glucose.</li>
+              <li>Theo dõi dày hơn trong 6 giờ đầu.</li>
+              <li>Thận trọng hơn ở người suy thận, người gầy và người không ăn được.</li>
+            </ul>
+            <p class="watch-goal"><b>MỤC TIÊU</b>Phát hiện hạ đường huyết do điều trị.</p>
+          </div>
+
+          <div class="watch-card">
+            <h4>Nước tiểu và creatinine</h4>
+            <ul class="watch-lines">
+              <li>Theo dõi trong quá trình đánh giá nguyên nhân.</li>
+              <li>Theo dõi để ước lượng khả năng thải kali.</li>
+            </ul>
+            <p class="watch-goal"><b>MỤC TIÊU</b>Nhận diện tổn thương thận cấp, vô niệu, thiểu niệu và nhu cầu điều trị thay thế thận.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ LỌC MÁU ══════════ -->
+    <section class="section card view hidden" id="loc-mau">
+      <div class="card-head">
+        <div class="step">05</div>
+        <div><h2>Chỉ định lọc máu cấp cứu</h2><p>Ưu tiên nguồn Bộ Y tế. Quyết định cuối cùng cần hội chẩn Thận hoặc Hồi sức và phụ thuộc bối cảnh lâm sàng.</p></div>
+      </div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th style="width:70%">Tình huống</th><th>Mức ưu tiên</th></tr></thead>
+            <tbody>
+              <tr class="danger-row"><td><strong>Tăng kali đe dọa tính mạng kèm biến đổi ECG phù hợp tăng kali</strong><button class="info-btn" type="button" data-info="ecg" aria-label="Xem cơ sở chỉ định">i</button></td><td><span class="badge red">CẤP CỨU</span></td></tr>
+              <tr class="danger-row"><td><strong>Kali trên 6 mmol/L, tăng nhanh, kèm rối loạn nhịp trên ECG</strong><button class="info-btn" type="button" data-info="rapid" aria-label="Xem cơ sở chỉ định">i</button></td><td><span class="badge red">LỌC SỚM</span></td></tr>
+              <tr><td><strong>Điều trị kém đáp ứng, kali tiếp tục tăng hoặc tái tăng</strong><button class="info-btn" type="button" data-info="refractory" aria-label="Xem cơ sở chỉ định">i</button></td><td><span class="badge orange">CÂN NHẮC</span></td></tr>
+              <tr><td><strong>Vô niệu hoặc thiểu niệu rõ, không còn khả năng thải kali hiệu quả</strong><button class="info-btn" type="button" data-info="anuria" aria-label="Xem cơ sở chỉ định">i</button></td><td><span class="badge orange">LỌC SỚM HƠN</span></td></tr>
+              <tr><td><strong>Quá tải dịch hoặc phù phổi cấp không kiểm soát</strong><button class="info-btn" type="button" data-info="fluid" aria-label="Xem cơ sở chỉ định">i</button></td><td><span class="badge orange">CÂN NHẮC</span></td></tr>
+              <tr><td><strong>Toan chuyển hóa nặng, đặc biệt khi kèm suy thận hoặc tăng kali</strong><button class="info-btn" type="button" data-info="acidosis" aria-label="Xem cơ sở chỉ định">i</button></td><td><span class="badge orange">CÂN NHẮC</span></td></tr>
+              <tr><td><strong>Rối loạn điện giải hoặc toan kiềm không đáp ứng điều trị nội khoa</strong><button class="info-btn" type="button" data-info="electrolyte" aria-label="Xem cơ sở chỉ định">i</button></td><td><span class="badge orange">CÂN NHẮC</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="dialysis-note">
+          <h4>TRONG LÚC CHUẨN BỊ LỌC MÁU</h4>
+          <ul>
+            <li>Nếu có biến đổi ECG phù hợp tăng kali, bảo vệ cơ tim bằng Calci theo chỉ định.</li>
+            <li>Insulin và Glucose, có thể phối hợp Salbutamol, vẫn cần để hạ kali tạm thời trong khi chờ biện pháp loại kali.</li>
+            <li>Thận nhân tạo ngắt quãng loại kali nhanh, lựa chọn phương thức phụ thuộc huyết động và điều kiện cơ sở.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ NGUYÊN NHÂN ══════════ -->
+    <section class="section card view hidden" id="nguyen-nhan">
+      <div class="card-head">
+        <div class="step">06</div>
+        <div><h2>Định hướng nguyên nhân</h2><p>Đi lần lượt: xác nhận kết quả, khả năng thải kali, dịch chuyển hoặc giải phóng kali, thuốc và kali ngoại sinh.</p></div>
+      </div>
+      <div class="card-body">
+        <div class="cause-path">
+          <div class="cause-step cause-danger">
+            <div class="cause-num">01</div>
+            <div class="cause-main">
+              <h4>Loại trừ giả tăng kali</h4>
+              <div class="cause-question">Kết quả có phù hợp với lâm sàng và với mẫu xét nghiệm không?</div>
+              <div class="cause-line"><strong>Gợi ý:</strong> mẫu tan máu, garo lâu hoặc lấy máu khó, xử lý mẫu chậm, tăng tiểu cầu, tăng bạch cầu.</div>
+              <div class="cause-line"><strong>Làm gì:</strong> kiểm tra cờ tan máu và lấy lại mẫu phù hợp khi nghi ngờ. Không chờ xét nghiệm lặp lại nếu đang có độc tính tim.</div>
+            </div>
+          </div>
+          <div class="cause-step">
+            <div class="cause-num">02</div>
+            <div class="cause-main">
+              <h4>Đánh giá khả năng thải kali qua thận</h4>
+              <div class="cause-question">Thận có đang thải kali tương xứng với mức tăng kali máu không?</div>
+              <div class="cause-line"><strong>Kiểm tra:</strong> creatinine, mức lọc cầu thận ước tính, lượng nước tiểu, tình trạng thể tích và kali niệu. Nghĩ tới tắc nghẽn sau thận khi phù hợp.</div>
+              <div class="cause-line"><strong>Gợi ý giảm thải:</strong> suy thận cấp, bệnh thận mạn hoặc giai đoạn cuối, vô niệu và thiểu niệu, suy thượng thận, giảm renin và aldosterone, toan ống thận type 4.</div>
+              <div class="cause-line"><strong>Diễn giải:</strong> kali niệu phải đọc cùng chức năng thận, lượng nước tiểu và thể tích. Không kết luận nguyên nhân từ một giá trị đơn lẻ.</div>
+              <div class="cause-tags"><span class="cause-tag">suy thận cấp</span><span class="cause-tag">bệnh thận mạn</span><span class="cause-tag">kali niệu</span><span class="cause-tag">giảm aldosterone</span></div>
+            </div>
+          </div>
+          <div class="cause-step">
+            <div class="cause-num">03</div>
+            <div class="cause-main">
+              <h4>Tìm dịch chuyển kali từ nội bào ra ngoại bào</h4>
+              <div class="cause-question">Có toan chuyển hóa, thiếu Insulin hoặc tăng áp lực thẩm thấu không?</div>
+              <div class="cause-line"><strong>Kiểm tra:</strong> glucose, khí máu và bicarbonate, khoảng trống anion, bối cảnh nhiễm toan ceton hoặc tăng áp lực thẩm thấu.</div>
+              <div class="cause-line"><strong>Thuốc và tình huống liên quan:</strong> chẹn beta không chọn lọc, succinylcholine, ngộ độc digitalis, các trạng thái tăng thẩm thấu.</div>
+            </div>
+          </div>
+          <div class="cause-step">
+            <div class="cause-num">04</div>
+            <div class="cause-main">
+              <h4>Tìm phá hủy hoặc ly giải tế bào</h4>
+              <div class="cause-question">Có nguồn kali đang tiếp tục được giải phóng không?</div>
+              <div class="cause-line"><strong>Gợi ý:</strong> tiêu cơ vân hoặc dập cơ, bỏng rộng, tan máu nội mạch, ly giải khối u, tăng thân nhiệt, tổn thương mô rộng.</div>
+              <div class="cause-line"><strong>Kiểm tra theo bối cảnh:</strong> CK, LDH, acid uric và phosphate, dấu tan máu. Cảnh giác kali tái tăng sau điều trị tạm thời.</div>
+            </div>
+          </div>
+          <div class="cause-step">
+            <div class="cause-num">05</div>
+            <div class="cause-main">
+              <h4>Rà soát thuốc làm tăng kali</h4>
+              <div class="cause-question">Thuốc nào đang làm giảm thải kali hoặc đẩy kali ra ngoài tế bào?</div>
+              <div class="cause-line"><strong>Thường gặp:</strong> ức chế men chuyển, chẹn thụ thể angiotensin, kháng aldosterone, amiloride, NSAID, trimethoprim, heparin, tacrolimus, cyclosporine.</div>
+              <div class="cause-line"><strong>Khác:</strong> chẹn beta không chọn lọc, succinylcholine. Rà lại cả thuốc không kê đơn và thực phẩm bổ sung.</div>
+            </div>
+          </div>
+          <div class="cause-step">
+            <div class="cause-num">06</div>
+            <div class="cause-main">
+              <h4>Đánh giá kali ngoại sinh và yếu tố thúc đẩy</h4>
+              <div class="cause-question">Có tăng đưa kali vào cơ thể trong bối cảnh giảm thải không?</div>
+              <div class="cause-line"><strong>Tìm:</strong> KCl uống hoặc truyền, dịch và dinh dưỡng chứa kali, truyền máu, muối thay thế chứa kali, chế độ ăn rất giàu kali.</div>
+              <div class="cause-line"><strong>Ghi nhớ:</strong> tăng đưa vào đơn thuần hiếm gây tăng kali nặng khi chức năng thận bình thường, thường phải có thêm giảm thải hoặc dịch chuyển kali.</div>
+            </div>
+          </div>
+        </div>
+        <p class="treat-source" style="padding-left:0">Nguồn: Bộ Y tế, Quyết định 2388/QĐ-BYT (2024), mục 4.9.1 và 4.9.2.</p>
+      </div>
+    </section>
+
+    <!-- ══════════ ĐẶC BIỆT ══════════ -->
+    <section class="section card view hidden" id="dac-biet">
+      <div class="card-head">
+        <div class="step">07</div>
+        <div><h2>Tình huống đặc biệt</h2><p>Những bối cảnh có thể thay đổi cách diễn giải hoặc thứ tự ưu tiên xử trí.</p></div>
+      </div>
+      <div class="card-body">
+        <div class="callout red">
+          <strong>Nghi ngộ độc digitalis</strong>
+          <ul>
+            <li><b>Bộ Y tế 2024</b> khuyến cáo điều trị sớm bằng kháng thể đặc hiệu và tránh Calci trong bối cảnh này.</li>
+            <li>Nếu có biến đổi ECG do tăng kali kèm nghi ngộ độc digitalis, có thể thay Calci bằng <b>Magie sulfat</b> tĩnh mạch để ổn định màng tế bào cơ tim.</li>
+            <li>Hội chẩn Hồi sức tích cực - Chống độc hoặc tim mạch, không áp dụng máy móc phác đồ Calci thường quy.</li>
+            <li>Các biện pháp chuyển kali vào tế bào vẫn áp dụng theo mức kali.</li>
+          </ul>
+        </div>
+        <div class="callout yellow">
+          <strong>Nhiễm toan ceton do đái tháo đường và tăng áp lực thẩm thấu</strong>
+          <ul>
+            <li>Kali huyết thanh có thể tăng dù tổng lượng kali cơ thể đang thiếu.</li>
+            <li>Điều trị nguyên nhân bằng dịch và Insulin.</li>
+            <li>Theo dõi kali rất sát vì kali có thể giảm nhanh khi Insulin bắt đầu tác dụng.</li>
+          </ul>
+        </div>
+        <div class="callout blue">
+          <strong>Bệnh thận giai đoạn cuối, đang lọc máu hoặc vô niệu</strong>
+          <ul>
+            <li>Biện pháp chuyển kali vào tế bào chỉ là tạm thời.</li>
+            <li>Lọc máu thường là biện pháp loại kali quyết định.</li>
+          </ul>
+        </div>
+        <div class="callout blue">
+          <strong>Tiêu cơ vân, ly giải khối u và phá hủy mô</strong>
+          <ul>
+            <li>Kali tiếp tục được giải phóng, nguy cơ tái tăng sau điều trị ban đầu.</li>
+            <li>Phải xử trí nguyên nhân song song với hạ kali.</li>
+            <li>Đánh giá sớm nhu cầu điều trị thay thế thận.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ BÀI VIẾT ══════════ -->
+    <article class="article section view hidden" id="bai-viet">
+      <h2>Tăng kali máu trong thực hành lâm sàng</h2>
+      <p class="lead">Tăng kali máu là một cấp cứu điện giải vì độc tính không chỉ phụ thuộc con số kali, mà còn phụ thuộc tốc độ tăng, nền bệnh tim và thận, đặc biệt là tác động lên dẫn truyền tim. App này ưu tiên hướng dẫn của <b>Bộ Y tế</b> Việt Nam, đối chiếu với Khuyến cáo chẩn đoán và điều trị tăng kali máu 2026 của Hội Hồi sức Cấp cứu và Chống độc Việt Nam (VNACCEMT) và Hội Tiết niệu - Thận học Việt Nam (VUNA), gọi tắt là Khuyến cáo VUNA + VNACCEMT 2026 trong toàn app. Các nguồn UKKA, KDIGO và ERC được dùng để kiểm tra tính an toàn và bổ sung theo dõi.</p>
+
+      <h3>1. Khi nào tăng kali máu trở nên nguy hiểm?</h3>
+      <p><b>Bộ Y tế 2024</b> nhấn mạnh tốc độ và phương thức điều trị phải dựa đồng thời vào mức kali máu, tốc độ tăng, ECG và biểu hiện thần kinh cơ. Mức trên 7 mmol/L, hoặc có mất sóng P và rối loạn dẫn truyền trong thất, được xem là cần xử trí tối khẩn. Rối loạn dẫn truyền hoặc triệu chứng thần kinh cơ cũng là tín hiệu phải nâng mức xử trí. Khuyến cáo VUNA + VNACCEMT 2026 xếp kali từ 6,5 mmol/L trở lên và/hoặc có biến đổi ECG giai đoạn nặng là tăng kali mức độ nặng, khớp với thực hành cấp cứu quốc tế, vì vậy app dùng khoảng 6,5-7,0 mmol/L như một vùng cảnh báo cao dù <b>Bộ Y tế 2024</b> vẫn mô tả 6-7 mmol/L là mức trung bình nếu không ảnh hưởng dẫn truyền tim.</p>
+      <p>ECG có thể tiến triển từ sóng T cao nhọn, PR kéo dài, P dẹt hoặc mất, QRS giãn rộng, đến dạng sóng hình sin, nhịp chậm, nhịp nhanh thất, rung thất hoặc ngừng tim. Tuy nhiên ECG có thể chưa thay đổi ngay cả khi kali rất cao, vì vậy không nên dùng một ECG bình thường để loại trừ nguy cơ.</p>
+      <p>Vì các biến đổi này không cùng mức nguy hiểm, app tách ECG thành hai ô riêng. <b>Sóng T cao nhọn, đối xứng</b> là biến đổi sớm, chỉ nâng lên mức trung bình. <b>QRS giãn rộng, sóng P dẹt hoặc mất, nhịp chậm QRS rộng và sóng hình sin</b> mới là nhóm đe dọa tính mạng, đưa thẳng lên mức tối khẩn kể cả khi kali chưa cao. Cách tách này bám theo <b>Bộ Y tế 2024</b>, nơi mất sóng P và rối loạn dẫn truyền trong thất được xếp vào nhóm tối khẩn, và phù hợp với KDIGO 2020 khi ghi nhận QRS giãn, nhịp chậm có triệu chứng và sóng hình sin là các dấu hiệu liên quan đến kết cục xấu. Cần nhớ ECG rất kém nhạy: khoảng một nửa người bệnh tăng kali có ECG bình thường, kể cả một số trường hợp kali rất cao, nên ECG chỉ được dùng để <b>nâng</b> mức xử trí, không bao giờ để hạ.</p>
+      <p><b>Kali đang tăng nhanh</b> và <b>kali không giảm hoặc tái tăng sau điều trị</b> đều được app xử trí như mức nặng, không phụ thuộc con số kali hiện tại. Lý do khác nhau nhưng cùng dẫn tới một kết luận: ở trường hợp thứ nhất, con số vừa đo đã lạc hậu so với thực tế; ở trường hợp thứ hai, Insulin và Salbutamol chỉ đẩy kali vào trong tế bào tạm thời nên kali sẽ quay lại nếu chưa loại được ra khỏi cơ thể. <b>Bộ Y tế 2024</b> yêu cầu tính cả tốc độ tăng khi quyết định mức xử trí, và UKKA 2023 cũng nêu tốc độ thay đổi kali là một yếu tố phải cân nhắc. Riêng khi kali đo được vẫn từ 5,0 mmol/L trở xuống thì app không khởi động phác đồ hạ kali, vì chưa có tăng kali để điều trị, mà chỉ nhắc xét nghiệm lại sớm và chặn nguồn giải phóng kali. Từ trên 5,0 mmol/L trở lên, khi mức đã được nâng lên nặng thì <b>toàn bộ xử trí đi theo mức nặng</b>, gồm cả Calci tĩnh mạch, chứ không chỉ đổi nhãn mức độ. Thẻ kết quả hiện <b>phân độ thật sự</b> sau khi tính cả dấu hiệu lâm sàng và ECG, chứ không hiện phân độ theo riêng con số kali, kèm một dòng nói rõ con số kali thuộc độ nào và vì sao phân độ được nâng lên.</p>
+      <p>Chiều ngược lại, người bệnh thận mạn hoặc lọc máu chu kỳ có thể sống chung với mức kali cao trong thời gian dài và dung nạp tốt hơn người tăng kali cấp. App có ô <b>tăng kali mạn tính, đã biết và ổn định</b> để hạ một mức trong bối cảnh này. Đây là điều chỉnh có giới hạn chặt, vì không hướng dẫn quốc tế nào cho phép hạ ngưỡng nặng 6,5 mmol/L dựa trên tính mạn: UKKA 2023 vẫn xử trí người lọc máu có kali từ 6,5 mmol/L trở lên như mọi người bệnh khác. Vì vậy ô này chỉ có tác dụng khi <b>không có bất kỳ dấu hiệu cấp nào</b>, không bao giờ hạ xuống dưới mức trung bình, và không áp dụng khi kali trên 7,0 mmol/L. Nếu không chắc chắn kali thật sự ổn định so với các lần trước, không nên bật ô này.</p>
+
+      <h3>2. Ba mục tiêu điều trị cần nhớ</h3>
+      <p>Bảo vệ cơ tim bằng Calci khi có độc tính tim. Chuyển kali vào trong tế bào bằng Insulin phối hợp Glucose và Salbutamol. Cuối cùng loại kali khỏi cơ thể bằng bài niệu, thuốc gắn kali hoặc lọc máu. Calci có tác dụng rất nhanh trên màng tế bào nhưng không làm giảm nồng độ kali. Insulin và Salbutamol chỉ dịch chuyển kali tạm thời nên luôn phải nghĩ đến biện pháp loại kali thật sự khỏi cơ thể.</p>
+      <p><b>Bộ Y tế 2024</b> ưu tiên Calci gluconat 10% 1 g tĩnh mạch trong 2-3 phút khi có ECG đe dọa hoặc loạn nhịp do tăng kali và không ngộ độc digitalis, phối hợp Insulin nhanh 10-15 IU với Glucose 10% 500 mL trong 15-30 phút và Salbutamol khí dung. Khuyến cáo VUNA + VNACCEMT 2026 cho phép dùng Calci theo kinh nghiệm ngay khi kali từ 6,5 mmol/L trở lên, kể cả khi chưa kịp làm ECG, nên app cũng đưa Calci vào danh sách ƯU TIÊN XỬ TRÍ từ ngưỡng này. Về liều lượng, Khuyến cáo VUNA + VNACCEMT 2026 dùng Calci gluconat liều cao hơn (30 mL, 3 g, tiêm trong 10 phút) và pha Insulin với dung dịch Glucose ưu trương thể tích nhỏ hơn nhiều (50-125 mL) so với QĐ 2388/BYT, nên phần phác đồ chi tiết của app trình bày cả hai lựa chọn liều để chọn theo chế phẩm sẵn có tại cơ sở. Bicarbonat không phải thuốc hạ kali thường quy, vai trò chủ yếu khi có toan chuyển hóa cấp tăng chloride hoặc khoảng trống anion bình thường và cần cân nhắc tình trạng thể tích.</p>
+
+      <h3>3. Vì sao phải theo dõi glucose và kali sau điều trị?</h3>
+      <p>Insulin có thể gây hạ đường huyết, đặc biệt ở người bệnh suy thận. Đồng thời, tác dụng chuyển kali vào tế bào chỉ kéo dài vài giờ. Nếu nguyên nhân làm tăng kali vẫn còn hoặc khả năng thải kali kém, kali có thể tăng trở lại. Vì vậy cần theo dõi glucose thường xuyên sau Insulin và kiểm tra lại kali sớm để đánh giá đáp ứng, sau đó tiếp tục theo dõi tái tăng.</p>
+
+      <h3>4. Tư duy nguyên nhân: thải kém, chuyển dịch hay giải phóng?</h3>
+      <p>Trong bệnh viện, nguyên nhân thường là tổ hợp nhiều yếu tố. Suy thận làm giảm bài tiết kali. Ức chế men chuyển, chẹn thụ thể angiotensin, kháng aldosterone hoặc thuốc giữ kali làm giảm thêm khả năng thải. Toan chuyển hóa hoặc thiếu Insulin đẩy kali từ nội bào ra ngoại bào. Tiêu cơ vân, bỏng hay ly giải khối u tiếp tục giải phóng kali. Vì vậy chỉ điều chỉnh thuốc hoặc chỉ dùng Insulin mà không xử lý nguyên nhân nền thường dẫn đến tái tăng kali.</p>
+      <p>Giả tăng kali cũng cần nhớ, nhất là khi mẫu tan máu hoặc kết quả rất cao nhưng lâm sàng và ECG không tương xứng. Tuy vậy, khi có dấu hiệu ECG đe dọa thì không nên chờ xét nghiệm xác nhận mới bắt đầu điều trị.</p>
+
+      <h3>5. Khi nào phải nghĩ đến lọc máu cấp cứu?</h3>
+      <p><b>Bộ Y tế 2015</b> mô tả thận nhân tạo ngắt quãng là biện pháp loại kali hiệu quả và nhanh, chỉ định ở tăng kali nặng có biểu hiện trên ECG hoặc khi đáp ứng kém với lợi tiểu. Trong suy thận cấp, <b>Bộ Y tế</b> cũng liệt kê kali trên 6 mmol/L tăng nhanh kèm rối loạn nhịp, quá tải dịch và phù phổi, toan nặng và không đáp ứng lợi tiểu là các tín hiệu cho lọc máu sớm. <b>Bộ Y tế 2024</b> nhấn mạnh chỉ định điều trị thay thế thận khi rối loạn điện giải hoặc toan kiềm không đáp ứng nội khoa.</p>
+      <p>Về thực hành, cần gọi chuyên khoa Thận sớm khi kali từ 6,5 mmol/L trở lên, vô niệu hoặc thiểu niệu, bệnh thận giai đoạn cuối, tăng kali tái diễn sau điều trị tạm thời, hoặc khi đồng thời có phù phổi và toan nặng. Trong lúc chuẩn bị lọc máu, vẫn phải điều trị ngay độc tính tim và chuyển kali vào tế bào nếu có chỉ định.</p>
+
+      <h3>6. Lưu ý trong nhiễm toan ceton, tăng áp lực thẩm thấu và ngộ độc digitalis</h3>
+      <p>Trong nhiễm toan ceton do đái tháo đường hoặc tình trạng tăng áp lực thẩm thấu, kali huyết thanh ban đầu có thể cao trong khi tổng lượng kali toàn cơ thể lại thiếu. Khi Insulin được dùng, kali có thể giảm nhanh, vì vậy điều trị nguyên nhân và theo dõi kali liên tục quan trọng hơn việc nhìn một con số ban đầu.</p>
+      <p>Với nghi ngộ độc digitalis, <b>Bộ Y tế 2024</b> khuyến cáo điều trị sớm bằng kháng thể đặc hiệu và có lưu ý riêng với Calci, có thể thay bằng <b>Magie sulfat</b> tĩnh mạch nếu có biến đổi ECG do tăng kali. Đây là tình huống nên hội chẩn Hồi sức tích cực - Chống độc hoặc tim mạch thay vì áp dụng máy móc bảng Calci thường quy.</p>
+
+      <h3>Tài liệu tham khảo</h3>
+      <div class="source-note"><strong>Nguyên tắc nguồn:</strong> Bộ Y tế Việt Nam và Khuyến cáo VUNA + VNACCEMT 2026 quyết định logic chính của app. UKKA, KDIGO và ERC dùng để bổ sung mức cảnh báo, theo dõi và đối chiếu an toàn khi hướng dẫn quốc tế chi tiết hơn.</div>
+      <ol class="ref-list">
+        <li><a href="https://drive.google.com/file/d/106i2qAajDAESVdk3CEQguCqz5xEA1Ia5/view" target="_blank" rel="noopener">Hội Hồi sức Cấp cứu và Chống độc Việt Nam (VNACCEMT), Hội Tiết niệu - Thận học Việt Nam (VUNA), Khuyến cáo chẩn đoán và điều trị tăng kali máu (2026).</a></li>
+        <li><a href="https://thuvienphapluat.vn/van-ban/The-thao-Y-te/Quyet-dinh-2388-QD-BYT-2024-Tai-lieu-Huong-dan-chan-doan-dieu-tri-benh-than-man-621522.aspx" target="_blank" rel="noopener">Bộ Y tế, Quyết định 2388/QĐ-BYT (2024), Hướng dẫn chẩn đoán và điều trị bệnh thận mạn, mục kiểm soát tăng kali máu.</a></li>
+        <li><a href="https://thuvienphapluat.vn/van-ban/The-thao-Y-te/Quyet-dinh-1493-QD-BYT-2015-Huong-dan-chan-doan-va-xu-tri-hoi-suc-tich-cuc-276663.aspx" target="_blank" rel="noopener">Bộ Y tế, Quyết định 1493/QĐ-BYT (2015), Hướng dẫn chẩn đoán và xử trí hồi sức tích cực.</a></li>
+        <li><a href="https://thuvienphapluat.vn/van-ban/the-thao-y-te/quyet-dinh-3931-qd-byt-tai-lieu-chuyen-mon-huong-dan-chan-doan-dieu-tri-benh-ve-than-tiet-nieu-2015-292501.aspx" target="_blank" rel="noopener">Bộ Y tế, Quyết định 3931/QĐ-BYT (2015), Hướng dẫn chẩn đoán và điều trị bệnh thận và tiết niệu.</a></li>
+        <li><a href="https://www.ukkidney.org/health-professionals/guidelines/treatment-acute-hyperkalaemia-adults-0" target="_blank" rel="noopener">UK Kidney Association, Management of Hyperkalaemia in Adults (2023).</a></li>
+        <li><a href="https://kdigo.org/wp-content/uploads/2018/04/KDIGO-Acute-Hyperkalemia-conf-report-FINAL.pdf" target="_blank" rel="noopener">KDIGO, Acute hyperkalemia in the emergency department (2020).</a></li>
+        <li><a href="https://www.erc.edu/media/wwufbysp/gl2025-06-spec-circ-e.pdf" target="_blank" rel="noopener">European Resuscitation Council Guidelines 2025, Special Circumstances: Hyperkalaemia.</a></li>
+      </ol>
+    </article>
+
+    <div class="footer-note">Hỗ trợ thực hành lâm sàng · Nội dung dành cho nhân viên y tế<br>Không thay thế đánh giá lâm sàng trực tiếp và phác đồ của cơ sở.</div>
+  </main>
+</div>
+
+<button class="fab" id="fab" type="button">Xem xử trí ngay</button>
+
+<!-- MODAL XÁC NHẬN -->
+<div id="confirmModal" class="info-modal hidden" role="dialog" aria-modal="true" aria-labelledby="cfmTitle">
+  <div class="info-panel">
+    <div class="info-head"><h4 id="cfmTitle">Xác nhận lại tình trạng bệnh nhân</h4><button id="cfmClose" class="info-close" type="button" aria-label="Đóng">×</button></div>
+    <div class="info-body">
+      <div class="cfm-k"><b id="cfmK">-</b><span id="cfmKName">mmol/L</span></div>
+      <div id="cfmBody"></div>
+      <div class="cfm-actions">
+        <button class="btn-ghost" type="button" id="cfmBack">Quay lại chỉnh</button>
+        <button class="btn-solid" type="button" id="cfmOk">Đúng, xem xử trí</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CHÚ THÍCH -->
+<div id="infoModal" class="info-modal hidden" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="info-panel">
+    <div class="info-head"><h4 id="infoTitle">Chú thích</h4><button id="infoClose" class="info-close" type="button" aria-label="Đóng">×</button></div>
+    <div class="info-body"><div id="infoContent"></div><div id="infoSource" class="source"></div></div>
+  </div>
+</div>
+
+<script>
+var $ = function(id){ return document.getElementById(id); };
+
+var K_LEVELS = {
+  0:{range:'≤ 5,0', name:'Chưa xác nhận tăng kali máu', base:0},
+  1:{range:'5,1-5,9', name:'Tăng kali máu nhẹ', base:1},
+  2:{range:'6,0-6,4', name:'Tăng kali máu trung bình', base:2},
+  3:{range:'6,5-6,9', name:'Tăng kali máu nặng', base:3},
+  4:{range:'≥ 7,0', name:'Tăng kali máu rất nặng', base:4}
+};
+
+/* Tên PHÂN ĐỘ sau khi tính cả dấu hiệu lâm sàng và ECG. K_LEVELS chỉ là phân độ theo
+   con số kali. Khi có dấu hiệu nâng độ, thẻ kết quả hiện phân độ thật sự. */
+var TIER_NAMES = {
+  0:'Chưa xác nhận tăng kali máu',
+  1:'Tăng kali máu nhẹ',
+  2:'Tăng kali máu trung bình',
+  3:'Tăng kali máu nặng',
+  4:'Tăng kali máu rất nặng'
+};
+
+var TIERS = {
+  0:{label:'', desc:'Chưa áp dụng phác đồ hạ kali cấp cứu'},
+  1:{label:'', desc:'Tìm nguyên nhân và theo dõi'},
+  2:{label:'KHẨN', desc:'Có chỉ định hạ kali'},
+  3:{label:'KHẨN', desc:'Mắc monitor và hạ kali ngay'},
+  4:{label:'TỐI KHẨN', desc:'Nguy cơ độc tính tim'}
+};
+
+var FLAGS = [
+  {k:'ecgLate', g:'A', sev:true, t:'Bất thường ECG: QRS giãn, mất sóng P hoặc sóng hình sin'},
+  {k:'ecgEarly', g:'A', sev:false, t:'Bất thường ECG: sóng T cao nhọn, đối xứng'},
+  {k:'noEcg', g:'A', sev:false, t:'Chưa làm được ECG'},
+  {k:'unstable', g:'A', sev:true, t:'Loạn nhịp hoặc huyết động không ổn định'},
+  {k:'weak', g:'A', sev:true, t:'Yếu cơ hoặc liệt tiến triển'},
+  {k:'rapid', g:'A', sev:true, t:'Kali đang tăng nhanh'},
+  {k:'anuria', g:'B', sev:false, t:'Vô niệu hoặc thiểu niệu nặng'},
+  {k:'esrd', g:'B', sev:false, t:'Bệnh thận giai đoạn cuối, đang lọc máu chu kỳ'},
+  {k:'fluid', g:'B', sev:false, t:'Quá tải dịch hoặc phù phổi'},
+  {k:'acidosis', g:'B', sev:false, t:'Toan chuyển hóa nặng'},
+  {k:'refractory', g:'B', sev:false, t:'Đáp ứng kém với điều trị nội khoa'},
+  {k:'digitalis', g:'B', sev:true, t:'Nghi ngộ độc digitalis'},
+  {k:'chronic', g:'B', sev:false, t:'Tăng kali mạn tính, ổn định'},
+  {k:'pseudo', g:'B', sev:false, t:'Nghi giả tăng kali'}
+];
+var FLAG_SHORT = {
+  ecgLate:'ECG: QRS giãn, mất sóng P', ecgEarly:'ECG: sóng T cao nhọn', noEcg:'Chưa có ECG',
+  unstable:'Loạn nhịp', weak:'Yếu liệt tiến triển', rapid:'Kali tăng nhanh',
+  anuria:'Vô niệu', esrd:'ESRD, lọc chu kỳ', fluid:'Quá tải dịch', acidosis:'Toan nặng', refractory:'Đáp ứng kém',
+  digitalis:'Nghi digitalis', chronic:'Tăng kali mạn ổn định', pseudo:'Nghi giả tăng kali'
+};
+
+var state = { level:null, flags:{}, confirmed:false };
+
+function has(f){ return !!state.flags[f]; }
+function flagsOn(){ var o=[]; FLAGS.forEach(function(f){ if(state.flags[f.k]) o.push(f.k); }); return o; }
+
+/* Dấu hiệu cho thấy đây là tăng kali CẤP, không phải nền mạn ổn định. */
+var ACUTE_SIGNS = ['ecgLate','ecgEarly','unstable','weak','rapid','refractory','digitalis'];
+function hasAcuteSign(){ for (var i=0;i<ACUTE_SIGNS.length;i++){ if (has(ACUTE_SIGNS[i])) return true; } return false; }
+function hasEcgChange(){ return has('ecgLate') || has('ecgEarly'); }
+function hasSymptom(){ return has('unstable') || has('weak'); }
+/* ECG đã làm và không thấy biến đổi của tăng kali. Chưa làm ECG thì KHÔNG được coi là bình thường. */
+function ecgNormalKnown(){ return !has('noEcg') && !hasEcgChange(); }
+/* Bối cảnh làm đổi hướng xử trí, không được bỏ qua khi hạ độ theo nền mạn */
+function hasContextRisk(){ return has('anuria') || has('fluid') || has('acidosis'); }
+
+/* CÁC LỰA CHỌN MÂU THUẪN NHAU: cảnh báo và đề nghị rà lại, app vẫn tính theo hướng an toàn nhất */
+function conflicts(){
+  var c = [];
+  if (has('noEcg') && hasEcgChange())
+    c.push('Chọn <b>chưa làm được ECG</b> nhưng lại mô tả biến đổi trên ECG. Bỏ một trong hai lựa chọn.');
+  if (has('chronic') && has('rapid'))
+    c.push('<b>Tăng kali mạn ổn định</b> mâu thuẫn với <b>kali đang tăng nhanh</b>. Kali đang tăng thì không còn là nền ổn định. App đang xử trí theo hướng cấp.');
+  if (has('chronic') && has('refractory'))
+    c.push('<b>Tăng kali mạn ổn định</b> mâu thuẫn với <b>kali không giảm sau điều trị</b>. App đang xử trí theo hướng cấp.');
+  if (has('chronic') && (hasEcgChange() || hasSymptom()))
+    c.push('<b>Tăng kali mạn ổn định</b> mâu thuẫn với biểu hiện độc tính đang có. App bỏ qua bối cảnh mạn và xử trí theo độc tính.');
+  if (has('pseudo') && has('refractory'))
+    c.push('<b>Nghi giả tăng kali</b> mâu thuẫn với <b>đã điều trị mà kali không giảm</b>. Kali đã được xác nhận qua diễn tiến điều trị.');
+  if (has('pseudo') && (hasEcgChange() || hasSymptom()))
+    c.push('<b>Nghi giả tăng kali</b> mâu thuẫn với biến đổi ECG hoặc triệu chứng đang có. Không trì hoãn điều trị để chờ xét nghiệm lại.');
+  if (has('pseudo') && has('noEcg'))
+    c.push('Nghi giả tăng kali chỉ hợp lý khi <b>ECG đã làm và bình thường</b>. Hiện chưa có ECG nên chưa được tạm giữ điều trị.');
+  return c;
+}
+
+function computeTier(){
+  if (state.level === 0){
+    return { tier:0, why:[], mismatch: flagsOn().length > 0, chronic:false };
+  }
+  var t = K_LEVELS[state.level].base, why = [];
+  function raise(to, reason){ if (to > t){ t = to; why.push(reason); } }
+
+  /* ECG nguy hiểm, loạn nhịp và yếu liệt: nhóm đe dọa tính mạng */
+  if (has('ecgLate')) raise(4,'bất thường ECG: QRS giãn, mất sóng P hoặc sóng hình sin');
+  if (has('unstable')) raise(4,'loạn nhịp hoặc huyết động không ổn định');
+  if (has('weak')) raise(4,'yếu liệt tiến triển');
+  /* Kali tăng nhanh và không đáp ứng điều trị: xử trí như mức nặng dù kali chưa cao */
+  if (has('rapid')) raise(3,'kali đang tăng nhanh');
+  if (has('refractory')) raise(3,'kali không giảm hoặc tái tăng sau điều trị');
+  /* Vô niệu chỉ nâng mức khi kali đã từ 6,0 trở lên. Ở mức nhẹ, vô niệu là lý do
+     theo dõi sát và tính trước đường lọc máu, không phải lý do gọi là nặng. */
+  if (has('anuria') && state.level >= 2) raise(3,'vô niệu, thải kali kém');
+  /* ECG sớm chỉ nâng lên mức trung bình */
+  if (has('ecgEarly')) raise(2,'sóng T cao nhọn, đối xứng');
+
+  /* Tăng kali mạn ổn định hạ một mức. Chỉ áp dụng khi CHƯA có bất kỳ yếu tố nào nâng độ,
+     không có dấu hiệu cấp, không có bối cảnh làm đổi hướng xử trí, và kali dưới 7,0
+     vì trong tăng kali mạn không triệu chứng ngưỡng nặng là từ 7,0. */
+  var chronic = false;
+  if (has('chronic') && !hasAcuteSign() && !hasContextRisk() && why.length === 0 && state.level <= 3 && t > 2){
+    t = 2; chronic = true;
+  }
+  return { tier:t, why:why, mismatch:false, chronic:chronic };
+}
+
+/* Chỉ tạm giữ điều trị khi giả tăng kali thật sự là khả năng hợp lý nhất:
+   ECG ĐÃ LÀM và bình thường, không triệu chứng, không dấu hiệu cấp, không bối cảnh
+   thải kali kém, và kali dưới 6,5. Có triệu chứng hoặc biến đổi ECG thì không bao giờ chờ. */
+function pseudoHold(){
+  if (!has('pseudo') || state.level === 0) return false;
+  if (hasAcuteSign() || hasSymptom()) return false;
+  if (!ecgNormalKnown()) return false;
+  if (hasContextRisk()) return false;
+  return state.level <= 2;
+}
+
+/* CHỈ ĐỊNH CALCI: đã ở mức NẶNG trở lên thì luôn có Calci.
+   - Có biến đổi ECG, loạn nhịp hoặc huyết động không ổn định: chỉ định rõ ràng.
+   - Phân độ từ nặng trở lên mà chưa ghi nhận biến đổi ECG (do con số kali, do kali
+     tăng nhanh, do đáp ứng kém với điều trị nội khoa, do vô niệu, hoặc do chưa làm
+     được ECG): vẫn dùng Calci, gắn nhãn KINH NGHIỆM.
+   - Dưới mức nặng và ECG không có biến đổi: chưa chỉ định, theo dõi trên monitor.
+   - Nghi ngộ độc digitalis: không dùng Calci thường quy ở mọi mức kali.
+   Trả về mode: ecg | empiric | none */
+function calciumIndicated(){
+  if (state.level === 0 || has('digitalis') || pseudoHold()) return { ind:false, mode:'none' };
+  if (has('ecgLate') || has('ecgEarly') || has('unstable')) return { ind:true, mode:'ecg' };
+  if (computeTier().tier >= 3) return { ind:true, mode:'empiric' };
+  return { ind:false, mode:'none' };
+}
+
+/* Chỉ định lọc máu cấp cứu: hội chẩn ngay */
+function dialysisUrgent(){
+  if (state.level === 0 || pseudoHold()) return false;
+  return has('refractory') ||
+         has('fluid') ||
+         (has('anuria') && state.level >= 2) ||
+         ((has('ecgLate') || has('unstable')) && state.level >= 2) ||
+         (state.level >= 3 && has('rapid')) ||
+         (has('esrd') && state.level >= 3) ||
+         (has('acidosis') && (has('anuria') || has('esrd')));
+}
+/* Chưa phải chỉ định ngay, nhưng phải tính trước đường lọc máu */
+function dialysisConsider(){
+  if (state.level === 0 || pseudoHold() || dialysisUrgent()) return false;
+  return has('acidosis') || has('esrd') || has('anuria') || computeTier().tier >= 3;
+}
+
+/* Danh sách ƯU TIÊN XỬ TRÍ: chỉ động tác, ngắn gọn */
+function buildTodo(tier){
+  var L = [];
+
+  if (state.level === 0){
+    if (computeTier().mismatch){
+      L.push({u:0, t:'Kali đo được vẫn trong giới hạn bình thường', d:'Các dấu hiệu đã chọn chưa phù hợp với mức kali này, chưa có chỉ định hạ kali. Tìm nguyên nhân khác gây ra các dấu hiệu đó và theo dõi lại.'});
+      if (has('rapid') || has('refractory')) L.push({u:0, t:'Xét nghiệm lại kali sớm vì kali đang thay đổi', d:'Kali hiện chưa ở mức tăng nên chưa có chỉ định hạ kali, nhưng con số này sẽ lạc hậu nhanh. Chặn nguồn giải phóng kali và đo lại.'});
+    } else {
+      L.push({u:0, t:'Chưa áp dụng phác đồ hạ kali cấp cứu', d:'Theo dõi theo lâm sàng, chưa cần xử trí đặc hiệu.'});
+    }
+    return L;
+  }
+
+  if (pseudoHold()){
+    L.push({u:1, t:'Chưa hạ kali ngay, kiểm tra lại trước khi quyết định', d:'ECG đã làm và không có biến đổi của tăng kali, không có triệu chứng, kali dưới 6,5. Trong bối cảnh này nguy cơ điều trị theo một kết quả sai lớn hơn nguy cơ chờ thêm.'});
+    L.push({u:1, t:'Rà lại một lần nữa các dấu hiệu nguy hiểm', d:'Đọc lại ECG 12 chuyển đạo: QRS giãn, sóng P dẹt hoặc mất, sóng hình sin, sóng T cao nhọn. Đánh giá lại yếu cơ và liệt tiến triển, mạch, huyết áp. Có bất kỳ dấu hiệu nào thì xử trí ngay, không chờ kết quả lặp lại.'});
+    L.push({u:1, t:'Tìm dấu hiệu gợi ý mẫu bị sai lệch', d:'Mẫu tan máu, garo lâu, nắm chặt tay khi lấy máu, lấy máu khó, mẫu để lâu mới chạy, tăng tiểu cầu hoặc bạch cầu rất cao. Đối chiếu với kali các lần trước.'});
+    L.push({u:1, t:'Lấy lại mẫu đúng cách và xét nghiệm lại', d:'Garo ngắn hoặc không garo, không nắm chặt tay, chuyển mẫu tới phòng xét nghiệm ngay. Cân nhắc đo kali trên khí máu để có kết quả nhanh trong lúc chờ.'});
+    L.push({u:0, t:'Ngừng nguồn kali và rà soát thuốc làm tăng kali trong lúc chờ kết quả', d:''});
+    return L;
+  }
+
+  /* Nghi giả tăng kali nhưng đã có dấu hiệu hoặc kali đủ cao: nói rõ ngay từ đầu là không chờ. */
+  if (has('pseudo')) L.push({u:0, t:'Lấy lại mẫu đúng cách để xác nhận song song', d:'Garo ngắn hoặc không garo, không nắm chặt tay, chuyển mẫu tới phòng xét nghiệm ngay. Cân nhắc đo kali trên khí máu để có kết quả nhanh.'});
+
+  /* Chưa có ECG thì không tách thành một việc riêng, chỉ chú thích ngay vào bước ECG đầu tiên */
+  var noEcgNote = has('noEcg') ? 'Chưa có ECG: làm ECG 12 chuyển đạo ngay, sau đó theo dõi trên monitor hoặc đo lại ECG để phát hiện thay đổi. Không lùi các bước xử trí lại để chờ ECG. ' : '';
+  if (tier >= 3) L.push({u:1, t:'Gắn monitor và theo dõi ECG liên tục, đánh giá ABC, lập đường truyền', d: noEcgNote + 'Gọi hỗ trợ nếu có rối loạn dẫn truyền hoặc tụt huyết áp'});
+  else if (tier === 2) L.push({u:0, t:'Đo ECG 12 chuyển đạo, cân nhắc gắn monitor', d: noEcgNote});
+  else L.push({u:0, t:'Đo ECG và đánh giá bối cảnh lâm sàng', d: noEcgNote});
+
+  var ca = calciumIndicated();
+  if (has('digitalis')) L.push({u:1, t:'Không dùng Calci thường quy, gọi hội chẩn Hồi sức tích cực - Chống độc', d:'Điều trị bằng kháng thể đặc hiệu theo hướng dẫn. Nếu có biến đổi ECG do tăng kali, có thể thay Calci bằng <b>Magie sulfat</b> tĩnh mạch.'});
+  else if (ca.mode === 'ecg') L.push({u:1, t:'Calci gluconat 10% 01 ống (1 g), tiêm tĩnh mạch chậm trong 2-3 phút', d:'Chỉ định vì có biến đổi ECG của tăng kali, loạn nhịp hoặc huyết động không ổn định.'});
+  else if (ca.mode === 'empiric') L.push({u:1, t:'Calci gluconat 10% 01 ống (1 g), tiêm tĩnh mạch chậm trong 2-3 phút', d:'Đang xử trí như tăng kali máu mức độ nặng nhưng chưa ghi nhận biến đổi ECG. Vẫn dùng Calci để ổn định màng tế bào, không chờ ECG.', tag:'KINH NGHIỆM'});
+  else L.push({u:0, t:'Chưa chỉ định Calci, dùng monitor để theo dõi', d:'Hiện không có biến đổi của tăng kali trên ECG và không có loạn nhịp. Theo dõi trên monitor, xuất hiện biến đổi thì dùng Calci ngay.'});
+
+  if (tier >= 2){
+    if (has('fluid')) L.push({u:1, t:'Insulin nhanh 10 IU pha Glucose 50% 50 mL (hoặc Glucose 20% 125 mL), truyền tĩnh mạch trong 15-30 phút', d:'Ưu tiên thể tích nhỏ theo Khuyến cáo VUNA + VNACCEMT 2026 vì có quá tải dịch hoặc phù phổi.', tag:'ƯU TIÊN'});
+    else L.push({u:1, t:'Insulin nhanh 10 IU pha Glucose 10% 500 mL, truyền tĩnh mạch trong 15-30 phút', d:''});
+    L.push({u:0, t:'Salbutamol khí dung 20 mg trong khoảng 10 phút', d:''});
+  }
+  if (has('acidosis')) L.push({u:0, t:'Cân nhắc Natri bicarbonat 1,4% 300 mL, truyền tĩnh mạch nếu có chỉ định kiềm hóa', d:'Theo dõi đáp ứng và khả năng dung nạp. Toan không cải thiện hoặc không dung nạp được bù kiềm mới là lý do chuyển hướng lọc máu sớm.'});
+
+  if (has('anuria') || has('esrd')) L.push({u:1, t:'Không dùng lợi tiểu, chuyển hướng sang biện pháp loại kali ra khỏi cơ thể', d:''});
+  else if (state.level >= 2 || tier >= 3) L.push({u:0, t:'Furosemid 40-60 mg, tiêm tĩnh mạch', d:''});
+
+  if (dialysisUrgent()) L.push({u:1, t:'Hội chẩn Thận nhân tạo hoặc Hồi sức về lọc máu ngay', d:dialysisReasons()});
+  else if (dialysisConsider()) L.push({u:0, t:'Báo trước chuyên khoa Thận nhân tạo, chuẩn bị đường vào mạch máu để lọc máu cấp cứu', d:dialysisConsiderReasons()});
+
+  L.push({u:0, t:'Ngừng nguồn kali và rà soát thuốc làm tăng kali', d:''});
+  return L;
+}
+
+function dialysisReasons(){
+  var r = [];
+  if (has('refractory')) r.push('kali không giảm hoặc tái tăng sau điều trị');
+  if (has('fluid')) r.push('quá tải dịch hoặc phù phổi không kiểm soát được bằng nội khoa');
+  if (has('anuria') && state.level >= 2) r.push('vô niệu kèm kali từ 6,0 trở lên');
+  if (has('esrd') && state.level >= 3) r.push('bệnh thận giai đoạn cuối kèm kali từ 6,5 trở lên');
+  if ((has('ecgLate') || has('unstable')) && state.level >= 2) r.push('tăng kali kèm biểu hiện tim mạch');
+  if (state.level >= 3 && has('rapid')) r.push('kali cao và đang tăng nhanh');
+  if (has('acidosis') && (has('anuria') || has('esrd'))) r.push('toan chuyển hóa nặng trên nền thải kali kém');
+  return r.length ? 'Lý do: ' + r.join(', ') : '';
+}
+function dialysisConsiderReasons(){
+  var r = [];
+  if (has('acidosis')) r.push('toan chuyển hóa nặng, lọc máu sớm nếu toan đáp ứng kém hoặc không dung nạp bù kiềm');
+  if (has('esrd')) r.push('bệnh thận giai đoạn cuối, thải kali phụ thuộc lọc máu');
+  if (has('anuria')) r.push('vô niệu hoặc thiểu niệu nặng');
+  if (!r.length) r.push('mức độ nặng, có thể cần loại kali ra khỏi cơ thể nếu đáp ứng kém');
+  return 'Lý do: ' + r.join(', ') + '.';
+}
+
+function buildAlerts(tier, why){
+  var a = [];
+  why = why || [];
+  if (state.level === 0){
+    if (flagsOn().length) a.push({cls:'info', ic:'i', t:'Dấu hiệu chưa phù hợp với mức kali đo được',
+      b:'Kali đo được vẫn trong giới hạn bình thường. Cân nhắc tìm nguyên nhân khác gây ra các dấu hiệu này.'});
+    return a;
+  }
+  if (has('digitalis')) a.push({cls:'danger', ic:'!', t:'Nghi ngộ độc digitalis',
+    b:'Tránh Calci thường quy. Điều trị sớm bằng kháng thể đặc hiệu và hội chẩn Hồi sức tích cực - Chống độc hoặc tim mạch. Nếu có biến đổi ECG do tăng kali, có thể thay Calci bằng <b>Magie sulfat</b> tĩnh mạch.'});
+  if (has('weak') && !hasEcgChange() && !has('unstable')) a.push({cls:'warn', ic:'!', t:'Yếu liệt tiến triển nhưng ECG chưa có biến đổi',
+    b:'Yếu liệt đã nâng phân độ lên tối khẩn, xử trí như tăng kali máu mức độ nặng. Đo hoặc đọc lại ECG ngay, đồng thời tìm nguyên nhân yếu cơ khác.'});
+  if (computeTier().chronic) a.push({cls:'warn', ic:'!', t:'Đã hạ một độ vì bối cảnh tăng kali mạn ổn định',
+    b:'Chỉ áp dụng khi kali vẫn quanh mức cũ, kali dưới 7,0 và không có bất kỳ dấu hiệu cấp hay bối cảnh nguy cơ nào. Điện tâm đồ bình thường <b>không loại trừ</b> nguy cơ, gần một nửa người bệnh tăng kali có ECG bình thường. Nếu không chắc kali thật sự ổn định thì xử trí theo mức kali thật.'});
+  if (has('chronic') && !computeTier().chronic && state.level >= 3) a.push({cls:'info', ic:'i', t:'Không hạ độ theo bối cảnh mạn trong tình huống này',
+    b:'Bối cảnh mạn ổn định chỉ được hạ độ khi kali dưới 7,0 và không có dấu hiệu cấp hay yếu tố nguy cơ đi kèm. Ở đây điều kiện đó không còn đúng nên app giữ nguyên mức theo kali và dấu hiệu.'});
+  if (has('anuria') && state.level === 1) a.push({cls:'warn', ic:'!', t:'Vô niệu nhưng kali còn ở mức nhẹ',
+    b:'Chưa nâng phân độ, nhưng thận gần như không thải được kali nên kali sẽ tăng tiếp. Xét nghiệm lại sớm, ngừng nguồn kali và tính trước đường lọc máu.'});
+  if (has('rapid')) a.push({cls:'warn', ic:'!', t:'Kali đang tăng nhanh',
+    b:'Ưu tiên xử trí như tăng kali máu mức độ nặng.'});
+  if (has('refractory')) a.push({cls:'warn', ic:'!', t:'Đáp ứng kém với điều trị nội khoa',
+    b:'Ưu tiên xử trí như tăng kali máu mức độ nặng.'});
+  if (has('acidosis') && !dialysisUrgent()) a.push({cls:'info', ic:'i', t:'Toan chuyển hóa nặng: chưa phải chỉ định lọc máu tự động',
+    b:'Bù kiềm và đánh giá đáp ứng trước. Lọc máu sớm được cân nhắc khi toan <b>đáp ứng kém</b> hoặc người bệnh <b>không dung nạp</b> được Natri bicarbonat, chứ không chỉ vì có toan.'});
+  if (has('ecgEarly') && !has('ecgLate')) a.push({cls:'info', ic:'i', t:'Bất thường ECG mới ở mức sóng T cao nhọn',
+    b:'Đây là biến đổi sớm, nâng phân độ lên trung bình và đã đủ để dùng Calci. Đo lại ECG khi lâm sàng thay đổi: nếu QRS bắt đầu giãn, sóng P mờ đi hoặc xuất hiện sóng hình sin thì chuyển sang mức tối khẩn.'});
+  if (why.indexOf('yếu liệt tiến triển') !== -1 && (hasEcgChange() || has('unstable'))) a.push({cls:'warn', ic:'!', t:'Yếu liệt tiến triển đã nâng mức lên tối khẩn',
+    b:'Đo lại ECG ngay. ECG bình thường không loại trừ nguy cơ.'});
+  if (has('pseudo') && pseudoHold()) a.push({cls:'info', ic:'i', t:'Nghi giả tăng kali, đang tạm giữ điều trị',
+    b:'Chỉ tạm giữ vì <b>ECG đã làm và không có biến đổi</b>, không triệu chứng, không bối cảnh thải kali kém và kali dưới 6,5. Phát hiện bất kỳ dấu hiệu nào thì xử trí ngay, không chờ.'});
+  return a;
+}
+
+function buildSource(tier){
+  var s = 'Nguồn chính: Bộ Y tế, Quyết định 2388/QĐ-BYT (2024), mục 4.9.2 và 4.9.3.';
+  if (state.level >= 3) s += ' Đối chiếu Khuyến cáo VUNA + VNACCEMT 2026, UKKA 2023 và KDIGO 2020.';
+  if (tier >= 4) s += ' Xử trí tối khẩn theo mục 4.9.3.1 và Quyết định 1493/QĐ-BYT (2015).';
+  return s;
+}
+
+function render(){
+  var wrap = $('ket-qua'), card = $('resultCard');
+  if (state.level === null || !state.confirmed){
+    wrap.classList.add('hidden');
+    card.classList.add('hidden');
+    if (state.level === null){
+      $('summaryBar').classList.remove('show');
+      $('fab').classList.remove('show');
+    }
+    return;
+  }
+  var L = K_LEVELS[state.level], c = computeTier(), tier = c.tier;
+
+  wrap.classList.remove('hidden');
+  card.classList.remove('hidden');
+  card.className = 'result t' + tier;
+  void card.offsetWidth;
+  card.classList.add('pop');
+
+  $('resKRange').textContent = L.range;
+  var hold = pseudoHold();
+  if (hold){
+    $('resUrgency').classList.remove('hidden');
+    $('resUrgency').textContent = 'KIỂM TRA LẠI';
+  } else if (tier < 2){
+    $('resUrgency').classList.add('hidden');
+    $('resUrgency').textContent = '';
+  } else {
+    $('resUrgency').classList.remove('hidden');
+    $('resUrgency').textContent = TIERS[tier].label;
+  }
+  var base = K_LEVELS[state.level].base;
+  $('resTitle').textContent = (tier === base && !c.chronic) ? L.name : TIER_NAMES[tier];
+  $('resAction').textContent = c.mismatch ? 'Dấu hiệu chưa phù hợp với mức kali'
+    : (hold ? 'Nghi giả tăng kali, kiểm tra lại trước khi hạ kali' : TIERS[tier].desc);
+  var fs = flagsOn();
+  var whyHtml = hold
+    ? 'Kali chưa ở mức nặng và chưa có dấu hiệu nặng nào, nên <b>rà lại dấu hiệu nguy hiểm và lấy lại mẫu</b> trước khi điều trị.'
+    : c.chronic
+    ? '<b>Hạ một độ</b> vì kali cao mạn tính và chưa có dấu hiệu cấp nào.'
+    : (c.why.length
+      ? 'Phân độ được <b>nâng lên ' + TIER_NAMES[tier].toLowerCase() + '</b> do: ' + c.why.join(', ') + '.'
+      : (c.mismatch ? 'Các dấu hiệu đã chọn không phù hợp với mức kali đo được, cần tìm nguyên nhân khác.' : ''));
+  $('resWhy').innerHTML = whyHtml;
+  $('resWhy').classList.toggle('hidden', !whyHtml);
+
+  var cfl = conflicts();
+  var cflHtml = cfl.length
+    ? '<div class="conflict-box"><div class="cf-head"><span class="ic">!</span>Các lựa chọn đang mâu thuẫn nhau, kiểm tra lại</div>' +
+      cfl.map(function(x){ return '<div class="cf-item">' + x + '</div>'; }).join('') +
+      '<div class="cf-foot">Hướng xử trí bên dưới đang tính theo phương án an toàn nhất trong các lựa chọn đã chọn. Rà lại bước 2 rồi xác nhận lại.</div></div>'
+    : '';
+  $('resAlerts').innerHTML = cflHtml + buildAlerts(tier, c.why).map(function(a){
+    return '<div class="alert ' + a.cls + '"><span class="ic">' + a.ic + '</span><span><strong>' + a.t + '</strong>' + a.b + '</span></div>';
+  }).join('');
+
+  $('resTodo').innerHTML = buildTodo(tier).map(function(it,i){
+    return '<div class="todo-item' + (it.u ? ' urgent' : '') + '" style="animation-delay:' + (i*0.03) + 's">' +
+      '<div class="n">' + (i+1) + '</div><div><div class="tt">' + it.t + (it.tag ? ' <span class="todo-tag">' + it.tag + '</span>' : '') + '</div>' +
+      (it.d ? '<div class="td">' + it.d + '</div>' : '') + '</div></div>';
+  }).join('');
+
+  $('resSource').textContent = buildSource(tier);
+
+  var actives = [], avoid = [];
+  if (state.level > 0 && !pseudoHold()){
+    if (calciumIndicated().ind) actives.push('calcium');
+    if (has('digitalis')) avoid.push('calcium');
+    if (tier >= 2){ actives.push('insulin'); actives.push('salbutamol'); }
+    if (has('acidosis')) actives.push('bicarbonate');
+    if (has('anuria') || has('esrd')) avoid.push('diuretic');
+    else if (state.level >= 2 || tier >= 3) actives.push('diuretic');
+    if (dialysisUrgent() || dialysisConsider()) actives.push('dialysis');
+  }
+  document.querySelectorAll('#treatmentGroups [data-treat]').forEach(function(el){ el.classList.remove('active-row','avoid-row'); });
+  actives.forEach(function(k){ var el = document.querySelector('[data-treat="' + k + '"]'); if (el) el.classList.add('active-row'); });
+  avoid.forEach(function(k){ var el = document.querySelector('[data-treat="' + k + '"]'); if (el){ el.classList.remove('active-row'); el.classList.add('avoid-row'); } });
+
+  var bar = $('summaryBar');
+  bar.className = 'summary-bar show t' + tier;
+  $('sumK').innerHTML = L.range + '<small>mmol/L</small>';
+  var sumName = (tier === K_LEVELS[state.level].base && !c.chronic) ? L.name : TIER_NAMES[tier];
+  var sumLabel = hold ? 'KIỂM TRA LẠI' : TIERS[tier].label;
+  $('sumTier').textContent = sumLabel ? (sumLabel + ' · ' + sumName) : sumName;
+  $('sumFlags').textContent = fs.length ? fs.map(function(f){ return FLAG_SHORT[f]; }).join(' · ') : 'Chưa ghi nhận dấu hiệu được chọn';
+
+  var fab = $('fab');
+  fab.classList.add('show');
+  fab.className = 'fab show' + (tier >= 4 ? ' t4' : '');
+}
+
+function smoothTo(el, focus){
+  if (!el) return;
+  var coarse = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+  el.scrollIntoView({behavior: coarse ? 'auto' : 'smooth', block:'start'});
+  if (focus){
+    setTimeout(function(){
+      el.classList.add('nav-focus','nav-pop');
+      setTimeout(function(){ el.classList.remove('nav-pop'); }, 600);
+    }, 70);
+  }
+}
+
+/* BƯỚC 1 */
+document.querySelectorAll('.k-btn').forEach(function(b){
+  b.addEventListener('click', function(){
+    var lv = Number(b.dataset.level);
+    state.level = lv;
+    document.querySelectorAll('.k-btn').forEach(function(x){ x.classList.toggle('active', Number(x.dataset.level) === lv); });
+    $('buoc-2').classList.remove('hidden');
+    if (state.confirmed) render();
+    smoothTo($('buoc-2'), true);
+    try{ window.dispatchEvent(new CustomEvent('vdoctor:calc-done',{detail:{item:K_LEVELS[lv].range}})); }catch(e){}
+  });
+});
+
+/* BƯỚC 2 */
+document.querySelectorAll('[data-flag]').forEach(function(cb){
+  cb.addEventListener('change', function(){
+    state.flags[cb.dataset.flag] = cb.checked;
+    if (state.confirmed) render();
+  });
+});
+
+function openConfirm(){
+  if (state.level === null) return;
+  var L = K_LEVELS[state.level];
+  $('cfmK').textContent = L.range;
+  $('cfmKName').textContent = 'mmol/L · ' + L.name;
+  var on = FLAGS.filter(function(f){ return state.flags[f.k]; });
+  var html = '';
+  if (!on.length){
+    html = '<div class="cfm-none">Không chọn dấu hiệu nào. Hướng xử trí sẽ tính hoàn toàn theo mức kali.</div>';
+  } else {
+    ['A','B'].forEach(function(g){
+      var rows = on.filter(function(f){ return f.g === g; });
+      if (!rows.length) return;
+      html += '<p class="cfm-group">' + (g === 'A' ? 'A · DẤU HIỆU ĐỘC TÍNH' : 'B · BỐI CẢNH') + '</p><div class="cfm-list">';
+      rows.forEach(function(f){
+        html += '<div class="cfm-row' + (f.sev ? ' sev' : '') + '"><span class="dot"></span><span>' + f.t + '</span></div>';
+      });
+      html += '</div>';
+    });
+  }
+  var cf = conflicts();
+  if (cf.length){
+    html = '<div class="conflict-box"><div class="cf-head"><span class="ic">!</span>Kiểm tra lại: các lựa chọn đang mâu thuẫn</div>' +
+      cf.map(function(x){ return '<div class="cf-item">' + x + '</div>'; }).join('') +
+      '</div>' + html;
+  }
+  $('cfmBody').innerHTML = html;
+  $('confirmModal').classList.remove('hidden');
+}
+$('confirmBtn').addEventListener('click', openConfirm);
+$('cfmBack').addEventListener('click', function(){ $('confirmModal').classList.add('hidden'); });
+$('cfmClose').addEventListener('click', function(){ $('confirmModal').classList.add('hidden'); });
+$('confirmModal').addEventListener('click', function(e){ if (e.target === $('confirmModal')) $('confirmModal').classList.add('hidden'); });
+$('cfmOk').addEventListener('click', function(){
+  $('confirmModal').classList.add('hidden');
+  state.confirmed = true;
+  $('confirmBtn').textContent = 'XÁC NHẬN LẠI';
+  $('confirmHint').textContent = 'Thay đổi dấu hiệu sẽ cập nhật hướng xử trí ngay.';
+  render();
+  smoothTo($('ket-qua'), true);
+});
+
+function goToWork(){
+  if (currentView !== 'huong-dan-xu-tri') showView('huong-dan-xu-tri');
+  setTimeout(function(){ smoothTo(state.confirmed ? $('ket-qua') : $('buoc-2'), true); }, 60);
+}
+$('sumGo').addEventListener('click', goToWork);
+$('fab').addEventListener('click', goToWork);
+$('sumReset').addEventListener('click', function(){
+  state = { level:null, flags:{}, confirmed:false };
+  document.querySelectorAll('.k-btn').forEach(function(x){ x.classList.remove('active'); });
+  document.querySelectorAll('[data-flag]').forEach(function(x){ x.checked = false; });
+  $('buoc-2').classList.add('hidden');
+  $('confirmBtn').textContent = 'XÁC NHẬN';
+  $('confirmHint').textContent = 'Bấm để xem lại một lần nữa trước khi ra hướng xử trí.';
+  document.querySelectorAll('#treatmentGroups [data-treat]').forEach(function(el){ el.classList.remove('active-row','avoid-row'); });
+  render();
+  if (currentView !== 'huong-dan-xu-tri') showView('huong-dan-xu-tri');
+  else smoothTo($('buoc-1'), false);
+});
+
+/* FAB tự ẩn khi thẻ kết quả trong tầm nhìn */
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (state.level === null) return;
+      $('fab').style.opacity = en.isIntersecting ? '0' : '1';
+      $('fab').style.pointerEvents = en.isIntersecting ? 'none' : 'auto';
+    });
+  }, {threshold:0.12});
+  io.observe($('ket-qua'));
+})();
+
+/* MODAL CHÚ THÍCH LỌC MÁU */
+var DIALYSIS_INFO = {
+  ecg:{title:'Tăng kali đe dọa tính mạng kèm biến đổi ECG',body:'<b>Bộ Y tế 2015</b> mô tả thận nhân tạo ngắt quãng là biện pháp đào thải kali nhanh và chỉ định ở người bệnh tăng kali máu nặng có biểu hiện phù hợp trên ECG. Điều trị bảo vệ cơ tim và chuyển kali vào tế bào vẫn phải tiến hành trong lúc chuẩn bị lọc.',source:'Nguồn: Quyết định 1493/QĐ-BYT (2015), chương Tăng kali máu.'},
+  rapid:{title:'Kali trên 6 mmol/L tăng nhanh kèm rối loạn nhịp',body:'Trong hướng dẫn suy thận cấp của <b>Bộ Y tế 2015</b>, kali trên 6 mmol/L, tăng nhanh và có rối loạn nhịp trên ECG là một dấu hiệu để lọc máu sớm. Khi có nhiều dấu hiệu phối hợp, chỉ định càng mạnh.',source:'Nguồn: Quyết định 1493/QĐ-BYT (2015), phần suy thận cấp.'},
+  refractory:{title:'Tăng kali không đáp ứng điều trị',body:'Kali tiếp tục cao, tiếp tục tăng hoặc tái tăng sau các biện pháp nội khoa cho thấy cơ thể chưa loại được kali. <b>Bộ Y tế 2015</b> chỉ định lọc máu khi tăng kali đáp ứng kém với lợi tiểu. <b>Bộ Y tế 2024</b> khuyến cáo điều trị thay thế thận khi rối loạn điện giải không đáp ứng nội khoa.',source:'Nguồn: Quyết định 1493/QĐ-BYT (2015) và Quyết định 2388/QĐ-BYT (2024).'},
+  anuria:{title:'Vô niệu hoặc thiểu niệu',body:'Khi lượng nước tiểu rất thấp, khả năng đào thải kali qua thận bị hạn chế rõ. <b>Bộ Y tế 2015</b> liệt kê vô niệu và thiểu niệu cùng tăng kali nặng và toan chuyển hóa trong bối cảnh cần lọc máu cấp cứu.',source:'Nguồn: Quyết định 1493/QĐ-BYT (2015), chương Tăng kali máu.'},
+  fluid:{title:'Quá tải dịch hoặc phù phổi cấp',body:'Quá tải thể tích hoặc phù phổi không kiểm soát là một chỉ định điều trị thay thế thận độc lập, đặc biệt khi phối hợp suy thận và tăng kali.',source:'Nguồn: Quyết định 1493/QĐ-BYT (2015) và Quyết định 2388/QĐ-BYT (2024).'},
+  acidosis:{title:'Toan chuyển hóa nặng',body:'<b>Bộ Y tế 2015</b> nêu toan chuyển hóa nặng trong nhóm tình huống lọc máu cấp cứu ở tăng kali và suy thận. Ngưỡng pH được mô tả khác nhau theo từng chương và bối cảnh, vì vậy app không dùng một giá trị pH duy nhất làm tiêu chí tự động.',source:'Nguồn: Quyết định 1493/QĐ-BYT (2015).'},
+  electrolyte:{title:'Rối loạn điện giải hoặc toan kiềm không đáp ứng',body:'Hướng dẫn bệnh thận mạn của <b>Bộ Y tế 2024</b> khuyến cáo cân nhắc bắt đầu lọc máu khi có rối loạn toan kiềm hoặc điện giải không đáp ứng điều trị nội khoa.',source:'Nguồn: Quyết định 2388/QĐ-BYT (2024), mục thời điểm khởi đầu điều trị thay thế thận.'}
+};
+function closeInfo(){ $('infoModal').classList.add('hidden'); }
+function openInfo(key){
+  var d = DIALYSIS_INFO[key]; if (!d) return;
+  $('infoTitle').textContent = d.title;
+  $('infoContent').innerHTML = '<p style="margin:0">' + d.body + '</p>';
+  $('infoSource').textContent = d.source;
+  $('infoModal').classList.remove('hidden');
+}
+document.querySelectorAll('.info-btn').forEach(function(b){ b.addEventListener('click', function(){ openInfo(b.dataset.info); }); });
+$('infoClose').addEventListener('click', closeInfo);
+$('infoModal').addEventListener('click', function(e){ if (e.target === $('infoModal')) closeInfo(); });
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape'){ closeInfo(); $('confirmModal').classList.add('hidden'); }
+});
+
+/* ĐIỀU HƯỚNG: trang hướng dẫn và từng mục */
+var VIEW_TITLES = {
+  'huong-dan-xu-tri':'Hướng dẫn xử trí',
+  'ecg':'ECG tăng kali máu',
+  'phac-do':'Các phương pháp hạ Kali máu',
+  'theo-doi':'Theo dõi sau xử trí',
+  'loc-mau':'Chỉ định lọc máu cấp cứu',
+  'nguyen-nhan':'Định hướng nguyên nhân',
+  'dac-biet':'Tình huống đặc biệt',
+  'bai-viet':'Bài viết và tham khảo'
+};
+var currentView = null;
+
+function clearFocus(){ document.querySelectorAll('.nav-focus').forEach(function(x){ x.classList.remove('nav-focus'); }); }
+
+function markSide(id){
+  document.querySelectorAll('.side a').forEach(function(a){
+    a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+  });
+}
+
+/* Mỗi lần mở một thẻ, app đẩy thêm một mốc lịch sử. Nhờ đó vuốt back hoặc bấm
+   nút back của máy sẽ quay về trang hướng dẫn, chỉ khi đang ở trang hướng dẫn
+   thì back mới thật sự thoát ra Hub. */
+function navDepth(){ return (history.state && typeof history.state.d === 'number') ? history.state.d : 0; }
+
+function renderMenu(){
+  currentView = null;
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.add('hidden'); });
+  $('menuView').classList.remove('hidden');
+  $('viewBar').classList.add('hidden');
+  markSide('menu');
+  clearFocus();
+  window.scrollTo(0, 0);
+}
+
+function showMenu(){
+  if (navDepth() > 0){ history.back(); return; }
+  renderMenu();
+}
+
+function showView(id, anchor){
+  if (!VIEW_TITLES[id]) return;
+  var same = !!(history.state && history.state.v === id);
+  renderView(id, anchor);
+  try{
+    if (same) history.replaceState({v:id, d:navDepth()}, '');
+    else history.pushState({v:id, d:navDepth() + 1}, '');
+  }catch(e){}
+}
+
+function renderView(id, anchor){
+  if (!VIEW_TITLES[id]) return;
+  currentView = id;
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.add('hidden'); });
+  $('menuView').classList.add('hidden');
+  $('viewBar').classList.remove('hidden');
+  $('viewTitle').textContent = VIEW_TITLES[id];
+  var v = $(id);
+  v.classList.remove('hidden');
+  markSide(id);
+  clearFocus();
+  window.scrollTo(0, 0);
+  if (anchor){
+    setTimeout(function(){
+      var t = $(anchor);
+      if (t){ smoothTo(t, true); }
+    }, 60);
+  }
+}
+
+markSide('menu');
+document.querySelectorAll('.menu-item').forEach(function(b){
+  b.addEventListener('click', function(){ showView(b.dataset.view, b.dataset.anchor); });
+});
+$('backMenu').addEventListener('click', showMenu);
+
+window.addEventListener('popstate', function(e){
+  var v = e.state && e.state.v;
+  if (v && VIEW_TITLES[v]) renderView(v);
+  else renderMenu();
+});
+
+(function(){
+  var st = history.state;
+  if (st && st.v && VIEW_TITLES[st.v]){ renderView(st.v); return; }
+  try{ history.replaceState({v:null, d:0}, ''); }catch(e){}
+})();
+
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  var href = a.getAttribute('href').slice(1);
+  if (a.dataset.menu){
+    a.addEventListener('click', function(e){ e.preventDefault(); showMenu(); });
+    return;
+  }
+  if (VIEW_TITLES[href]){
+    a.addEventListener('click', function(e){ e.preventDefault(); showView(href); });
+    return;
+  }
+  a.addEventListener('click', function(e){
+    var t = document.getElementById(href);
+    if (!t) return;
+    e.preventDefault();
+    clearFocus();
+    smoothTo(t, true);
+  });
+});
+document.addEventListener('pointerdown', function(e){
+  document.querySelectorAll('.nav-focus').forEach(function(x){ if (!x.contains(e.target)) x.classList.remove('nav-focus'); });
+}, true);
+
+/* HUB BACK */
+function goToHub(){
+  var d = navDepth();
+  try{
+    if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > d + 1){ history.go(-(d + 1)); return; }
+  }catch(e){}
+  location.href = '/';
+}
+
+/* AUTH */
+(function(){
+  var btn = $('authBtn'); if (!btn) return;
+  btn.href = '/api/auth/login?next=' + encodeURIComponent(location.pathname);
+  Promise.resolve(new Response(null,{status:404}))
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      var user = (data && data.user) || null;
+      if (user){
+        btn.classList.add('logged-in');
+        btn.removeAttribute('href');
+        var pic = user.avatar_url || user.picture;
+        btn.innerHTML = (pic ? '<img class="avatar" src="' + pic + '" alt="">' : '') + '<span>' + (user.name || user.email || 'Tài khoản') + '</span>';
+        btn.addEventListener('click', function(){
+          fetch('/api/auth/logout', {method:'POST', credentials:'same-origin'}).then(function(){ location.reload(); });
+        });
+      } else {
+        btn.textContent = 'Đăng nhập';
+      }
+      btn.classList.remove('hidden');
+    })
+    .catch(function(){ btn.classList.remove('hidden'); });
+})();
+
+/* PULL TO REFRESH */
+(function(){
+  var THRESHOLD = 70, MAX_PULL = 120;
+  var indicator = $('ptrIndicator'), spinner = $('ptrSpinner');
+  if (!indicator) return;
+  var startY = 0, pull = 0, pulling = false, refreshing = false;
+  function topNow(){ return window.scrollY || document.documentElement.scrollTop || 0; }
+  function blocked(){ return !$('infoModal').classList.contains('hidden') || !$('confirmModal').classList.contains('hidden'); }
+  function setPull(px, animate){
+    pull = px;
+    indicator.classList.toggle('animate', !!animate);
+    indicator.style.transform = 'translate(-50%,' + (px - 60) + 'px)';
+  }
+  document.addEventListener('touchstart', function(e){
+    if (refreshing || blocked()){ pulling = false; return; }
+    pulling = topNow() <= 0;
+    startY = e.touches[0].clientY;
+  }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    if (!pulling || refreshing) return;
+    var dy = e.touches[0].clientY - startY;
+    if (dy <= 0 || topNow() > 0){ pulling = false; indicator.classList.remove('visible'); setPull(0,true); return; }
+    indicator.classList.add('visible');
+    setPull(Math.min(dy * 0.5, MAX_PULL), false);
+  }, {passive:true});
+  document.addEventListener('touchend', function(){
+    if (!pulling || refreshing) return;
+    pulling = false;
+    if (pull >= THRESHOLD){ refreshing = true; spinner.classList.add('spin'); setPull(46,true); setTimeout(function(){ location.reload(); }, 200); }
+    else { indicator.classList.remove('visible'); setPull(0,true); }
+  }, {passive:true});
+})();
+</script>
+<meta charset="utf-8">
+<!-- Cloudflare Web Analytics — nhúng qua platform-ui-snippet.html nên tự
+     động có mặt trên Hub và mọi app con (không cần gắn riêng từng app). -->
+
+<!-- ============================================================
+     VDOCTOR PLATFORM UI (dùng chung toàn nền tảng — nhúng thẳng vào
+     vdoctor-hub.html VÀ tiêm qua proxy vào mọi app con, xem
+     build_pwa_worker_vdoctor.py hàm proxyApp()/injectPlatformUI()).
+     Gồm: (1) popup tuyên bố y khoa mỗi lần vào app/web, (2) banner
+     nhắc cài PWA sau khi dùng xong 1 lượt tính toán trong app con —
+     bấm "Cài đặt" sẽ điều hướng sang trang cố định /tai-xuong (xem
+     build_pwa_worker_vdoctor.py) thay vì mở modal. Thanh nav chân
+     trang (Trang chủ/Chính sách/Vdoctor/Tải xuống/Thống kê) là 1
+     snippet RIÊNG — xem vdoctor-nav-snippet.html — không nằm trong
+     file này. Toàn bộ CSS/JS ở đây đặt tên tiền tố "vdp-"/"vdp"/"VDP"
+     để không đụng biến/class của từng app con.
+     ============================================================ -->
+<style>
+:root{
+  --vdp-primary:#1f6feb;
+  --vdp-primary-dark:#1757b8;
+  --vdp-card:#ffffff;
+  --vdp-border:#e4e7ec;
+  --vdp-text:#152033;
+  --vdp-muted:#667085;
+  --vdp-warn-bg:#fff8e6;
+  --vdp-warn-text:#7a4b00;
+  --vdp-shadow:0 18px 60px rgba(16,24,40,.20);
+}
+.vdp-overlay{
+  position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;
+  padding:20px;background:rgba(15,23,42,.54);backdrop-filter:blur(4px);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+.vdp-overlay.open{display:flex;}
+/* Logo / ten app o dau trang app-mini: bam la ve trang chu Vdoctor.
+   :focus-visible chu khong phai :focus — the nay gio co tabindex nen bam
+   chuot vao cung "focus", ve vien moi lan bam thi nhin nhu loi. */
+.vdp-ve-nha{cursor:pointer;}
+.vdp-ve-nha:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px;}
+.vdp-modal{
+  width:min(620px,100%);max-height:calc(100vh - 40px);overflow:auto;
+  background:var(--vdp-card);border-radius:18px;box-shadow:var(--vdp-shadow);
+  border:1px solid rgba(255,255,255,.4);color:var(--vdp-text);
+}
+.vdp-modal-head{padding:24px 24px 16px;border-bottom:1px solid var(--vdp-border);}
+.vdp-eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--vdp-primary);margin-bottom:7px;}
+.vdp-modal-head h2{margin:0;font-size:22px;line-height:1.25;}
+.vdp-modal-body{padding:20px 24px 8px;}
+.vdp-lead{margin:0 0 16px;font-size:15px;line-height:1.65;}
+.vdp-notice{background:var(--vdp-warn-bg);color:var(--vdp-warn-text);border-radius:14px;padding:14px 15px;font-size:14px;line-height:1.55;margin-bottom:18px;}
+.vdp-points{margin:0;padding-left:20px;}
+.vdp-points li{margin:0 0 10px;line-height:1.55;color:#344054;font-size:14px;}
+.vdp-checks{margin-top:18px;border-top:1px solid var(--vdp-border);padding-top:17px;}
+.vdp-check-row{display:flex;gap:11px;align-items:flex-start;margin-bottom:12px;cursor:pointer;user-select:none;}
+.vdp-check-row input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--vdp-primary);flex:0 0 auto;}
+.vdp-check-main{font-weight:700;font-size:14px;line-height:1.5;}
+.vdp-check-sub{display:block;margin-top:2px;color:var(--vdp-muted);font-weight:400;}
+.vdp-modal-actions{display:flex;gap:10px;justify-content:flex-end;padding:16px 24px 24px;}
+/* Nut phu cho cac hop co HAI lua chon. Hub co san lop nay trong file
+   rieng cua no; snippet dung chung thi phai tu mang theo. */
+.vdp-btn-phu{border-radius:12px;padding:11px 16px;font-weight:700;font-size:14px;
+  cursor:pointer;border:1px solid var(--vdp-border);background:transparent;
+  color:inherit;font-family:inherit;flex:0 0 auto;}
+.vdp-btn{border-radius:12px;padding:11px 16px;font-weight:750;font-size:14px;cursor:pointer;border:1px solid var(--vdp-primary);background:var(--vdp-primary);color:#fff;font-family:inherit;}
+.vdp-btn:hover:not(:disabled){background:var(--vdp-primary-dark);border-color:var(--vdp-primary-dark);}
+.vdp-btn:disabled{opacity:.45;cursor:not-allowed;}
+.vdp-modal-x{border:none;background:none;font-size:18px;line-height:1;cursor:pointer;color:var(--vdp-muted);padding:4px;}
+
+@media (max-width:560px){
+  .vdp-modal-head,.vdp-modal-body{padding-left:18px;padding-right:18px;}
+  .vdp-modal-actions{padding-left:18px;padding-right:18px;}
+  .vdp-modal-head h2{font-size:19px;}
+}
+
+/* ── Banner nhắc cài PWA ── */
+.vdp-install-banner{
+  position:fixed;left:0;right:0;bottom:0;z-index:9998;
+  display:none;align-items:flex-start;gap:12px;
+  background:var(--vdp-card);border-top:1px solid var(--vdp-border);
+  box-shadow:0 -8px 28px rgba(16,24,40,.16);
+  padding:16px 44px 16px 16px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--vdp-text);
+  transform:translateY(100%);transition:transform .28s ease;
+}
+.vdp-install-banner.open{display:flex;transform:translateY(0);}
+@media (min-width:560px){
+  .vdp-install-banner{
+    left:auto;right:20px;bottom:20px;max-width:380px;border-radius:16px;border:1px solid var(--vdp-border);
+    box-shadow:var(--vdp-shadow);transform:translateY(18px) scale(.98);opacity:0;
+  }
+  .vdp-install-banner.open{transform:translateY(0) scale(1);opacity:1;}
+}
+.vdp-banner-icon{font-size:26px;line-height:1;flex-shrink:0;}
+.vdp-banner-body{flex:1;min-width:0;}
+.vdp-banner-title{font-weight:800;font-size:14.5px;margin-bottom:2px;}
+.vdp-banner-desc{font-size:12.5px;color:var(--vdp-muted);line-height:1.5;margin-bottom:10px;}
+.vdp-banner-remember{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--vdp-muted);cursor:pointer;user-select:none;margin-bottom:10px;}
+.vdp-banner-remember input{width:14px;height:14px;accent-color:var(--vdp-primary);}
+.vdp-banner-cta{border:none;background:var(--vdp-primary);color:#fff;font-weight:750;font-size:13px;border-radius:10px;padding:8px 14px;cursor:pointer;font-family:inherit;}
+.vdp-banner-cta:hover{background:var(--vdp-primary-dark);}
+.vdp-banner-close{position:absolute;top:10px;right:10px;border:none;background:none;font-size:15px;color:var(--vdp-muted);cursor:pointer;padding:6px;line-height:1;}
+
+/* Modal hướng dẫn cài đặt (vdp-install-*) đã chuyển thành 1 trang cố định
+   /tai-xuong (xem build_pwa_worker_vdoctor.py) — không còn mở modal ở đây
+   nữa, banner bên dưới điều hướng thẳng tới trang đó. */
+
+/* ── Banner báo đổi tên miền (chỉ hiện trên *.workers.dev cũ) ── */
+.vdp-migrate{
+  position:fixed;top:0;left:0;right:0;z-index:10001;
+  display:none;gap:11px;align-items:flex-start;
+  background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;
+  padding:12px 42px 12px 14px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  box-shadow:0 4px 18px rgba(16,24,40,.28);
+}
+.vdp-migrate.open{display:flex;}
+.vdp-migrate-icon{font-size:20px;line-height:1.15;flex-shrink:0;}
+.vdp-migrate-body{flex:1;min-width:0;}
+.vdp-migrate-title{font-weight:800;font-size:14px;margin-bottom:3px;}
+.vdp-migrate-desc{font-size:12.5px;line-height:1.5;opacity:.93;margin-bottom:9px;}
+.vdp-migrate-cta{
+  display:inline-block;background:#fff;color:#1E3A8A;font-weight:800;font-size:13px;
+  border-radius:9px;padding:8px 14px;text-decoration:none;font-family:inherit;white-space:nowrap;
+}
+.vdp-migrate-cta:hover{background:#EAF1FF;}
+.vdp-migrate-x{
+  position:absolute;top:8px;right:10px;border:none;background:none;color:#fff;opacity:.7;
+  font-size:15px;cursor:pointer;padding:6px;line-height:1;font-family:inherit;
+}
+.vdp-migrate-x:hover{opacity:1;}
+@media (min-width:760px){
+  .vdp-migrate{align-items:center;}
+  .vdp-migrate-body{display:flex;align-items:center;gap:16px;}
+  .vdp-migrate-desc{margin-bottom:0;}
+}
+/* ── Pop-up "Mở bằng trình duyệt" (18/12/2026, vòng 2 19/12/2026) — chỉ
+   khi đang ở trong app trung gian (Zalo, Messenger...). Nằm TRÊN mọi lớp. ── */
+#vdpMoTrinhDuyet{z-index:10003;}
+.vdp-mtd{width:min(440px,100%);position:relative;}
+.vdp-mtd .vdp-modal-head{padding-right:52px;}
+.vdp-mtd-x{position:absolute;top:14px;right:14px;font-size:20px;padding:8px;}
+.vdp-mtd-buoc{margin:2px 0 0;padding-left:22px;display:none;}
+.vdp-mtd-buoc.chon{display:block;}
+.vdp-mtd-buoc li{margin:0 0 9px;line-height:1.55;font-size:14.5px;color:#344054;}
+.vdp-mtd-ghi{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--vdp-warn-text);
+  background:var(--vdp-warn-bg);border-radius:10px;padding:9px 11px;}
+/* Hai che do: "chinh" (moi vao) va "dang-nhap" (bam Dang nhap). */
+.vdp-mtd-dn{display:none;}
+.vdp-mtd.dang-nhap .vdp-mtd-dn{display:block;}
+.vdp-mtd.dang-nhap span.vdp-mtd-dn{display:inline;}
+.vdp-mtd.dang-nhap .vdp-mtd-chinh{display:none;}
+.vdp-mtd .vdp-modal-actions{flex-wrap:wrap;position:sticky;bottom:0;background:var(--vdp-card);
+  border-top:1px solid var(--vdp-border);padding-top:14px;padding-bottom:18px;}
+.vdp-mtd .vdp-modal-actions button{flex:1 1 120px;white-space:nowrap;padding-left:10px;padding-right:10px;}
+</style>
+
+<div class="vdp-overlay" id="vdpDisclaimerOverlay" role="dialog" aria-modal="true" aria-labelledby="vdpDisclaimerTitle">
+  <div class="vdp-modal">
+    <div class="vdp-modal-head">
+      <div class="vdp-eyebrow">Xác nhận trước khi sử dụng</div>
+      <h2 id="vdpDisclaimerTitle">Công cụ hỗ trợ, không thay thế đánh giá lâm sàng</h2>
+    </div>
+    <div class="vdp-modal-body">
+      <p class="vdp-lead">Các thang điểm và gợi ý trên Hỗ trợ LS được thiết kế để <strong>hỗ trợ tra cứu và ra quyết định</strong>, không nên được sử dụng như một chỉ định điều trị độc lập.</p>
+      <ul class="vdp-points">
+        <li><strong>Công cụ chỉ là công cụ.</strong> Một thang điểm không thể phản ánh đầy đủ toàn bộ tình trạng của từng người bệnh.</li>
+        <li><strong>Phác đồ có thể khác nhau giữa các cơ sở.</strong> Không nên áp dụng máy móc một kết quả cho mọi bệnh nhân.</li>
+        <li><strong>Người sử dụng cần tự kiểm chứng và chịu trách nhiệm chuyên môn</strong> khi diễn giải kết quả, bao gồm kiểm tra dữ liệu đầu vào, chống chỉ định và khuyến cáo liên quan.</li>
+      </ul>
+      <div class="vdp-checks">
+        <label class="vdp-check-row">
+          <input type="checkbox" id="vdpProCheck">
+          <span class="vdp-check-main">Tôi xác nhận mình có kiến thức chuyên môn y tế phù hợp để sử dụng và diễn giải kết quả từ công cụ này.</span>
+        </label>
+        <label class="vdp-check-row">
+          <input type="checkbox" id="vdpRememberCheck">
+          <span class="vdp-check-main">Không nhắc lại trên thiết bị này</span>
+        </label>
+      </div>
+    </div>
+    <div class="vdp-modal-actions">
+      <button class="vdp-btn" id="vdpContinueBtn" type="button" disabled="">Tôi hiểu và tiếp tục</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cong dang nhap DUNG CHUNG cho app con. Id co y KHAC
+     #vdpMemberGateOverlay cua vdoctor-hub.html: snippet nay duoc nhet vao
+     chinh hub nua, trung id la hai phan tu cung ten trong mot trang. -->
+<div class="vdp-overlay" id="vdpGateDangNhap" role="dialog" aria-modal="true" aria-labelledby="vdpGateDangNhapTitle">
+  <div class="vdp-modal" style="width:min(420px,100%)">
+    <div class="vdp-modal-head">
+      <div class="vdp-eyebrow" id="vdpGateDangNhapEyebrow">Chỉ dành cho thành viên</div>
+      <h2 id="vdpGateDangNhapTitle">Cần đăng nhập để tiếp tục</h2>
+    </div>
+    <div class="vdp-modal-body">
+      <p class="vdp-lead" id="vdpGateDangNhapLead">Tính năng này chỉ sử dụng cho member, vui lòng
+        đăng nhập bằng Google để tiếp tục sử dụng.</p>
+    </div>
+    <div class="vdp-modal-actions">
+      <button class="vdp-btn-phu" id="vdpGateDangNhapSau" type="button">Để sau</button>
+      <button class="vdp-btn" id="vdpGateDangNhapVao" type="button">Đăng nhập</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pop-up "Mo bang trinh duyet" (18/12/2026, vong 2 19/12/2026 —
+     patch-mo-trinh-duyet-2.py). Hai che do: chinh (moi vao, moi tab mot lan)
+     va dang-nhap (bam Dang nhap, moi lan bam). Chu dien bang JS. -->
+<div class="vdp-overlay" id="vdpMoTrinhDuyet" role="dialog" aria-modal="true" aria-labelledby="vdpMtdTieuDe">
+  <div class="vdp-modal vdp-mtd" id="vdpMtdHop">
+    <button class="vdp-modal-x vdp-mtd-x" id="vdpMtdDong" aria-label="Đóng" type="button">✕</button>
+    <div class="vdp-modal-head">
+      <div class="vdp-eyebrow">Mở bằng trình duyệt</div>
+      <h2 id="vdpMtdTieuDe"><span class="vdp-mtd-chinh">Bạn đang mở ứng dụng trong <span class="vdp-mtd-app">một ứng dụng khác</span></span><span class="vdp-mtd-dn">Vui lòng truy cập bằng trình duyệt để đăng nhập</span></h2>
+    </div>
+    <div class="vdp-modal-body">
+      <div class="vdp-mtd-chinh">
+        <p class="vdp-lead">Trình duyệt bên trong <b class="vdp-mtd-app">ứng dụng này</b> không cài được ứng dụng
+          và không nhận được thông báo bài mới. Mở bằng <b class="vdp-mtd-td">trình duyệt</b> để dùng đầy đủ.</p>
+        <ol class="vdp-mtd-buoc" data-he="ios">
+          <li>Bấm nút <b>•••</b> ở góc màn hình.</li>
+          <li>Chọn <b>Mở bằng trình duyệt</b>.</li>
+          <li>Bấm nút Chia sẻ <b>⬆︎</b> → <b>Thêm vào MH chính</b> để cài app.</li>
+        </ol>
+        <ol class="vdp-mtd-buoc" data-he="android">
+          <li>Bấm nút <b>⋮</b> ở góc trên bên phải.</li>
+          <li>Chọn <b>Mở bằng trình duyệt</b>.</li>
+          <li>Bấm <b>⋮</b> → <b>Cài đặt ứng dụng</b>.</li>
+        </ol>
+      </div>
+      <p class="vdp-lead vdp-mtd-dn">Google không cho đăng nhập bên trong <b class="vdp-mtd-app">ứng dụng này</b>.
+        Bấm <b>Mở trình duyệt</b> để đăng nhập ở đó.</p>
+      <p class="vdp-mtd-ghi" id="vdpMtdGhi" hidden=""></p>
+    </div>
+    <div class="vdp-modal-actions">
+      <button class="vdp-btn-phu" id="vdpMtdThoi" type="button">Để sau</button>
+      <button class="vdp-btn" id="vdpMtdMo" type="button">Mở trình duyệt</button>
+    </div>
+  </div>
+</div>
+<div class="vdp-migrate" id="vdpMigrateBanner" role="alert">
+  <button class="vdp-migrate-x" id="vdpMigrateClose" aria-label="Đóng" type="button">✕</button>
+  <div class="vdp-migrate-icon">📢</div>
+  <div class="vdp-migrate-body">
+    <div>
+      <div class="vdp-migrate-title">Ứng dụng đã chuyển sang địa chỉ mới</div>
+      <div class="vdp-migrate-desc" id="vdpMigrateDesc"></div>
+    </div>
+    <a class="vdp-migrate-cta" id="vdpMigrateCta" href="index.html">Mở địa chỉ mới ›</a>
+  </div>
+</div>
+
+<div class="vdp-install-banner" id="vdpInstallBanner" role="dialog" aria-live="polite">
+  <button class="vdp-banner-close" id="vdpBannerClose" aria-label="Đóng" type="button">✕</button>
+  <div class="vdp-banner-icon">📲</div>
+  <div class="vdp-banner-body">
+    <div class="vdp-banner-title">Cài ứng dụng trên điện thoại</div>
+    <div class="vdp-banner-desc">để dùng công cụ lâm sàng và nhận thông báo về cập nhật điều trị mới nhất!</div>
+    <label class="vdp-banner-remember"><input type="checkbox" id="vdpBannerRememberCheck"> Không nhắc lại</label>
+    <button class="vdp-banner-cta" id="vdpBannerCta" type="button">Cài đặt ›</button>
+  </div>
+</div>
+
+<style>
+/* Khoa cuon dung chung — xem bo dem ngay ben duoi. */
+html.scroll-locked{overflow:hidden;}
+</style>
+<script>
+/* ── KHOÁ CUỘN DÙNG CHUNG ────────────────────────────────────────────
+   Trước đây bốn popup mỗi cái tự bật tắt document.body.style.overflow.
+   Hai popup chồng nhau thì đóng cái sau xoá luôn khoá của cái trước;
+   một popup bị gỡ khỏi DOM mà không chạy nhánh đóng thì khoá nằm lại
+   vĩnh viễn và không có gì gỡ ra được.
+   Bộ đếm này giữ danh sách mã đang khoá, chỉ nhả khi danh sách rỗng.
+   Đặt lớp lên thẻ html chứ không viết inline style lên body, nên đóng
+   popup xong thuộc tính style của body sạch trơn. */
+window.VdoctorKhoaCuon = window.VdoctorKhoaCuon || (function(){
+  /* Dùng object chứ không dùng Set: Set có sẵn ở mọi máy đang hỗ trợ,
+     nhưng object thì không phải nghĩ tới chuyện đó bao giờ nữa. */
+  var dang = {}, dem = 0;
+  function lop(bat){
+    try{ document.documentElement.classList[bat ? 'add' : 'remove']('scroll-locked'); }catch(e){}
+  }
+  return {
+    khoa: function(ma){
+      if(!ma || dang[ma]) return;
+      dang[ma] = 1; dem++; lop(true);
+    },
+    mo: function(ma){
+      if(!ma || !dang[ma]) return;
+      delete dang[ma]; dem--;
+      if(dem <= 0){ dem = 0; lop(false); }
+    },
+    moHet: function(){ dang = {}; dem = 0; lop(false); },
+    dem: function(){ return dem; }
+  };
+})();
+</script>
+
+<!-- ============================================================
+     VDOCTOR TRACKER V2 (Analytics V2 — Release C, 30/08/2026). Dùng
+     CHUNG toàn nền tảng — Hub tự nhúng thẳng bản này (xem
+     inject_tracker_v2() trong build_pwa_worker_vdoctor.py), và được
+     TIÊM vào HTML mọi app con lúc proxy (xem injectTrackerV2() +
+     proxyApp() trong WORKER_TMPL) — giống hệt cơ chế đã dùng cho
+     platform-ui-snippet.html, nên sửa file NÀY rồi build lại là áp
+     dụng cho toàn bộ app con, không cần đụng vào source của từng app.
+
+     Nhiệm vụ: sinh visitor_id/session_id (DÙNG CHUNG 1 khoá localStorage/
+     sessionStorage với modal onboarding ở vdoctor-hub.html — 2 bên luôn
+     ra cùng 1 giá trị vì chạy chung 1 origin vdoctor.icu sau khi proxy),
+     ghi event vào hàng đợi IndexedDB TRƯỚC khi gửi (không mất event khi
+     mất mạng), rồi gửi theo lô qua POST /api/track/batch khi: vừa mở
+     trang, có mạng lại, hàng đợi cục bộ đạt 20 event, hoặc trang chuyển
+     nền. Tự bắn "app_open" ngay khi tải xong — mọi app (Hub + app con)
+     đều được đếm mà KHÔNG cần sửa source riêng của app đó.
+
+     KHÔNG đụng /api/track cũ (route + bảng "events" cũ vẫn chạy song
+     song, xem apiTrack()) — đây là pipeline HOÀN TOÀN MỚI, độc lập.
+     ============================================================ -->
+
+
+
+<script id="drdtt-tangkali-nav-fix">
+(function(){
+  if (window.__drdttTangkaliNavFix) return;
+  window.__drdttTangkaliNavFix = true;
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var id = href.slice(1);
+    if (!id) return;
+    if (id === 'menu') {
+      e.preventDefault();
+      if (typeof renderMenu === 'function') renderMenu();
+      return;
+    }
+    if (typeof VIEW_TITLES !== 'undefined' && VIEW_TITLES[id] && typeof showView === 'function') {
+      e.preventDefault();
+      showView(id);
+    }
+  }, true);
+})();
+</script>
+<script>document.addEventListener('DOMContentLoaded',function(){
+ const host=window.frameElement
+ if(host?.id==='frame')host.dispatchEvent(new CustomEvent('ue-ready65',{detail:document}))
+},{once:true})</script></body>

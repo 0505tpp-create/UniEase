@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html data-pack67="emed.html" lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wiki eMed · UniEase</title>
+<script>const params=new URLSearchParams(window.frameElement?.dataset.search67||location.search);document.documentElement.classList.toggle('night',params.get('theme')==='dark')</script>
+<style>
+*{box-sizing:border-box}html{--bg:#f4f7fc;--card:white;--text:#142441;--muted:#526681;--line:#dce5f3;--blue:#225bcc;--wash:#e8f0ff;--green:#007962;--mint:#daf7ef;--warn:#a34c08;color-scheme:light}
+.night{--bg:#101724;--card:#1c263d;--text:#f1f6ff;--line:#35455e;--muted:#b6c6df;--blue:#a1c2ff;--wash:#273a60;--mint:#173e40;--green:#74e2cb;--warn:#ffc581;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}main{max-width:990px;margin:auto;padding:12px clamp(12px,3vw,28px) 50px}
+button,input{font:inherit;color:inherit;min-height:44px}button{cursor:pointer;background:none;border:none;font-weight:600;padding:6px 12px}button:hover{color:var(--blue);background:var(--wash)}button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}h1,h2,p{margin:0}h1{font-size:clamp(21px,3vw,27px);line-height:1.25;overflow-wrap:anywhere}h2{font-size:16px;margin-bottom:5px}small,.dim{color:var(--muted);font-size:14px}a,.blue{color:var(--blue)}a{font-weight:600;text-underline-offset:3px}section,details,.box{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:12px 0;padding:16px}header{padding:8px 3px}header b{font-size:21px}header p{margin-top:4px}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}.find{display:flex;align-items:center;padding:0 8px 0 15px;border-radius:15px;gap:9px;background:var(--card);border:1px solid var(--line)}.find:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--wash)}input{background:none;outline:0;border:0;flex:1;min-width:0;height:50px}input::placeholder{color:var(--muted)}.find button{font-size:22px}.bar{position:sticky;top:0;background:var(--bg);z-index:1;padding:8px 0}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 16px}.filters button,.pill{background:var(--card);border:1px solid var(--line);border-radius:24px;font-size:14px;min-height:39px}.filters [aria-pressed=true]{background:#305de3;color:white;border-color:#305de3}.pill{background:var(--mint);color:var(--green);padding:4px 11px;min-height:0;border:0;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:10px;margin:10px 0}.item{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:15px;display:flex;gap:12px;align-items:center;padding:14px;line-height:1.4}.item span:nth-child(2){flex:1}.item small{display:block;font-weight:400;margin-top:3px}.icon{border-radius:13px;padding:10px;background:var(--mint);color:var(--green);display:flex}.item:nth-child(even) .icon{background:var(--wash);color:var(--blue)}.item b{font-size:21px;color:var(--muted)}.sheet{padding:0;overflow:hidden}.sheet button{width:100%;display:block;padding:0}.sheet img,details img{width:100%;display:block}.sheet .row{padding:9px 14px;font-size:14px}summary{cursor:pointer;font-weight:650}details p,details img{margin-top:10px}dialog{padding:0;background:var(--card);color:inherit;border:0;max-width:100%;max-height:100%;width:100%;height:100dvh}dialog[open]{display:flex;flex-direction:column}dialog .row{padding:6px;justify-content:center}dialog button{border-radius:10px;background:var(--wash)}#pan{flex:1;overflow:auto;background:#121b2b;overscroll-behavior:contain}#full{display:block;margin:auto;width:100%}.err{padding:15px;color:var(--warn)}[hidden]{display:none!important}
+#renal{margin:4px 0 8px;padding:0 14px}#pedPanel>summary{color:var(--blue);padding:13px 0}#renalForm{padding-bottom:10px}.cgGrid{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}.cgGrid label{font-size:14px;font-weight:600}.cgGrid label:last-child{grid-column:1/-1}.cgGrid input,.cgGrid select{display:block;width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);font:400 16px system-ui;height:46px;padding:0 8px}.cgGrid input:focus,.cgGrid select:focus{outline:2px solid var(--blue)}#zoomCr:not(:empty){display:block;text-align:center;padding:4px 8px 9px;font-weight:600;color:var(--blue)}@media(max-width:670px){.cgGrid{grid-template-columns:repeat(6,minmax(0,1fr))}.cgGrid label{grid-column:span 3}#renal>summary small{font-size:12px}}
+
+#mlct60{width:100%;flex:1;min-height:0;border:0}
+#mlctBox .row{justify-content:space-between;padding:6px 12px}
+#mlctBox footer{padding:8px 12px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center}
+#mlctBox label{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px}
+#mlctBox [hidden]{display:none!important}#mlctBox input{flex:none;width:20px;height:20px;min-height:20px;accent-color:var(--blue)}
+#goPed61,#mlctUse,#mlctOpen{border-radius:12px;background:var(--blue);color:var(--card);width:100%;margin:6px 0}
+#mlctUse:disabled{opacity:.55}
+#renalForm{padding-bottom:10px}#mlctInfo{font-size:14px}
+#terms input{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--text);margin-top:10px}
+#terms h3{font-size:15px;color:var(--green);margin:16px 0 4px}
+#terms dl{margin:0}#terms dl div{display:grid;grid-template-columns:30% 1fr;gap:10px;border-bottom:1px solid var(--line);padding:9px 0;font-size:15px;overflow-wrap:anywhere}
+#terms dt{font-weight:700}#terms dd{margin:0}
+#userGuide select{color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}#userGuide>strong{color:var(--green)}#userGuide>div:first-of-type{font-size:14px;color:var(--muted)}
+
+#renal [hidden]{display:none!important}
+#ped59{padding-bottom:12px}
+#ped59 .cgGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#ped59 label{grid-column:auto}
+#ped59 label:last-child{grid-column:1/-1}
+#pedResult{display:block;background:var(--wash);color:var(--blue);font-weight:700;padding:12px;border-radius:12px;margin:12px 0 5px;font-size:17px;font-variant-numeric:tabular-nums}
+#pedResult:empty,#pedWarning:empty{display:none}
+#pedWarning{color:var(--warn);font-size:14px;font-weight:600}
+#pedDone{background:var(--blue);color:var(--bg);border-radius:10px;min-width:90px}
+#ped59 summary{padding:10px 0;cursor:pointer}
+#ped59 a{color:var(--blue)}
+#ped59 input,#ped59 select{min-width:0}
+@media(max-width:370px){#ped59 .cgGrid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header id="intro"><div class="row"><b>Tra cứu thuốc</b><span class="pill">106 bảng liều</span></div><p class="dim"><strong>Hướng dẫn liều kháng sinh</strong> trên hệ thống dữ liệu y dược <strong>eMed</strong> của <strong>Bệnh viện Bệnh Nhiệt Đới (TP. Hồ Chí Minh)</strong></p></header>
+<div class="bar"><div class="find"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="q" placeholder="Tên thuốc, biệt dược, ví dụ meropenem…" aria-label="Tìm theo hoạt chất, biệt dược hoặc tên viết tắt" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="clear" aria-label="Xóa tìm kiếm" hidden>×</button></div></div>
+<section id="renal">
+<div id="renalForm"><button id="mlctOpen"><span id="cgCaption">Tính mức lọc cầu thận (MLCT)</span><span id="cgContext"></span></button>
+<div class="row" id="mlctInfoRow" hidden><span id="mlctInfo" role="status"></span><button id="mlctClear">Xóa kết quả</button></div></div>
+<details id="pedPanel" hidden><summary id="pedTitle">Schwartz 2009</summary>
+<form id="ped59" autocomplete="off" hidden>
+<div class="cgGrid">
+<label>Tuổi tròn (năm)<input id="pedAge" inputmode="numeric" placeholder="1–17"></label>
+<label>Chiều cao (cm)<input id="pedHeight" inputmode="decimal" placeholder="cm"></label>
+<label>Creatinin IDMS<input id="pedScr" inputmode="decimal" placeholder="Nhập giá trị"></label>
+<label>Đơn vị creatinin<select id="pedUnit"><option value="um">µmol/L</option><option value="mg">mg/dL</option></select></label>
+<label>Chức năng thận<select id="pedMode"><option value="">Chọn tình trạng</option><option value="stable">Ổn định, không lọc máu</option><option value="aki">Creatinin biến động</option><option value="hd">Đang lọc máu</option></select></label>
+</div>
+<output id="pedResult" for="pedHeight pedScr pedUnit pedAge pedMode"></output>
+<p class="dim" id="pedMessage" role="status"></p><p id="pedWarning"></p>
+<div class="row"><button class="blue" id="pedReset" type="button">Xóa số liệu</button><button id="pedDone" type="submit">Xong</button></div>
+<details class="dim"><summary>Schwartz cải tiến · Bedside 2009</summary>
+<p>eGFR (mL/phút/1,73 m²) = 0,413 × chiều cao (cm) / creatinin huyết thanh (mg/dL). Nếu dùng µmol/L, chia creatinin cho 88,4 trước khi tính. Dùng xét nghiệm creatinin chuẩn hóa theo IDMS.</p>
+<p>Ước tính nhanh cho trẻ từ đủ 1 đến dưới 18 tuổi. Tuổi dùng để kiểm tra phạm vi. Không cần giới tính hoặc cân nặng. Nghiên cứu gốc gồm trẻ 1–16 tuổi mắc bệnh thận mạn, chủ yếu 8–15 tuổi. Kết quả có thể kém chính xác ngoài nhóm này.</p>
+<p>Đối chiếu bảng liều nhi khoa và đơn vị của từng thuốc. Không dùng eGFR chuẩn hóa thay trực tiếp cho CrCl (mL/phút).</p>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2653687/" target="_blank" rel="noopener noreferrer">Schwartz và cộng sự, 2009</a> · <a href="https://www.kidney.org/professionals/kdoqi/gfr_calculatorPed" target="_blank" rel="noopener noreferrer">NKF</a> · <a href="https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/children-adolescents-young-adults" target="_blank" rel="noopener noreferrer">NIDDK</a>
+</details></form><button id="back61">‹ Quay lại MLCT</button></details></section>
+<dialog id="mlctBox" aria-label="Tính mức lọc cầu thận">
+<div class="row"><strong>Mức lọc cầu thận</strong><button id="mlctClose">‹ Wiki eMed</button></div>
+<iframe id="mlct60" title="Tính mức lọc cầu thận (MLCT)"></iframe>
+<footer><div id="mlctNote" role="status" class="dim"></div>
+<label id="mlctCheck" hidden><input type="checkbox" id="mlctStable"><span id="confirm60">Chức năng thận ổn định, không lọc máu</span></label>
+<button id="goPed61" hidden>Tính eGFR theo Schwartz 2009</button><button id="mlctUse" disabled>Dùng CrCl trong Wiki</button></footer>
+</dialog>
+<div id="browse"><div id="filters" class="filters"></div><div id="count" role="status" class="dim"></div><div id="list" class="grid"></div></div>
+<div id="detail" hidden></div>
+<details id="terms"><summary>Hướng dẫn đọc bảng liều</summary><input id="termSearch" type="search" placeholder="Tìm viết tắt hoặc ý nghĩa…" aria-label="Tìm từ viết tắt"><div><h3>Liều và đường dùng</h3><dl><div><dt>PO</dt><dd>Đường uống</dd></div><div><dt>IV</dt><dd>Đường tĩnh mạch</dd></div><div><dt>IM</dt><dd>Tiêm bắp</dd></div><div><dt>LD</dt><dd>Liều nạp</dd></div><div><dt>MD</dt><dd>Liều duy trì</dd></div><div><dt>MAX</dt><dd>Liều tối đa</dd></div><div><dt>ODA</dt><dd>Chế độ aminoglycosid liều cao, kéo dài khoảng cách giữa các liều</dd></div><div><dt>q3h, q4h, q6h, q8h</dt><dd>Lần lượt mỗi 3, 4, 6 hoặc 8 giờ</dd></div><div><dt>q12h, q24h</dt><dd>Lần lượt mỗi 12 hoặc 24 giờ</dd></div><div><dt>q36h, q48h, q72h</dt><dd>Lần lượt mỗi 36, 48 hoặc 72 giờ</dd></div><div><dt>q6–8h</dt><dd>Mỗi 6 đến 8 giờ</dd></div><div><dt>IR</dt><dd>Dạng phóng thích tức thì</dd></div><div><dt>ER</dt><dd>Dạng phóng thích kéo dài</dd></div><div><dt>g, mg, µg</dt><dd>Gam, miligam, microgam</dd></div><div><dt>mg/kg/liều</dt><dd>Miligam trên mỗi kilôgam cân nặng cho một liều</dd></div><div><dt>mg/kg/ngày</dt><dd>Tổng số miligam trên mỗi kilôgam cân nặng trong một ngày</dd></div><div><dt>mg/m²</dt><dd>Miligam trên mỗi mét vuông diện tích bề mặt cơ thể</dd></div><div><dt>UI, IU</dt><dd>Đơn vị quốc tế</dd></div><div><dt>MUI, MIU</dt><dd>Triệu đơn vị quốc tế</dd></div></dl></div>
+<div><h3>Chức năng thận và hồi sức</h3><dl><div><dt>CrCl</dt><dd>Độ thanh thải creatinin</dd></div><div><dt>GFR</dt><dd>Mức lọc cầu thận</dd></div><div><dt>mL/min</dt><dd>Mililít mỗi phút</dd></div><div><dt>mL/min/1,73 m²</dt><dd>Mililít mỗi phút tính theo diện tích cơ thể chuẩn 1,73 m²</dd></div><div><dt>ARC</dt><dd>Tăng thanh thải qua thận</dd></div><div><dt>ESRD</dt><dd>Bệnh thận giai đoạn cuối</dd></div><div><dt>HD</dt><dd>Thẩm tách máu</dd></div><div><dt>CRRT</dt><dd>Liệu pháp thay thế thận liên tục</dd></div><div><dt>CVVH</dt><dd>Siêu lọc máu tĩnh mạch–tĩnh mạch liên tục, chủ yếu bằng đối lưu</dd></div><div><dt>CVVHD</dt><dd>Thẩm tách máu tĩnh mạch–tĩnh mạch liên tục, chủ yếu bằng khuếch tán</dd></div><div><dt>CVVHDF</dt><dd>Thẩm tách kết hợp siêu lọc máu tĩnh mạch–tĩnh mạch liên tục</dd></div><div><dt>ICU</dt><dd>Khoa hồi sức tích cực</dd></div><div><dt>ECMO</dt><dd>Oxy hóa máu qua màng ngoài cơ thể</dd></div></dl></div>
+<div><h3>Đối tượng và cân nặng</h3><dl><div><dt>BN</dt><dd>Bệnh nhân</dd></div><div><dt>NL</dt><dd>Người lớn</dd></div><div><dt>TE</dt><dd>Trẻ em</dd></div><div><dt>SS</dt><dd>Sơ sinh</dd></div><div><dt>PNCT</dt><dd>Phụ nữ có thai</dd></div><div><dt>GA</dt><dd>Tuổi thai khi sinh</dd></div><div><dt>PNA</dt><dd>Tuổi sau sinh</dd></div><div><dt>PMA</dt><dd>Tuổi sau kỳ kinh cuối, bằng tuổi thai khi sinh cộng tuổi sau sinh</dd></div><div><dt>BW</dt><dd>Cân nặng cơ thể</dd></div><div><dt>TBW</dt><dd>Cân nặng thực tế</dd></div><div><dt>IBW</dt><dd>Cân nặng lý tưởng</dd></div><div><dt>AdjBW</dt><dd>Cân nặng hiệu chỉnh</dd></div><div><dt>BMI</dt><dd>Chỉ số khối cơ thể</dd></div><div><dt>BSA</dt><dd>Diện tích bề mặt cơ thể</dd></div></dl></div>
+<div><h3>Dược động học và xét nghiệm</h3><dl><div><dt>PK</dt><dd>Dược động học</dd></div><div><dt>PD (PK/PD)</dt><dd>Dược lực học</dd></div><div><dt>SKD (F%)</dt><dd>Sinh khả dụng, biểu thị theo phần trăm</dd></div><div><dt>t½, t₁/₂</dt><dd>Thời gian bán thải</dd></div><div><dt>Vd</dt><dd>Thể tích phân bố</dd></div><div><dt>Vss</dt><dd>Thể tích phân bố ở trạng thái ổn định</dd></div><div><dt>% TT qua thận</dt><dd>Tỷ lệ thanh thải qua thận trong tổng độ thanh thải</dd></div><div><dt>KNĐT</dt><dd>Khả năng điều trị tại vị trí ghi trong cột, theo ngữ cảnh bảng</dd></div><div><dt>% CFS/máu</dt><dd>Tỷ lệ nồng độ thuốc trong dịch não tủy so với máu. CSF là viết tắt chuẩn của dịch não tủy</dd></div><div><dt>% Mô/máu</dt><dd>Tỷ lệ nồng độ thuốc trong mô so với máu</dd></div><div><dt>ND</dt><dd>Chưa có dữ liệu hoặc chưa xác định trong bảng thông số</dd></div><div><dt>TDM</dt><dd>Theo dõi nồng độ thuốc trong máu để hỗ trợ điều chỉnh liều</dd></div><div><dt>MIC</dt><dd>Nồng độ ức chế tối thiểu</dd></div><div><dt>Cmin</dt><dd>Nồng độ thuốc tối thiểu trong khoảng liều</dd></div><div><dt>AST</dt><dd>Aspartat aminotransferase</dd></div><div><dt>ALT</dt><dd>Alanin aminotransferase</dd></div><div><dt>ULN</dt><dd>Giới hạn trên của khoảng tham chiếu bình thường</dd></div><div><dt>G6PD</dt><dd>Enzym glucose-6-phosphat dehydrogenase</dd></div><div><dt>QT</dt><dd>Khoảng QT trên điện tâm đồ</dd></div></dl></div>
+<div><h3>Bệnh lý và tác nhân</h3><dl><div><dt>NT</dt><dd>Nhiễm trùng</dd></div><div><dt>VK</dt><dd>Vi khuẩn</dd></div><div><dt>NTH</dt><dd>Nhiễm trùng huyết</dd></div><div><dt>VMN</dt><dd>Viêm màng não</dd></div><div><dt>VNTM</dt><dd>Viêm nội tâm mạc</dd></div><div><dt>VP</dt><dd>Viêm phổi</dd></div><div><dt>CNS, TKTW</dt><dd>Hệ thần kinh trung ương</dd></div><div><dt>UTI</dt><dd>Nhiễm trùng đường tiết niệu</dd></div><div><dt>SSTI</dt><dd>Nhiễm trùng da và mô mềm</dd></div><div><dt>HAP</dt><dd>Viêm phổi mắc phải tại bệnh viện</dd></div><div><dt>VAP</dt><dd>Viêm phổi liên quan thở máy</dd></div><div><dt>FN</dt><dd>Sốt giảm bạch cầu trung tính</dd></div><div><dt>CF</dt><dd>Bệnh xơ nang</dd></div><div><dt>MDR</dt><dd>Đa kháng thuốc</dd></div><div><dt>MRSA</dt><dd>Tụ cầu vàng kháng methicillin</dd></div><div><dt>PCP</dt><dd>Viêm phổi do Pneumocystis jirovecii</dd></div><div><dt>TB</dt><dd>Bệnh lao</dd></div><div><dt>HSV</dt><dd>Virus herpes simplex</dd></div><div><dt>VZV</dt><dd>Virus thủy đậu và zona</dd></div><div><dt>CMV</dt><dd>Cytomegalovirus</dd></div><div><dt>HBV</dt><dd>Virus viêm gan B</dd></div><div><dt>VGSV</dt><dd>Viêm gan siêu vi</dd></div><div><dt>XG</dt><dd>Xơ gan</dd></div><div><dt>HIV</dt><dd>Virus gây suy giảm miễn dịch ở người</dd></div><div><dt>AIDS</dt><dd>Hội chứng suy giảm miễn dịch mắc phải</dd></div></dl></div>
+<div><h3>Hoạt chất và nhóm thuốc</h3><dl><div><dt>CMS</dt><dd>Colistimethat natri</dd></div><div><dt>CBA</dt><dd>Hoạt tính colistin base</dd></div><div><dt>TMP</dt><dd>Trimethoprim</dd></div><div><dt>DTG</dt><dd>Dolutegravir</dd></div><div><dt>EFV</dt><dd>Efavirenz</dd></div><div><dt>NVP</dt><dd>Nevirapin</dd></div><div><dt>TAF</dt><dd>Tenofovir alafenamid</dd></div><div><dt>TDF</dt><dd>Tenofovir disoproxil fumarat</dd></div><div><dt>INSTI</dt><dd>Thuốc ức chế chuyển chuỗi integrase</dd></div><div><dt>PI</dt><dd>Thuốc ức chế protease</dd></div><div><dt>LDV</dt><dd>Ledipasvir</dd></div><div><dt>SOF</dt><dd>Sofosbuvir</dd></div><div><dt>VEL</dt><dd>Velpatasvir</dd></div><div><dt>RBV</dt><dd>Ribavirin</dd></div></dl></div>
+<div><h3>Ký hiệu và tên tài liệu</h3><dl><div><dt>CCĐ</dt><dd>Chống chỉ định</dd></div><div><dt>NSX</dt><dd>Nhà sản xuất</dd></div><div><dt>NC</dt><dd>Nghiên cứu</dd></div><div><dt>BV</dt><dd>Bệnh viện</dd></div><div><dt>BYT</dt><dd>Bộ Y tế</dd></div><div><dt>QĐ</dt><dd>Quyết định</dd></div><div><dt>HDCĐĐT</dt><dd>Hướng dẫn chẩn đoán và điều trị</dd></div><div><dt>DTQG, DTQGVN</dt><dd>Dược thư Quốc gia Việt Nam</dd></div><div><dt>WHO</dt><dd>Tổ chức Y tế Thế giới</dd></div><div><dt>FDA</dt><dd>Cơ quan Quản lý Thực phẩm và Dược phẩm Hoa Kỳ</dd></div><div><dt>CDC</dt><dd>Trung tâm Kiểm soát và Phòng ngừa Dịch bệnh Hoa Kỳ</dd></div><div><dt>IDSA</dt><dd>Hội Bệnh truyền nhiễm Hoa Kỳ</dd></div><div><dt>SCCM</dt><dd>Hội Y học Hồi sức tích cực Hoa Kỳ</dd></div><div><dt>AAP</dt><dd>Hội Nhi khoa Hoa Kỳ</dd></div><div><dt>BNF</dt><dd>Dược thư Quốc gia Anh</dd></div><div><dt>BNFC</dt><dd>Dược thư Quốc gia Anh dành cho trẻ em</dd></div></dl></div><p hidden id="noTerm">Không tìm thấy từ viết tắt.</p></details>
+<details><summary>Tài liệu tham khảo của eMed</summary><p class="dim">Ảnh danh mục 26 tài liệu do người dùng cung cấp.</p><img loading="lazy" src="./emed-refs.webp" alt="Danh mục 26 tài liệu tham khảo của eMed"><button class="blue" id="refs">Phóng to tài liệu</button></details>
+<p class="dim">Bản tra cứu do UniEase biên soạn từ ảnh được cung cấp. <a target="_blank" rel="noopener noreferrer" href="https://emed.bvbnd.vn/wiki/duoc/khang-sinh/lieu/">Trang eMed</a> ghi ngày sửa 14/10/2026. Ảnh lưu có thể khác bản trực tuyến. Kiểm tra phác đồ tại cơ sở và nhãn chế phẩm trước khi kê đơn.</p>
+</main>
+<dialog id="zoom" aria-label="Phóng to tài liệu"><div class="row"><button id="minus" aria-label="Thu nhỏ">−</button><button id="fit">100%</button><button id="plus" aria-label="Phóng to">+</button><button id="done">Đóng</button></div><small id="zoomCr"></small><div id="pan"><img id="full" alt="Bảng phóng to"></div></dialog>
+<script>// Separate, locally authored guidance. Never change calculator inputs or built-in regimens.
+const Guide=(()=>{
+ const key='uniease.drug-guides.v1'
+ const labels={why:'Chỉ định',audience:'Đối tượng',route:'Đường dùng',pack:'Quy cách bơm tiêm điện',contra:'Chống chỉ định',caution:'Thận trọng và tương tác',start:'Liều khởi đầu / liều nạp',maintain:'Liều duy trì và khoảng cách dùng',adjust:'Chỉnh liều, mục tiêu và giới hạn',prepare:'Hoàn nguyên và lượng thuốc cần lấy',fluid:'Dung môi và thể tích cuối',concentration:'Nồng độ sau pha và đơn vị',give:'Cách dùng, tốc độ và thời gian truyền',stable:'Tương hợp, độ ổn định và bảo quản',monitor:'Theo dõi và khi cần đánh giá lại',source:'Nguồn, phiên bản và trang',date:'Ngày đối chiếu'}
+ const read=()=>JSON.parse(localStorage.getItem(key)||'[]')
+ const publicData=()=>JSON.parse(localStorage.getItem(key+'.public76')||'{"version":0,"rows":[]}')
+ const common=()=>[...publicData().rows.map(g=>({...g,shared73:true,public76:true})),...JSON.parse(localStorage.getItem(key+'.shared')||'[]').map(g=>({...g,shared73:true}))]
+ const all=()=>{
+  const mine=read(),ids=new Set(mine.filter(g=>g.ready).map(g=>g.uid))
+  return [...mine,...common().filter(g=>!ids.has(g.uid))]
+ }
+ function files(mode,key,value){
+  return new Promise((resolve,reject)=>{
+   const req=indexedDB.open('uniease.guide-pdfs',1)
+   req.onupgradeneeded=()=>req.result.createObjectStore('pdf')
+   req.onerror=()=>reject(req.error)
+   req.onsuccess=()=>{
+    const db=req.result
+    try{
+     const tx=db.transaction('pdf',mode==='get'?'readonly':'readwrite')
+     const table=tx.objectStore('pdf')
+     const op=mode==='put'?table.put(value,key):table[mode](key)
+     tx.oncomplete=()=>resolve(op.result)
+     tx.onabort=()=>reject(tx.error)
+    }catch(e){reject(e)}finally{db.close()}
+   }
+  })
+ }
+ async function storePDF(f){
+  if(!f.name.toLowerCase().endsWith('.pdf')||await f.slice(0,5).text()!=='%PDF-')throw Error('Tệp không có định dạng PDF hợp lệ.')
+  const key=crypto.randomUUID()
+  await files('put',key,f.slice(0,f.size,'application/pdf'))
+  return {key,name:f.name}
+ }
+ function pdfLink(box,pdf){
+  if(!pdf)return
+  const wrap=add(box,'div','')
+  wrap.style.cssText='margin:10px 0;overflow-wrap:anywhere'
+  const btn=add(wrap,'button','Mở PDF · '+pdf.name)
+  btn.type='button';btn.style.cssText='color:var(--blue,var(--accent,inherit));text-align:left;max-width:100%;white-space:normal;overflow-wrap:anywhere;min-height:44px'
+  btn.onclick=async()=>{
+   const tab=window.open('about:blank','_blank')
+   if(tab)tab.opener=null
+   try{
+    const blob=await files('get',pdf.key)
+    if(!blob)throw Error()
+    const url=URL.createObjectURL(blob)
+    wrap.querySelector('a')?.remove()
+    const download=add(wrap,'a','Tải PDF')
+    download.style.display='block'
+    download.download=pdf.name;download.href=url
+    if(tab)tab.location.replace(url)
+    else download.click()
+    setTimeout(()=>{URL.revokeObjectURL(url);download.remove()},120000)
+   }catch{tab?.close();btn.textContent='Không mở được PDF trên thiết bị này. Hãy kiểm tra tệp trong thư viện.'}
+  }
+ }
+ const oldFields=['adjust','give','prepare','fluid','concentration','stable']
+ function sections(g){return g.parts??oldFields.filter(k=>g[k]).map(k=>({title:labels[k],body:g[k]}))}
+
+ function active(id){try{return all().filter(g=>{try{return g.id===id&&g.ready&&valid(g)}catch{return false}})}catch{return []}}
+ function bounds(b){
+  const num=v=>/^\d+(?:[.,]\d+)?$/.test(v)?Number(v.replace(',','.')):NaN
+  const l=b.low===''?-Infinity:num(b.low),h=b.high===''?Infinity:num(b.high)
+  if(!(h>0&&h>l&&(l===-Infinity||Number.isFinite(l))&&(b.high===''||Number.isFinite(h))))throw Error('Kiểm tra cận của khoảng. Cận trên phải lớn hơn cận dưới.')
+  return [l,h]
+ }
+ function ordered(bands){
+  const sorted=[...bands].sort((a,b)=>bounds(a)[0]-bounds(b)[0])
+  sorted.forEach((b,i)=>{
+   const [l,h]=bounds(b)
+   if(i){
+    const prev=sorted[i-1],end=bounds(prev)[1]
+    if(end>l||end===l&&prev.closed&&!b.open)throw Error('Hai khoảng trùng nhau. Kiểm tra cả dấu bằng ở mốc chuyển liều.')
+   }
+  })
+  return sorted
+ }
+ function band(g,x){
+  if(!Number.isFinite(x)||x<=0)return
+  return ordered(g.bands).find(b=>{const [l,h]=bounds(b);return (x>l||!b.open&&x===l)&&(x<h||b.closed&&x===h)})
+ }
+ const metric=g=>g.metric||'CrCl'
+ const unit=g=>metric(g)==='eGFR'?'mL/phút/1,73 m²':'mL/phút'
+ const range=(b,g={})=>(b.low?b.low+(b.open?' < ':' ≤ '):'')+metric(g)+(b.high?(b.closed?' ≤ ':' < ')+b.high:'')+' '+unit(g)+(!b.low&&!b.high?' · Không giới hạn hai cận':'')
+ function brandName(g,name){
+  return (g.brand||'').replace(/\*\*([^*]+)\*\*/g,'$1').trim()||name+' (chưa đặt tên biệt dược)'
+ }
+ function valid(g){
+  const renal=g.id.startsWith('w')
+  if(renal&&!['CrCl','eGFR'].includes(metric(g)))throw Error('Chọn CrCl hoặc eGFR.')
+  if(!renal&&g.parts?.some(p=>!p.title||(!p.body&&!p.images?.length)))throw Error('Nhập tiêu đề và thêm nội dung hoặc ảnh cho từng mục hoặc xóa mục không dùng.')
+  if(g.date>new Date().toLocaleDateString('sv-SE'))throw Error('Ngày đối chiếu không được ở tương lai.')
+  if(renal){
+   ordered(g.bands)
+   return true
+  }
+  for(const f of ['why','route','contra','caution','monitor','source','date','start','maintain']){
+   if(!g[f]?.trim())throw Error('Cần điền “'+labels[f]+'” hoặc lưu nháp.')
+  }
+  return true
+ }
+ function add(p,tag,text){const a=document.createElement(tag);a.textContent=text;p.append(a);return a}
+ function line(p,label,value){
+  if(!value)return
+  const b=add(p,'div','');b.style.cssText='margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere'
+  add(b,'b',label).style.display='block'
+  add(b,'span',value)
+ }
+ async function photo(box,image){
+  const slot=add(box,'div','Đang mở ảnh…')
+  slot.style.cssText='margin:8px 0;overflow-wrap:anywhere'
+  try{
+   const blob=image.file||await files('get',image.key)
+   if(!blob)throw Error()
+   const img=new Image(),url=URL.createObjectURL(blob)
+   try{img.src=url;await img.decode()}finally{URL.revokeObjectURL(url)}
+   img.alt=image.name||'Ảnh hướng dẫn'
+   img.style.cssText='display:block;max-width:100%;height:auto;max-height:300px;object-fit:contain;margin:auto'
+   slot.replaceChildren()
+   const view=add(slot,'button','')
+   view.type='button';view.style.cssText='display:block;width:100%;padding:3px;cursor:zoom-in'
+   view.append(img)
+   view.onclick=()=>{
+    const dlg=add(document.body,'dialog','')
+    dlg.style.cssText='width:96vw;max-width:96vw;height:92vh;max-height:92vh;overflow:auto;padding:8px'
+    const close=add(dlg,'button','Đóng ảnh')
+    close.style.cssText='position:sticky;top:0;left:0;z-index:1;min-height:44px;background:var(--panel,white);color:var(--accent,#285248)'
+    close.onclick=()=>dlg.close()
+    dlg.append(img)
+    img.style.maxHeight='none';img.style.cursor='zoom-in'
+    img.onclick=()=>{img.style.maxWidth=img.style.maxWidth==='none'?'100%':'none'}
+    dlg.onclose=()=>{img.style.maxWidth='100%';img.style.maxHeight='300px';img.onclick=null;view.append(img);dlg.remove()}
+    dlg.showModal()
+   }
+  }catch{slot.textContent='Không đọc được ảnh '+image.name+'. Kiểm tra lại tệp trên thiết bị.'}
+ }
+ function showDoses(box,b){
+  line(box,labels.start,b.start||'Chưa nhập')
+  line(box,labels.maintain,b.maintain||'Chưa nhập')
+ }
+ function render(box,g,ctx){
+  box.replaceChildren()
+  add(box,'small',g.shared73?'Thư viện dùng chung · Chỉ đọc':'Tự nhập trên thiết bị · Kiểm tra lại với nguồn trước khi dùng.')
+  if(g.brand)add(box,'h3',g.id.startsWith('w')?brandName(g,''):g.brand)
+  pdfLink(box,g.pdf)
+  for(const f of ['why','audience','route',...(g.id.startsWith('w')?[]:['pack']),'contra','caution'])line(box,labels[f],g[f])
+  if(g.id.startsWith('w')){
+   if(!ctx||!g.bands.length){
+    for(const b of ordered(g.bands)){add(box,'strong',range(b,g));showDoses(box,b)}
+   }else{
+    const {x,err,suspect,compare,rates,chosen,basis}=ctx
+    const name=metric(g)
+    const match=metric(ctx)===name
+    const found=match&&band(g,x)
+    let warning=!match||!x?'Mở MLCT và chọn '+(name==='eGFR'?'CKD-EPI 2021 hoặc MDRD để lấy eGFR':'Cockcroft–Gault để lấy CrCl')+' ('+unit(g)+').':suspect?'Kiểm tra đơn vị creatinin và thông tin người bệnh.':!found?'Chưa có khoảng '+name+' phù hợp. Không nội suy.':band(g,Number(x.toFixed(2)))!==found?name+' sát ngưỡng làm tròn. Cần đối chiếu thủ công.':compare&&!chosen&&Object.values(rates).some(v=>band(g,v)!==found)?'Các cách chọn cân nặng dẫn đến lịch khác nhau. Hãy xác nhận cân nặng trong phần CrCl.':''
+    if(warning)line(box,'Chưa hiển thị liều',warning)
+    else {add(box,'strong',range(found,g)+' · '+basis)
+    showDoses(box,found)}
+   }
+  }else for(const f of ['start','maintain'])line(box,labels[f],g[f])
+  if(!g.id.startsWith('w'))for(const f of oldFields)line(box,labels[f],g[f])
+  if(g.id.startsWith('w')||g.parts?.length){
+   const items=sections(g)
+   if(items.length)add(box,'h3','Hiệu chỉnh và cách dùng')
+   for(const item of items){
+    if(item.body&&item.title)line(box,item.title,item.body)
+    else if(item.body)add(box,'div',item.body).style.whiteSpace='pre-wrap'
+    else if(item.title)add(box,'b',item.title)
+    for(const image of item.images||[])photo(box,image)
+   }
+  }
+  for(const f of ['monitor','source','date'])line(box,labels[f],g[f])
+ }
+ function panel(root,id,ctx,pack){
+  if(!root)return
+  const list=active(id).filter(g=>ctx||!g.pack||g.pack===pack)
+  root.hidden=!list.length
+  const signature=JSON.stringify(list)
+  if(root.guideKey!==signature){
+   root.guideKey=signature;root.replaceChildren()
+   if(!list.length)return
+   add(root,'strong','Biệt dược từ Thư viện thuốc')
+   add(root,'div',ctx?'Người lớn, thận ổn định, không lọc máu. Xem riêng từng phác đồ.':'Kiểm tra quy cách trên nhãn thuốc. Hướng dẫn không tự điền vào bơm.')
+   const select=add(root,'select','');select.style.cssText='width:100%;max-width:100%;min-height:44px;font-size:16px;margin:8px 0'
+   select.setAttribute('aria-label','Chọn biệt dược và hướng dẫn')
+   select.add(new Option('Chọn biệt dược…',''))
+   list.forEach((g,i)=>select.add(new Option(ctx?brandName(g,Hospital.wiki[Number(id.slice(1))-1]||"Biệt dược"):[g.shared73?'Dùng chung':'',g.brand,g.pack,g.why,g.audience,g.route,g.source].filter(Boolean).join(' · '),String(i))))
+   const content=add(root,'div','')
+   root.updateGuide=c=>{content.replaceChildren();if(select.value!=='')render(content,list[+select.value],c)}
+   select.onchange=()=>root.updateGuide(root.context)
+  }
+  root.context=ctx
+  if(list.length)root.updateGuide(ctx)
+ }
+ return {publicData,brandName,common,all,photo,metric,unit,files,storePDF,pdfLink,sections,active,key,labels,read,valid,ordered,band,range,render,panel,add}
+})()
+</script><script>const Hospital=(()=>{
+const wiki=["Abacavir","Acyclovir","Adefovir dipivoxil","Albendazol","Amikacin","Amoxicillin ± acid clavulanic","Ampicillin ± sulbactam","Amphotericin B","Anidulafungin","Artesunat","Atazanavir","Azithromycin","Aztreonam","Caspofungin","Cefaclor","Cefadroxil","Cefalexin","Cefazolin","Cefdinir","Cefepim","Cefixim","Cefoperazon + sulbactam","Cefoperazon","Cefotaxim","Cefpodoxim","Cefprozil","Ceftazidim + avibactam","Ceftazidim","Ceftolozan + tazobactam","Ceftriaxon","Cefuroxim","Ciprofloxacin","Clarithromycin","Clindamycin","Cloramphenicol","Cloroquin","Cloxacillin","Colistin","Daptomycin","Dolutegravir","Doxycyclin","Efavirenz","Elbasvir + grazoprevir","Emtricitabine + tenofovir disoproxil fumarate","Entecavir","Ertapenem","Erythromycin","Ethambutol","Fluconazol","Foscarnet","Fosfomycin","Ganciclovir","Gentamicin","Imipenem + cilastatin + relebactam","Imipenem + cilastatin","Isoniazid","Itraconazol","Ivermectin","Lamivudin","Ledipasvir + sofosbuvir","Ledipasvir","Levofloxacin","Linezolid","Lopinavir + ritonavir","Mebendazol","Meropenem","Metronidazol","Micafungin","Moxifloxacin","Nevirapin","Nitrofurantoin","Norfloxacin","Nystatin","Ofloxacin","Oseltamivir","Oxacillin","Penicillin G","Penicillin V","Piperacillin + tazobactam","Posaconazol","Praziquantel","Primaquin","Pyrazinamid","Quinin sulfat","Ribavirin","Rifampicin","Ritonavir","Saquinavir","Secnidazol","Sofosbuvir + velpatasvir","Sofosbuvir","Spiramycin","Streptomycin","Teicoplanin","Tenofovir alafenamide","Tenofovir disoproxil fumarate","Ticarcillin + clavulanat","Tigecyclin","Tobramycin","Triclabendazol","Trimethoprim + sulfamethoxazol","Valacyclovir","Valganciclovir","Vancomycin","Voriconazol","Zidovudin"],packs=[["Dobutamin","dobutamin",["250mg/5ml"]],["Noradrenalin","noradrenalin",["1mg/1ml","4mg/4ml","5mg/5ml"]],["Adrenalin","adrenalin",["1mg/1ml"]],["Lidocain 2%","lidocain",["40mg/2ml"]],["Amiodarone","amiodarone",["150mg/3ml"]],["Octreotide (XHTH do vỡ giãn TMTQ)","octreotide",["100mcg/1ml"]],["Diaphylin (Aminophylline)","diaphylin",["240mg/5ml"]],["Terbutalin","terbutalin",["1mg/1ml"]],["Nicardipine","nicardipine",["10mg/10ml"]],["Nitroglycerin","nitroglycerin",["5mg/5ml"]],["Esomeprazole (XHTH do loét)","esomeprazole",["40mg"]],["Pantoprazole (XHTH do loét)","pantoprazole",["40mg"]],["Midazolam","midazolam",["15 mg / 3 mL · 5 mg/mL","5 mg / 1 mL · 5 mg/mL","10 mg / 2 mL · 5 mg/mL","50 mg / 10 mL · 5 mg/mL","2 mg / 2 mL · 1 mg/mL","5 mg / 5 mL · 1 mg/mL","10 mg / 10 mL · 1 mg/mL","50 mg / 50 mL · 1 mg/mL","10 mg / 5 mL · 2 mg/mL","50 mg / 25 mL · 2 mg/mL","100 mg / 50 mL · 2 mg/mL"]],["Fentanyl","fentanyl",["100 mcg / 2 mL · 50 mcg/mL","250 mcg / 5 mL · 50 mcg/mL","500 mcg / 10 mL · 50 mcg/mL","1000 mcg / 20 mL · 50 mcg/mL"]],["Atropine","atropine",["0,25 mg / 1 mL · 0,25 mg/mL","0,6 mg / 1 mL · 0,6 mg/mL","1 mg / 1 mL · 1 mg/mL","8 mg / 20 mL · 0,4 mg/mL"]],["Digoxin","digoxin",["500 mcg / 2 mL · 250 mcg/mL"]]]
+const key='uniease.formulary.1', fields=['Mã thuốc','Biệt dược','Hoạt chất','Hàm lượng / quy cách','Dạng bào chế','Đường dùng','Nhà sản xuất','Ghi chú']
+const fold=s=>s.trim().normalize('NFC').toLowerCase().replace(/\s+/g,' ')
+const search=s=>fold(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
+function validate(a){
+ if(!Array.isArray(a)||a.length!==fields.length)throw Error('Cần đủ 8 cột theo mẫu.')
+ return a.map((v,i)=>{
+  if(typeof v!=='string'||v.length>500||/^[\s]*[=+@-]|[\x00-\x1f]/.test(v))throw Error('Kiểm tra cột '+fields[i]+' (tối đa 500 ký tự, không dùng công thức hoặc xuống dòng).')
+  if(!v.trim()&&i<6)throw Error('Thiếu '+fields[i])
+  return v.trim()
+ })
+}
+function read(){const a=JSON.parse(localStorage.getItem(key)||'[]');return a.map(validate)}
+function safe(){try{return read()}catch{return []}}
+function wikiId(a){return wiki.findIndex(n=>fold(n)===fold(a[2]))+1}
+function pack(a){
+ if(!['tĩnh mạch','iv','tiêm tĩnh mạch','truyền tĩnh mạch'].includes(fold(a[5])))return
+ const d=packs.find(([n])=>fold(n)===fold(a[2]))
+ if(!d)return
+ const strength=v=>fold(v.split(' · ')[0]).replace(/ /g,'').replace(',','.').replace(/[μµ]g/g,'mcg')
+ const i=d[2].findIndex(x=>strength(x)===strength(a[3])&&(a[3].includes(' · ')?x===a[3]:true))
+ if(i>=0)return {id:d[1],i,label:d[2][i]}
+}
+function csv(a){return '\uFEFF'+[fields,...a].map(row=>row.map(s=>'"'+s.replaceAll('"','""')+'"').join(',')).join('\r\n')}
+function parse(s,old){
+ const lines=s.replace(/^\uFEFF/,'').split(/\r\n?|\n/).filter(l=>l.trim())
+ if(!lines.length)throw Error('Chưa có dữ liệu.')
+ const sep=['\t',';',','].find(k=>lines[0].split(k).length===8)
+ if(!sep)throw Error('Cần hàng tiêu đề và 8 cột theo mẫu.')
+ const seen=new Set(old.map(r=>fold(r[0])))
+ const result=[]
+ for(const [n,l] of lines.entries()){
+  const row=[];let cell='',quote=false
+  for(let i=0;i<l.length;i++){
+   if(l[i]==='"'){if(quote&&l[i+1]==='"'){cell+='"';i++}else quote=!quote}
+   else if(!quote&&l[i]===sep){row.push(cell);cell=''}
+   else cell+=l[i]
+  }
+  row.push(cell)
+  if(!n){if(row.some((x,i)=>x.trim()!==fields[i])||row.length!==8)throw Error('Hàng tiêu đề chưa đúng mẫu.');continue}
+  try{
+   if(quote)throw Error('Dấu ngoặc kép chưa đóng.')
+   const a=validate(row),id=fold(a[0])
+   if(seen.has(id))throw Error('Trùng mã thuốc '+a[0])
+   seen.add(id);result.push(a)
+  }catch(e){throw Error('Dòng '+(n+1)+' · '+e.message)}
+ }
+ if(!result.length)throw Error('Chưa có dòng thuốc dưới tiêu đề.')
+ return result
+}
+return {key,read,safe,fields,validate,search,fold,pack,packs,wiki,wikiId,parse,csv}
+})()
+</script>
+<script>
+const rows=`
+H|Abacavir|ABC|Thuốc uống trong phác đồ phối hợp HIV. Kiểm tra mức suy gan trước khi chọn chế phẩm đơn hay viên phối hợp.|Sàng lọc HLA-B*57:01 trước khi khởi trị. Không dùng lại sau phản ứng quá mẫn nghi do abacavir.
+V|Acyclovir|aciclovir|Chọn hàng theo HSV hoặc VZV, vị trí nhiễm và đường uống hay tĩnh mạch. Viêm não có phác đồ riêng.|Khi truyền, kiểm tra chức năng thận, tình trạng dịch và tốc độ truyền. Lú lẫn mới xuất hiện có thể liên quan tích lũy thuốc.
+B|Adefovir dipivoxil|adefovir|Bảng uống cho viêm gan B. Đọc khoảng cách giữa các liều theo độ thanh thải creatinin.|Adefovir có hàng rào kháng thuốc thấp. Kiểm tra lại lựa chọn theo hướng dẫn HBV hiện hành và theo dõi độc tính trên thận.
+P|Albendazol|albendazole|Xác định loài giun và vị trí ký sinh. Liệu trình giun đường ruột khác với bệnh ở mô.|Rà soát thai kỳ. Khi điều trị kéo dài cần theo dõi men gan và công thức máu.
+A|Amikacin|amikacin|Aminoglycosid. Chọn cân nặng tính liều và chế độ liều trước khi đọc khoảng cách liều theo thận.|Theo dõi creatinin, thính lực và nồng độ thuốc. Ghi chính xác giờ truyền và lấy mẫu để diễn giải kết quả.
+A|Amoxicillin ± acid clavulanic|amoxicillin,amoxicillin clavulanate,amoxiclav,augmentin,amox|Bảng uống gồm amoxicillin đơn và phối hợp. Chọn đúng hàng theo mức độ nhiễm khuẩn và chức năng thận.|Đọc cả hai hàm lượng. Hai chế phẩm có cùng lượng amoxicillin có thể cung cấp lượng clavulanat khác nhau.
+A|Ampicillin ± sulbactam|ampicillin,ampicillin sulbactam,unasyn|Phân biệt ampicillin đơn với phối hợp. Tìm dòng riêng cho viêm màng não hoặc viêm nội tâm mạc khi có chỉ định.|Kiểm tra liều ghi theo thành phần nào, tổng liều ngày và khoảng cách liều khi suy thận.
+F|Amphotericin B|ambisome,amphotericin b liposomal|Chọn đúng dạng deoxycholat hoặc liposome và cân nặng mà bảng quy định cho dạng đó.|Không hoán đổi các dạng theo cùng số mg. Theo dõi creatinin, kali, magnesi và phản ứng khi truyền.
+F|Anidulafungin|anidulafungin|Echinocandin truyền tĩnh mạch cho một số nhiễm Candida. Tách liều đầu và liều duy trì theo chỉ định.|Đánh giá vị trí nhiễm vì nồng độ trong nước tiểu thấp. Theo dõi men gan và phản ứng khi truyền.
+P|Artesunat|artesunate|Sốt rét nặng cần điều trị cấp cứu. Đối chiếu đường tiêm, cân nặng và thời điểm từng liều trong bảng.|Sau artesunat tĩnh mạch cần hoàn tất phác đồ uống phù hợp khi đủ điều kiện và theo dõi tan máu muộn.
+H|Atazanavir|ATV|Xác định phác đồ HIV có dùng thuốc tăng cường hay không trước khi tra liều.|Thuốc giảm acid dạ dày có thể làm giảm hấp thu. Kiểm tra tương tác và bilirubin.
+A|Azithromycin|azithromycin|Macrolid. Đối chiếu tác nhân, chỉ định và thời gian dùng trước khi chọn lịch liều.|Rà soát nguy cơ kéo dài QT, hạ kali và thuốc kéo dài QT dùng kèm.
+A|Aztreonam|aztreonam|Monobactam tiêm cho vi khuẩn Gram âm hiếu khí nhạy cảm. Tra theo mức độ nhiễm và chức năng thận.|Không bao phủ Gram dương hoặc kỵ khí. Hỏi kỹ tiền sử dị ứng ceftazidim do có chung chuỗi bên.
+F|Caspofungin|caspofungin|Echinocandin tĩnh mạch. Đọc riêng liều nạp và duy trì, sau đó đối chiếu chức năng gan.|Kiểm tra thuốc cảm ứng enzym dùng kèm. Ở trẻ em cần xác nhận đơn vị theo diện tích da.
+A|Cefaclor|cefaclor|Ảnh áp dụng cho dạng uống phóng thích tức thì. Chọn khoảng cách liều theo nhóm tuổi và thận.|Không áp dụng nguyên lịch uống cho dạng giải phóng kéo dài. Hỏi tiền sử dị ứng cephalosporin.
+A|Cefadroxil|cefadroxil|Cephalosporin uống thế hệ 1. Đối chiếu chỉ định da, họng hoặc tiết niệu với độ nhạy vi khuẩn.|Ở người suy thận, kiểm tra riêng khoảng cách giữa các liều duy trì.
+A|Cefalexin|cephalexin|Cephalosporin uống cho vi khuẩn nhạy cảm. Xem đúng dòng theo chỉ định và chức năng thận.|Khi dùng hỗn dịch cho trẻ, kiểm tra mg mỗi lần, số lần trong ngày và nồng độ sau pha.
+A|Cefazolin|cefazolin|Cephalosporin tiêm, thường dùng cho tụ cầu nhạy methicillin. Phân biệt điều trị với dự phòng phẫu thuật.|Nếu chạy thận nhân tạo, xác nhận thời điểm dùng so với buổi lọc và khoảng nghỉ đến buổi kế tiếp.
+A|Cefdinir|cefdinir|Cephalosporin uống. Đối chiếu liều tối đa theo tuổi và hiệu chỉnh khi giảm chức năng thận.|Sắt và thuốc kháng acid chứa nhôm hoặc magnesi có thể giảm hấp thu. Tách thời điểm dùng theo nhãn.
+A|Cefepim|cefepime|Cephalosporin tĩnh mạch có hoạt tính trên Pseudomonas nhạy cảm. Kiểm tra chỉ định, CrCl và thời gian truyền.|Đánh giá lại liều khi chức năng thận thay đổi. Lú lẫn, giật cơ hoặc co giật có thể là dấu hiệu độc tính thần kinh.
+A|Cefixim|cefixime|Cephalosporin uống. Chọn nhóm tuổi và mức chức năng thận trước khi xác định liều mỗi lần.|Kiểm tra độ nhạy, dạng viên hoặc hỗn dịch và hàm lượng trên mỗi mL.
+A|Cefoperazon + sulbactam|cefoperazone sulbactam,sulperazon|Ảnh dùng chế phẩm tỷ lệ 1:1. Đọc riêng lượng cefoperazon và sulbactam trong từng mức suy thận.|Không suy ngang sang lọ tỷ lệ 2:1. Rà soát bệnh gan mật, nguy cơ chảy máu và giới hạn sulbactam.
+A|Cefoperazon|cefoperazone|Ảnh cho thuốc tiêm đơn chất. Phân biệt với bảng có thêm sulbactam.|Chú ý tắc mật, suy gan kèm suy thận và nguy cơ rối loạn đông máu.
+A|Cefotaxim|cefotaxime|Cephalosporin tĩnh mạch. Đối chiếu hàng viêm màng não nếu có nhiễm khuẩn thần kinh trung ương.|Ở trẻ sơ sinh phải kiểm tra tuổi thai và tuổi sau sinh trước khi chọn khoảng liều.
+A|Cefpodoxim|cefpodoxime,cefpodoxime proxetil|Cephalosporin uống. Khi chuyển từ đường tiêm, xác nhận độ nhạy và khả năng hấp thu.|Viên cefpodoxim proxetil nên uống cùng thức ăn. Rà lại khoảng cách liều ở người suy thận.
+A|Cefprozil|cefprozil|Cephalosporin uống. Đọc theo vị trí nhiễm khuẩn, tuổi và chức năng thận.|Nếu dùng hỗn dịch, xác nhận hàm lượng sau pha và phân biệt liều ngày với liều mỗi lần.
+A|Ceftazidim + avibactam|ceftazidime avibactam,caz avi,cza,zavicefta|Bảng tĩnh mạch ghi tổng hai thành phần theo tỷ lệ 4:1. Kiểm tra lại CrCl khi chức năng thận hồi phục.|Cần xác định cơ chế kháng. Phối hợp này dùng đơn độc không bao phủ enzym metallo-β-lactamase như NDM.
+A|Ceftazidim|ceftazidime|Cephalosporin tiêm có hoạt tính trên Pseudomonas nhạy cảm. Chọn đúng bảng đơn chất.|Kiểm tra thận và tình trạng lọc máu để hạn chế tích lũy và độc tính thần kinh.
+A|Ceftolozan + tazobactam|ceftolozane tazobactam,zerbaxa|Bảng ghi tổng hai hoạt chất tỷ lệ 2:1. Phân biệt liều cho viêm phổi bệnh viện với các chỉ định khác.|Kiểm tra kháng sinh đồ và đánh giá lại CrCl thường xuyên khi chức năng thận biến động.
+A|Ceftriaxon|ceftriaxone,rocephin|Cephalosporin tiêm. Chỉ định viêm màng não có lịch dùng riêng so với nhiễm khuẩn thông thường.|Kiểm tra chống chỉ định ở trẻ sơ sinh tăng bilirubin hoặc cần dùng calci tĩnh mạch.
+A|Cefuroxim|cefuroxime,cefuroxime axetil|Chọn đúng đường dùng. Cefuroxim natri tiêm và axetil uống có lịch liều riêng.|Khi chuyển đường dùng, kiểm tra khả năng hấp thu, dạng bào chế và mức suy thận.
+A|Ciprofloxacin|cipro|Bảng gồm đường tĩnh mạch và dạng uống phóng thích tức thì. Đối chiếu ổ nhiễm, độ nhạy và CrCl.|Tránh phối hợp tizanidin. Tách thuốc uống khỏi sắt, calci và thuốc kháng acid theo nhãn.
+A|Clarithromycin|clarithromycin|Ảnh dùng dạng uống phóng thích tức thì. Kiểm tra chức năng thận và thời gian điều trị theo chỉ định.|Ức chế CYP3A, có nguy cơ tương tác với simvastatin, colchicin và các thuốc kéo dài QT.
+A|Clindamycin|clindamycin|Đối chiếu đường uống hoặc tĩnh mạch và mức độ nhiễm. Với tụ cầu, kiểm tra kháng clindamycin cảm ứng khi phù hợp.|Tiêu chảy đáng kể trong hoặc sau liệu trình cần được đánh giá nguy cơ nhiễm C. difficile.
+A|Cloramphenicol|chloramphenicol|Bảng đường tĩnh mạch. Đối chiếu tuổi, gan và khả năng theo dõi nồng độ trước khi dùng.|Nguy cơ ức chế tủy. Theo dõi công thức máu và đặc biệt thận trọng ở trẻ sơ sinh.
+P|Cloroquin|chloroquine,chloroquin|Chỉ xem xét trong sốt rét còn nhạy. Ảnh tính theo lượng base, khác lượng muối phosphat ghi trên viên.|Xác minh vùng mắc bệnh, loài ký sinh trùng và các thuốc kéo dài QT.
+A|Cloxacillin|cloxacillin|Penicillin kháng penicillinase cho tụ cầu nhạy methicillin. Chọn đúng đường dùng theo mức độ nhiễm.|Không dùng cho MRSA. Theo dõi gan và công thức máu khi điều trị kéo dài.
+A|Colistin|colistimethate sodium,CMS,polymyxin e|Phân biệt đơn vị quốc tế của colistimethat với mg hoạt tính colistin base. Đọc riêng liều nạp và duy trì.|Xác minh đơn vị trên lọ với dược sĩ trước khi quy đổi. Theo dõi thận và dấu hiệu độc thần kinh.
+A|Daptomycin|daptomycin|Dùng cho một số nhiễm Gram dương như nhiễm khuẩn huyết do tụ cầu. Không dùng điều trị viêm phổi.|Theo dõi đau yếu cơ và creatin kinase, nhất là khi suy thận hoặc dùng statin.
+H|Dolutegravir|DTG|Thuốc ức chế integrase đường uống trong phác đồ HIV. Kiểm tra đồng điều trị lao trước khi chọn lịch liều.|Rifampicin và các cation đa hóa trị có thể làm giảm phơi nhiễm. Kiểm tra lịch uống và tương tác.
+A|Doxycyclin|doxycycline|Dùng đường uống hoặc tĩnh mạch tùy chỉ định, ví dụ một số bệnh do Rickettsia.|Uống với nhiều nước, tránh nằm ngay sau uống. Tách khỏi sắt và thuốc kháng acid.
+H|Efavirenz|EFV|Thuốc uống trong phác đồ HIV. Kiểm tra tiền sử kháng thuốc và thuốc phối hợp.|Lưu ý triệu chứng thần kinh, tâm thần và tương tác với thuốc điều trị lao.
+C|Elbasvir + grazoprevir|EBR GZR,zepatier|Xác nhận kiểu gen HCV, tiền sử điều trị và mức xơ gan trước khi tra phác đồ.|Grazoprevir là thuốc ức chế protease. Tránh dùng trong suy gan vừa hoặc nặng hoặc tiền sử mất bù.
+H|Emtricitabine + tenofovir disoproxil fumarate|emtricitabin tenofovir,FTC TDF,truvada|Ảnh là viên phối hợp FTC/TDF. Phân biệt chỉ định điều trị HIV với dự phòng trước phơi nhiễm.|Kiểm tra thận và tình trạng HBV. Không dùng ngưỡng chức năng thận của FTC/TAF cho FTC/TDF.
+B|Entecavir|ETV|Thuốc uống cho viêm gan B. Kiểm tra tiền sử dùng lamivudin, tình trạng gan và CrCl.|Đánh giá đồng nhiễm HIV và nguy cơ bùng phát HBV khi ngừng thuốc.
+A|Ertapenem|invanz|Carbapenem tiêm cho vi khuẩn nhạy cảm. Kiểm tra chức năng thận và thời điểm lọc máu.|Không có hoạt tính tin cậy trên Pseudomonas hoặc Acinetobacter. Rà soát tương tác với valproat.
+A|Erythromycin|erythromycin|Macrolid đường uống. Đối chiếu dạng muối, hàm lượng quy đổi và khoảng cách liều.|Kiểm tra nguy cơ kéo dài QT, tương tác CYP3A và dung nạp tiêu hóa.
+T|Ethambutol|EMB|Ảnh dùng cân nặng không mỡ. Đối chiếu mức suy thận và lịch điều trị lao phối hợp.|Đánh giá thị lực và phân biệt màu. Nhìn mờ hoặc đổi nhận biết màu cần đánh giá ngay.
+F|Fluconazol|fluconazole|Kiểm tra loài Candida, vị trí nhiễm và đường dùng. Đọc riêng liều nạp và liều duy trì theo thận.|Lọc máu có thể thay đổi nhu cầu liều. Rà soát QT, men gan và tương tác với warfarin.
+V|Foscarnet|foscarnet|Thuốc tĩnh mạch dùng trong một số nhiễm virus kháng thuốc. Kiểm tra đơn vị chức năng thận trong bảng.|Theo dõi dịch, creatinin, calci, kali và magnesi do nguy cơ độc thận và co giật.
+A|Fosfomycin|fosfomycin trometamol|Phân biệt fosfomycin trometamol uống với muối natri truyền tĩnh mạch. Chọn đúng vị trí nhiễm.|Không dùng phác đồ uống trị viêm bàng quang để điều trị viêm thận bể thận.
+V|Ganciclovir|ganciclovir|Điều trị CMV. Phân biệt giai đoạn tấn công với duy trì hoặc dự phòng rồi đối chiếu chức năng thận.|Theo dõi công thức máu, đặc biệt bạch cầu trung tính, tiểu cầu và creatinin.
+A|Gentamicin|gentamycin|Aminoglycosid. Tách phác đồ hiệp đồng trong viêm nội tâm mạc khỏi phác đồ điều trị Gram âm.|Đánh giá cân nặng, thận và nồng độ thuốc theo chế độ liều đã chọn. Theo dõi thính lực và thăng bằng.
+A|Imipenem + cilastatin + relebactam|imipenem relebactam,recarbrio|Bảng riêng cho phối hợp ba thành phần. Kiểm tra hàm lượng từng chất và CrCl.|Dành cho tác nhân phù hợp với phổ thuốc. Không thay bằng imipenem/cilastatin theo cùng tổng số mg.
+A|Imipenem + cilastatin|tienam,primaxin|Phối hợp hai thành phần tĩnh mạch. Xác định liều theo imipenem và kiểm tra cân nặng, CrCl.|Chú ý nguy cơ co giật khi tích lũy và tương tác làm giảm nồng độ valproat.
+T|Isoniazid|INH|Chọn lịch dùng theo phác đồ lao hoạt động hoặc điều trị dự phòng. Xác nhận đường uống hay tiêm.|Theo dõi triệu chứng viêm gan và bệnh lý thần kinh ngoại biên. Đánh giá nhu cầu bổ sung pyridoxin.
+F|Itraconazol|itraconazole|Phân biệt đường tiêm, viên nang và dung dịch uống. Yêu cầu về thức ăn khác nhau giữa các dạng.|Rà soát suy tim, độc tính gan, tương tác CYP3A và nhu cầu theo dõi nồng độ.
+P|Ivermectin|ivermectin|Trong nhiễm giun lươn, phân biệt thể đường ruột với tăng nhiễm hoặc lan tỏa trước khi chọn thời gian dùng.|Đánh giá nguy cơ đồng nhiễm Loa loa theo vùng dịch tễ và tình trạng ức chế miễn dịch.
+H|Lamivudin|lamivudine,3TC|Phân biệt chế phẩm và liều cho HIV với HBV. Kiểm tra khả năng hiệu chỉnh liều từng thành phần khi suy thận.|Đánh giá đồng nhiễm HBV trước khi thay phác đồ để tránh đợt bùng phát.
+C|Ledipasvir + sofosbuvir|LDV SOF,harvoni|Bảng phối hợp cố định đường uống. Xác định tiền sử điều trị và xơ gan trước khi chọn liệu trình HCV.|Thuốc giảm acid có thể làm giảm hấp thu ledipasvir. Rà soát amiodaron và các thuốc cảm ứng mạnh.
+C|Ledipasvir|LDV|Bảng mô tả riêng thành phần ledipasvir. Khi kê đơn cần đối chiếu phác đồ phối hợp đầy đủ.|Không dùng ledipasvir đơn trị HCV. Kiểm tra thành phần để tránh dùng trùng với viên phối hợp.
+A|Levofloxacin|levo|Đối chiếu chỉ định, đường uống hoặc tĩnh mạch và chức năng thận. Kiểm tra liều đầu trước liều tiếp theo.|Chú ý nguy cơ tổn thương gân, bệnh lý thần kinh và kéo dài QT. Tách đường uống khỏi cation đa hóa trị.
+A|Linezolid|zyvox|Thuốc uống hoặc truyền cho một số nhiễm Gram dương kháng thuốc. Đánh giá khả năng chuyển sang uống.|Theo dõi công thức máu, nhất là tiểu cầu. Rà soát thuốc tăng serotonin và triệu chứng thần kinh khi dùng dài ngày.
+H|Lopinavir + ritonavir|LPV RTV,LPV r,kaletra|Phối hợp thuốc ức chế protease với ritonavir tăng cường. Phân biệt viên và dung dịch uống.|Kiểm tra tương tác CYP3A và giới hạn tuổi của dung dịch, đặc biệt ở trẻ sinh non.
+P|Mebendazol|mebendazole|Thuốc uống trị một số giun đường ruột. Lịch dùng thay đổi theo loài gây bệnh.|Kiểm tra tuổi và thai kỳ. Tránh phối hợp metronidazol do nguy cơ phản ứng da nặng.
+A|Meropenem|meronem,mero|Ở người lớn, phân biệt hàng thông thường với hàng nhiễm nặng, xơ nang hoặc nhiễm hệ thần kinh trung ương. Ví dụ đọc bảng khi CrCl 26–50 mL/phút, không lọc máu, truyền ngắn theo UCSF, liều chuẩn là 1 g mỗi 12 giờ, còn viêm màng não là 2 g mỗi 12 giờ. Không áp dụng ví dụ này cho trẻ em hoặc lọc máu liên tục.|Ở hồi sức, kiểm tra thời gian truyền và khả năng tăng thanh thải thận. Tránh phối hợp valproat do nguy cơ mất kiểm soát co giật.
+A|Metronidazol|metronidazole,flagyl|Chọn phác đồ theo nhiễm vi khuẩn kỵ khí hoặc đơn bào. Chú ý hướng dẫn cân nặng khi dùng theo kg.|Đối chiếu mức suy gan. Kiểm tra tương tác warfarin và triệu chứng thần kinh khi dùng kéo dài.
+F|Micafungin|micafungin|Echinocandin tĩnh mạch. Phân biệt điều trị Candida xâm lấn, thực quản và dự phòng.|Kiểm tra cân nặng ở trẻ và theo dõi men gan. Đánh giá lại lựa chọn nếu ổ nhiễm tại đường tiểu.
+A|Moxifloxacin|moxi|Fluoroquinolon đường uống hoặc tĩnh mạch. Không chọn để điều trị thường quy nhiễm khuẩn tiết niệu.|Đánh giá QT, điện giải và thuốc dùng kèm. Lưu ý nguy cơ tổn thương gân.
+H|Nevirapin|nevirapine,NVP|Thuốc uống trong phác đồ HIV. Phân biệt giai đoạn khởi đầu với liều duy trì.|Theo dõi sát phát ban và tổn thương gan, đặc biệt trong những tuần đầu điều trị.
+A|Nitrofurantoin|macrobid|Thuốc uống cho viêm bàng quang do tác nhân nhạy cảm. Xác định dạng bào chế và kiểm tra ngưỡng chức năng thận.|Không dùng cho viêm thận bể thận hoặc nhiễm khuẩn huyết. Chú ý độc tính phổi và gan khi dùng dài ngày.
+A|Norfloxacin|norfloxacin|Fluoroquinolon uống. Kiểm tra chỉ định, độ nhạy tại địa phương và chức năng thận trước khi chọn liều.|Đánh giá lựa chọn thay thế và nguy cơ độc tính gân, thần kinh. Kiểm tra tương tác với sắt và thuốc kháng acid.
+F|Nystatin|nystatin|Dạng uống tác dụng tại chỗ trên Candida niêm mạc. Kiểm tra số đơn vị trong mỗi mL hỗn dịch.|Hấp thu toàn thân rất ít nên không dùng điều trị nhiễm nấm xâm lấn.
+A|Ofloxacin|ofloxacin|Bảng đường uống, không áp dụng cho dạng nhỏ mắt hay nhỏ tai. Đối chiếu CrCl và tác nhân.|Rà soát tiền sử tổn thương gân, bệnh thần kinh và tương tác làm giảm hấp thu.
+V|Oseltamivir|tamiflu|Phân biệt điều trị cúm và dự phòng sau phơi nhiễm. Kiểm tra tuổi, cân nặng và chức năng thận.|Trẻ sinh non có cách tính riêng. Ở bệnh nhân lọc máu cần xác nhận phương thức và thời điểm lọc.
+A|Oxacillin|oxacillin|Penicillin kháng penicillinase dùng cho tụ cầu nhạy methicillin. Đối chiếu đường uống hoặc tĩnh mạch trong ảnh với chế phẩm thực có.|Không điều trị MRSA. Theo dõi men gan, công thức máu và lượng natri khi dùng liều cao.
+A|Penicillin G|benzylpenicillin,penicilin g|Ảnh dùng penicillin G tĩnh mạch. Kiểm tra đơn vị quốc tế và lịch liều theo vị trí nhiễm.|Không tiêm tĩnh mạch dạng benzathin hoặc procain. Kiểm tra tải kali hoặc natri của dạng muối.
+A|Penicillin V|phenoxymethylpenicillin,penicilin v|Penicillin đường uống cho chỉ định phù hợp như viêm họng do liên cầu nhóm A.|Kiểm tra hàm lượng và khả năng uống đủ liệu trình. Không thay trực tiếp cho penicillin G tĩnh mạch.
+A|Piperacillin + tazobactam|pip tazo,piptaz,tazocin,zosyn,TZP|Chọn đúng cách truyền ngắn hay kéo dài trước khi đọc cột CrCl. Tách liều nạp khỏi duy trì.|Kiểm tra tổng liều hai thành phần, thời gian truyền, tải natri và phương thức lọc máu.
+F|Posaconazol|posaconazole|Phân biệt hỗn dịch uống, viên giải phóng chậm và dạng tĩnh mạch. Kiểm tra điều trị hay dự phòng.|Các dạng uống không thay thế trực tiếp theo mg. Rà soát tương tác CYP3A và nhu cầu đo nồng độ.
+P|Praziquantel|praziquantel|Xác định loài sán trước khi chọn số lần uống và thời gian điều trị.|Với sán lá gan lớn Fasciola, praziquantel thường không hiệu quả. Xem bảng triclabendazol.
+P|Primaquin|primaquine|Ảnh tính theo lượng base. Phân biệt điều trị tiệt căn P. vivax hoặc P. ovale với chỉ định diệt giao bào.|Cần xét nghiệm định lượng G6PD trước phác đồ tiệt căn để đánh giá nguy cơ tan máu. Không dùng khi mang thai.
+T|Pyrazinamid|pyrazinamide,PZA|Bảng dùng cân nặng không mỡ. Kiểm tra lịch dùng trong phác đồ lao, nhất là khi suy thận hoặc chạy thận.|Chú ý độc tính gan, đau khớp và tăng acid uric.
+P|Quinin sulfat|quinine sulfate,quinin|Ảnh cho dạng muối sulfat đường uống. Đối chiếu dạng muối và thuốc phối hợp trong phác đồ sốt rét.|Theo dõi đường huyết, QT và triệu chứng ù tai. Không quy đổi trực tiếp sang dạng tiêm.
+C|Ribavirin|RBV|Xác nhận chỉ định phối hợp, cân nặng và chức năng thận. Không tự thêm ribavirin vào phác đồ HCV.|Nguy cơ thiếu máu tan máu và gây dị tật thai. Kiểm tra công thức máu và yêu cầu tránh thai theo nhãn cho cả hai giới.
+T|Rifampicin|rifampin,RIF|Ảnh ghi cân nặng lý tưởng. Kiểm tra lịch phối hợp điều trị lao và liều tối đa.|Cảm ứng enzym mạnh, ảnh hưởng thuốc HIV, thuốc chống đông và tránh thai nội tiết. Rà soát toàn bộ đơn thuốc.
+H|Ritonavir|RTV|Phân biệt vai trò tăng cường dược động học với liều điều trị ghi trong tài liệu cũ.|Ức chế CYP3A mạnh. Kiểm tra thuốc dùng kèm và tránh trùng ritonavir có sẵn trong viên phối hợp.
+H|Saquinavir|SQV|Thuốc ức chế protease HIV thuộc phác đồ cũ. Cần xác minh phác đồ còn được khuyến cáo và thuốc tăng cường.|Rà soát khoảng QT, PR và tương tác trước khi cân nhắc sử dụng.
+P|Secnidazol|secnidazole|Nitroimidazol uống. Xác nhận tác nhân, chỉ định được phê duyệt và hàm lượng chế phẩm.|Không suy liều từ metronidazol. Kiểm tra hướng dẫn về cho con bú và rượu theo nhãn.
+C|Sofosbuvir + velpatasvir|SOF VEL,epclusa|Phối hợp cố định điều trị HCV. Xác định xơ gan còn bù hay mất bù và tiền sử điều trị.|Rà soát amiodaron, rifampicin và thuốc giảm acid vì có thể gây tương tác quan trọng.
+C|Sofosbuvir|SOF|Bảng thành phần sofosbuvir uống. Chọn phác đồ HCV đầy đủ theo tình trạng gan và tiền sử điều trị.|Không dùng đơn trị. Kiểm tra trùng hoạt chất và nguy cơ nhịp chậm khi phối hợp amiodaron.
+A|Spiramycin|spiramycin|Macrolid uống. Với Toxoplasma trong thai kỳ cần đối chiếu tuổi thai và tình trạng nhiễm của thai.|Kiểm tra đơn vị quốc tế trên chế phẩm. Không quy đổi số viên giữa các hàm lượng khác nhau.
+T|Streptomycin|streptomycin|Aminoglycosid tiêm. Kiểm tra cân nặng hiệu chỉnh và chức năng thận. Trong lao, xác minh chỉ định theo phác đồ hiện hành.|Theo dõi độc tính tai, tiền đình và thận. Đặc biệt lưu ý nguy cơ tổn thương thính giác thai nhi.
+A|Teicoplanin|teicoplanin|Glycopeptid tiêm. Đọc liều nạp theo vị trí và mức độ nhiễm, sau đó xem thời điểm chỉnh liều duy trì theo thận.|Xác nhận đã dùng đủ các liều nạp và cân nhắc theo dõi nồng độ đáy theo quy trình cơ sở.
+B|Tenofovir alafenamide|TAF,tenofovir alafenamid|Phân biệt TAF dùng cho HBV với các viên phối hợp điều trị HIV. Chọn đúng chế phẩm trước khi tra thận.|Không thay thế TDF theo cùng số mg. Kiểm tra chức năng thận và đồng nhiễm HIV.
+B|Tenofovir disoproxil fumarate|TDF,tenofovir diproxil fumarat,tenofovir disoproxil fumarat|Đối chiếu chỉ định HBV hoặc HIV và khoảng cách liều theo thận. Xem bảng riêng nếu phối hợp FTC.|Theo dõi chức năng ống thận và sức khỏe xương ở người có nguy cơ. Không nhầm với TAF.
+A|Ticarcillin + clavulanat|ticarcillin clavulanate,timentin|Bảng tính liều theo thành phần ticarcillin. Chọn hàng theo cân nặng và cột theo chức năng thận.|Xác minh lượng clavulanat, tổng lượng natri và tỷ lệ phối hợp trên lọ thực tế.
+A|Tigecyclin|tigecycline|Thuốc tĩnh mạch. Đọc riêng liều nạp và duy trì, kiểm tra mức suy gan trước khi chọn liều.|Nồng độ máu và nước tiểu thấp. Tránh lựa chọn cho nhiễm khuẩn huyết hoặc tiết niệu do Enterobacterales kháng carbapenem.
+A|Tobramycin|tobramycin|Xác nhận đường dùng trước khi tính theo cân nặng. Chế độ liều toàn thân khác thuốc hít hoặc nhỏ mắt.|Theo dõi chức năng thận, thính lực và nồng độ thuốc theo đúng thời điểm lấy mẫu.
+P|Triclabendazol|triclabendazole|Thuốc lựa chọn cho sán lá gan lớn Fasciola. Đọc liều theo cân nặng và kiểm tra hướng dẫn dùng với thức ăn.|Phân biệt sán lá gan lớn với sán lá gan nhỏ vì lựa chọn thuốc khác nhau.
+A|Trimethoprim + sulfamethoxazol|trimethoprim sulfamethoxazole,TMP SMX,SMX TMP,cotrimoxazole,co trimoxazol,bactrim,biseptol|Bảng tính theo lượng trimethoprim (TMP). Chọn đúng dòng điều trị hoặc dự phòng Pneumocystis và mức CrCl.|Kiểm tra mg TMP trong mỗi viên hoặc mỗi mL. Theo dõi kali, creatinin và công thức máu.
+V|Valacyclovir|valaciclovir|Tiền thuốc đường uống của acyclovir. Chọn hàng theo HSV hoặc zona và mục tiêu điều trị hay ức chế tái phát.|Điều chỉnh theo thận để giảm nguy cơ tích lũy và độc thần kinh. Không thay acyclovir theo cùng số mg.
+V|Valganciclovir|valgancyclovir|Tiền thuốc uống của ganciclovir. Phân biệt điều trị tấn công CMV với duy trì và dự phòng.|Kiểm tra chức năng thận và công thức máu. Không thay ganciclovir theo cùng số mg.
+A|Vancomycin|vanco|Bảng tĩnh mạch dùng cân nặng thực. Tách liều nạp và duy trì, chọn riêng người lớn, trẻ em hoặc sơ sinh.|Đánh giá lại theo chức năng thận và nồng độ thuốc. Ghi thời điểm truyền và lấy mẫu. Không áp dụng bảng này cho đường uống.
+F|Voriconazol|voriconazole|Triazol đường uống hoặc truyền. Phân biệt liều nạp và liều duy trì, kiểm tra cân nặng và chức năng gan.|Đánh giá tá dược của dạng tiêm khi suy thận. Theo dõi nồng độ, men gan, rối loạn thị giác và tương tác.
+H|Zidovudin|zidovudine,AZT,ZDV|Thuốc uống trong phác đồ HIV. Xác định chỉ định điều trị hay dự phòng và nhóm tuổi trước khi chọn liều.|Theo dõi công thức máu vì có thể gây thiếu máu hoặc giảm bạch cầu trung tính.
+`.trim().split('\n').map((s,i)=>{
+ const [g,name,alias,use,warn]=s.split('|'),id=i+1
+ return {id,g,name,alias,use,warn,keys:[name,...alias.split(',')].map(norm),src:'./emed-img/'+String(id).padStart(3,'0')+(id===14||id===95?'.jpg':'.png')}
+})
+function norm(s){return s.normalize('NFD').toLowerCase().replace(/đ/g,'d').replace(/[^a-z0-9]/g,'')}
+const groups={'':'Tất cả',A:'Kháng sinh',F:'Kháng nấm',V:'Kháng virus',H:'HIV',B:'Viêm gan B',C:'Viêm gan C',T:'Lao',P:'Ký sinh trùng'}
+const sources={
+e:['eMed · Hướng dẫn liều kháng sinh','https://emed.bvbnd.vn/wiki/duoc/khang-sinh/lieu/'],
+}
+if(typeof Guide!=='undefined'){
+ try{
+  for(const g of Guide.all()){
+   if(!g.ready||!g.brand||!g.id.startsWith('w'))continue
+   try{if(Guide.valid(g)&&norm(g.brand))rows[Number(g.id.slice(1))-1]?.keys.push(norm(g.brand))}catch{}
+  }
+ }catch{}
+}
+const hospitalRows=typeof Hospital==='undefined'?[]:Hospital.safe().filter(a=>Hospital.wikiId(a))
+for(const a of hospitalRows){
+ const r=rows[Hospital.wikiId(a)-1]
+ if(r?.name===Hospital.wiki[r.id-1])r.keys.push(...a.slice(0,2).map(norm).filter(Boolean))
+}
+const $=id=>document.getElementById(id),q=$('q')
+let group='',current=0,found=[]
+const icon='<span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21h15V3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3M3 18a3 3 0 0 1 3-3h14M9 9h6m-3-3v6"/></svg></span>'
+function search(s,g){
+ const k=norm(s)
+ return rows.filter(r=>(!g||r.g===g)&&(!s.trim()||k&&r.keys.some(a=>a.includes(k)))).sort((x,y)=>rank(x)-rank(y))
+ function rank(r){return r.keys.includes(k)?0:r.keys.some(a=>a.startsWith(k))?1:2}
+}
+function render(auto=true){
+ scrollTo(0,0)
+ found=search(q.value,group)
+ const exact=found.filter(r=>r.keys.includes(norm(q.value)))
+ if(auto&&exact.length===1)return show(exact[0],false)
+ current=0;renalUpdate();delete document.documentElement.dataset.drug;$('intro').hidden=$('browse').hidden=false;$('detail').hidden=true;$('clear').hidden=!q.value
+ $('filters').innerHTML=Object.entries(groups).map(([g,v])=>'<button data-group="'+g+'" aria-pressed="'+(group===g)+'">'+v+'</button>').join('')
+ $('count').textContent=found.length?'Tìm thấy '+found.length+' bảng liều':'Không tìm thấy thuốc. Kiểm tra tên hoặc chọn Tất cả.'
+ $('list').innerHTML=found.map(r=>'<button class="item" data-id="'+r.id+'">'+icon+'<span>'+r.name+'<small>'+groups[r.g]+'</small></span><b>›</b></button>').join('')
+}
+function link([t,u]){return '<a target="_blank" rel="noopener noreferrer" href="'+u+'">'+t+' ↗</a>'}
+function show(r,manual=true){
+ const {id,g,name,src}=r
+ current=id;document.documentElement.dataset.drug=id
+ if(manual){q.value=name;q.blur()}
+ $('intro').hidden=$('browse').hidden=true;$('detail').hidden=$('clear').hidden=false
+ const others=rows.filter(x=>x!==r&&x.keys.some(k=>r.keys.some(a=>a.length>4&&(k.includes(a)||a.includes(k)&&k.length>4))))
+ $('detail').innerHTML=`<div class="row"><button class="blue" id="back">‹ Danh sách</button><span class="pill">${groups[g]}</span></div><h1 aria-live="polite">${name}</h1>
+ <section id="stockInfo" hidden style="overflow-wrap:anywhere"><h2>Chế phẩm bệnh viện</h2></section><section hidden id="userGuide" style="overflow-wrap:anywhere"></section>
+ <section class="sheet"><button id="enlarge" aria-label="Phóng to bảng liều"><img id="sheetimg" src="${src}" alt="Bảng liều ${name}"></button><div class="row"><span class="dim">Ảnh gốc · eMed</span><button class="blue" id="expand">⤢ Phóng to</button></div></section>
+ ${others.length?'<div class="box"><h2>Bảng liên quan</h2>'+others.map(x=>'<button class="blue" data-id="'+x.id+'">'+x.name+' ›</button>').join('')+'</div>':''}`
+ for(const a of hospitalRows.filter(a=>Hospital.wikiId(a)===id&&Hospital.wiki[id-1]===name)){
+   const box=$('stockInfo'),line=document.createElement('p')
+   box.hidden=false;line.textContent=a.filter(Boolean).join(' · ');box.append(line)
+ }
+ if(!$('stockInfo').hidden){
+  const note=document.createElement('small');note.textContent='Danh mục tự nhập. Kiểm tra thành phần, dạng thuốc và đường dùng trước khi chọn phác đồ.';$('stockInfo').append(note)
+ }
+ renalUpdate()
+ $('sheetimg').onerror=()=>{$('enlarge').outerHTML='<div class="err">Chưa tải được ảnh. '+link(sources.e)+'</div>';$('expand').hidden=true}
+ $('expand').onclick=$('enlarge').onclick=()=>zoom(src)
+ $('back').onclick=()=>clear(false)
+ scrollTo(0,0)
+ document.dispatchEvent(new CustomEvent('emed-select',{detail:id}))
+}
+function clear(focus){q.value='';group='';render();if(focus)q.focus()}
+$('clear').onclick=()=>clear(true)
+q.onfocus=()=>{if(current)q.select()}
+q.oninput=()=>{group='';render()}
+q.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'){if(current)show(rows[current-1]);else if(found.length===1)show(found[0])}if(e.key==='ArrowDown'&&!current)document.querySelector('.item')?.focus()}
+document.addEventListener('click',e=>{
+ const d=e.target.closest('button')?.dataset
+ if(d?.id)show(rows[+d.id-1])
+ if(d?.group!==undefined){group=d.group;render(false)}
+})
+let scale=1
+function size(v){
+ const pan=$('pan'),w=pan.clientWidth,h=pan.clientHeight,next=Math.min(8,Math.max(1,v)),k=next/scale
+ const x=(pan.scrollLeft+w/2)*k-w/2,y=(pan.scrollTop+h/2)*k-h/2
+ $('full').style.width=next*100+'%';$('fit').textContent=Math.round(next*100)+'%'
+ scale=next;pan.scrollTo(x,y)
+}
+function zoom(src){$('zoomCr').hidden=src.includes('refs');$('full').src=src;$('zoom').showModal();size(innerWidth<640?3:1.5);$('pan').scrollTo(0,0)}
+$('minus').onclick=()=>size(scale/1.5);$('plus').onclick=()=>size(scale*1.5);$('fit').onclick=()=>size(1);$('done').onclick=()=>$('zoom').close()
+$('refs').onclick=()=>zoom('./emed-refs.webp')
+function decimal(v){
+ const s=v.trim().replace(',','.')
+ return /^\d+(\.\d+)?$/.test(s)&&Number.isFinite(+s)?+s:NaN
+}
+const vn=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:2})
+function bedside59(age,cm,scr,unit,mode){
+ if(!Number.isInteger(age)||age<1||age>=18||mode!=='stable'||!['mg','um'].includes(unit))return null
+ if(!Number.isFinite(cm)||!Number.isFinite(scr)||cm<=0||scr<=0)return null
+ const value=0.413*cm/(unit==='um'?scr/88.4:scr)
+ return Number.isFinite(value)&&value>0?value:null
+}
+let pediatric59=false
+function updateChild59(){
+ const age=decimal($('pedAge').value),cm=decimal($('pedHeight').value),scr=decimal($('pedScr').value)
+ const unit=$('pedUnit').value,mode=$('pedMode').value
+ const x=bedside59(age,cm,scr,unit,mode)
+ let err=''
+ if(mode==='hd'||mode==='aki')err='Không tính khi đang lọc máu hoặc creatinin biến động. Cần đánh giá chuyên biệt.'
+ else if(age>=18)err='Từ đủ 18 tuổi, chọn Người lớn để tính CrCl.'
+ else if(age>=0&&age<1)err='Dưới 1 tuổi cần phương pháp chuyên biệt cho trẻ nhỏ.'
+ else if(!Number.isInteger(age)||age<1)err='Nhập tuổi tròn từ 1 đến 17 năm.'
+ else if(!(cm>0))err='Nhập chiều cao bằng cm.'
+ else if(!(scr>0))err='Nhập creatinin huyết thanh dương, chuẩn hóa IDMS.'
+ else if(!mode)err='Chọn tình trạng chức năng thận.'
+ else if(!x)err='Kiểm tra lại số liệu.'
+ const check=cm<40||cm>250||(unit==='um'?scr/88.4:scr)<0.1||(unit==='um'?scr/88.4:scr)>34||x>250
+ const result=err?'':'eGFR nhi ≈ '+(x<0.01?'< 0,01':vn(x))+' mL/phút/1,73 m²'
+ $('pedResult').textContent=result
+ $('pedMessage').textContent=err||'Chỉ đối chiếu bảng nhi khoa phù hợp. Không dùng thay CrCl người lớn.'
+ $('pedWarning').textContent=[age===17?'Tuổi 17 nằm ngoài nhóm 1–16 tuổi của nghiên cứu gốc.':'',!err&&check?'Giá trị bất thường. Kiểm tra lại chiều cao, creatinin và đơn vị trước khi sử dụng.':''].filter(Boolean).join(' ')
+ $('pedTitle').textContent=(result||'Tính eGFR trẻ em')+' · Schwartz 2009'
+
+ $('zoomCr').textContent=result
+ $('pedDone').disabled=!!err
+ const panel=$('userGuide')
+ if(panel){panel.hidden=true;panel.replaceChildren();delete panel.guideKey;delete panel.context;delete panel.updateGuide}
+}
+function switch59(child){
+ if(child===pediatric59)return
+ pediatric59=child
+ $('ped59').reset()
+ clearAdult60()
+ $('renalForm').hidden=child;$('ped59').hidden=!child;$('pedPanel').hidden=!child;$('pedPanel').open=child
+
+ renalUpdate()
+}
+$('ped59').oninput=$('ped59').onchange=renalUpdate
+$('pedUnit').oninput=$('pedUnit').onchange=()=>{$('pedScr').value='';renalUpdate()}
+$('pedReset').onclick=()=>{$('ped59').reset();renalUpdate();$('pedAge').focus()}
+$('ped59').onsubmit=e=>{e.preventDefault();renalUpdate();if(!$('pedDone').disabled){$('pedPanel').open=false;$('renal').scrollIntoView({block:'center'})}}
+let active60=null,pending60=null
+const frame60=$('mlct60'),box60=$('mlctBox')
+const label60=r=>r.metric==='eGFR'?'eGFR ('+r.basis+') ≈ '+vn(r.x)+' mL/phút/1,73 m²':'CrCl ('+r.basis+') ≈ '+vn(r.x)+' mL/phút'
+function renalUpdate(){
+ if(pediatric59)return updateChild59()
+ const value=active60?label60(active60):''
+ $('cgCaption').textContent=value||'Tính mức lọc cầu thận (MLCT)'
+ $('cgContext').textContent=active60?' · '+active60.age+' tuổi':''
+ $('zoomCr').textContent=value
+ $('mlctInfo').textContent=active60?.metric==='eGFR'?active60.basis:active60?'Cockcroft–Gault · '+active60.weight+' kg':'Dùng Cockcroft–Gault để đối chiếu bảng CrCl.'
+ $('mlctInfoRow').hidden=!active60
+ if(current&&typeof Guide!=='undefined')Guide.panel($('userGuide'),'w'+current,active60||{x:null,err:'Mở MLCT và chọn Cockcroft–Gault để lấy CrCl.'})
+}
+function clearAdult60(){
+ active60=pending60=null
+ frame60.removeAttribute('src')
+ $('mlctStable').checked=false
+ $('mlctCheck').hidden=true
+ $('mlctUse').disabled=true
+ $('mlctNote').textContent=''
+}
+$('mlctClear').onclick=()=>{clearAdult60();renalUpdate()}
+$('mlctOpen').onclick=()=>{
+ box60.showModal()
+ if(!frame60.hasAttribute('src'))frame60.src='./mlct.html?v=70'
+}
+frame60.onload=()=>{
+ if(frame60.hasAttribute('src')&&typeof parent.skinClinical60==='function')parent.skinClinical60(frame60.contentDocument)
+}
+frame60.addEventListener('mlct-result',e=>{
+ if(pediatric59||!frame60.hasAttribute('src'))return
+ const {result,tab,ped}=e.detail
+ $('goPed61').hidden=!ped
+ $('mlctUse').hidden=!!ped
+ $('goPed61').onclick=()=>{if(!ped)return
+   box60.close();switch59(true)
+   $('pedAge').value=ped.age;$('pedHeight').value=ped.ht;$('pedScr').value=ped.scr
+   $('pedUnit').value=ped.unit==='mg'?'mg':'um'
+   renalUpdate();$('pedPanel').scrollIntoView({block:'start'})
+ }
+ $('mlctUse').textContent='Dùng '+(tab==='cg'?'CrCl':'eGFR')+' trong Wiki'
+ pending60=result
+ if(active60){active60=null;renalUpdate()}
+ $('mlctStable').checked=false
+ if(result)$('confirm60').textContent='Xác nhận dùng '+result.basis+' · Thận ổn định, không lọc máu'
+ $('mlctCheck').hidden=!result
+ $('mlctUse').disabled=true
+ $('mlctNote').textContent=ped?'Dưới 18 tuổi · Dùng công thức nhi khoa.':result?label60(result):tab==='cg'?'Nhập tuổi tròn, giới tính, cân nặng và creatinin rồi bấm Tính.':'Nhập tuổi, giới tính và creatinin rồi bấm Tính để lấy eGFR.'
+})
+$('back61').onclick=()=>{switch59(false);$('mlctOpen').click()}
+$('mlctStable').onchange=()=>{$('mlctUse').disabled=!pending60||!$('mlctStable').checked}
+$('mlctClose').onclick=()=>box60.close()
+$('mlctUse').onclick=()=>{
+ if(!pending60||!$('mlctStable').checked)return
+ active60={...pending60,chosen:pending60.basis}
+ renalUpdate();box60.close();$('pedPanel').open=false
+}
+$('termSearch').oninput=e=>{
+ const clean=v=>norm(v.normalize('NFKC'))
+ const term=clean(e.target.value)
+ let found=false
+ for(const group of document.querySelectorAll('#terms > div')){
+  let visible=false
+  for(const row of group.querySelectorAll('dl > div')){
+   row.hidden=!clean(row.textContent).includes(term)
+   if(!row.hidden)visible=true
+  }
+  group.hidden=!visible
+  if(visible)found=true
+ }
+ $('noTerm').hidden=found
+}
+const initial=rows[Number(params.get('drug'))-1]
+if(initial)show(initial);else render()
+</script><script>document.addEventListener('DOMContentLoaded',function(){
+ const host=window.frameElement
+ if(host?.id==='frame')host.dispatchEvent(new CustomEvent('ue-ready65',{detail:document}))
+},{once:true})</script></body></html>

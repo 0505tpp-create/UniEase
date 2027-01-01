@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#315de5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Ghi chú cá nhân đồng bộ qua Google Drive.">
+<title>UniEase · Sổ Tay</title>
+<link rel="stylesheet" href="./styles.css?v=58">
+<link rel="stylesheet" href="../serif.css">
+</head>
+<body>
+<div id="app" class="app" data-screen="list">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon"><span>✎</span></div><div><strong>Sổ Tay</strong><small>Ghi chú cá nhân</small></div></div>
+    <button id="newNote" class="new-button"><span class="plus">＋</span> Ghi chú mới <kbd>Ctrl N</kbd></button>
+    <nav class="nav" id="nav" aria-label="Thư mục"></nav>
+    <div class="sidebar-footer">
+      <div class="local-card"><span class="status-dot"></span><div><strong>Lưu trên thiết bị</strong><small id="localStatus">Dữ liệu của bạn</small></div></div>
+      <button class="footer-button" id="settings"><span class="symbol">⚙</span> Tùy chọn ghi chú</button>
+    </div>
+  </aside>
+  <section class="list-panel">
+    <header class="list-header">
+      <div class="title-line"><button class="icon mobile-only" id="openFolders" title="Thư mục" aria-label="Mở thư mục">☰</button><h1 id="sectionTitle">Tất cả ghi chú</h1><button class="icon" id="listMore" aria-label="Sắp xếp" title="Sắp xếp">⋯</button></div>
+      <div class="sub-line"><span id="count">0 ghi chú</span><button class="small-link" id="sortText">Mới nhất ▾</button></div>
+      <div class="search"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></span><input id="search" type="search" placeholder="Tìm ghi chú, thư mục…" autocomplete="off" aria-label="Tìm ghi chú"><button class="icon" id="filter48" title="Bộ lọc và lịch sử" aria-label="Bộ lọc và lịch sử"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></button></div><button id="reset48" class="small-link" hidden></button>
+    </header>
+    <div id="noteList" class="note-list"></div>
+    <div class="mobile-list-footer mobile-only"><button id="mobileData" class="secondary">Tùy chọn</button><button id="mobileNew" class="new-button">＋ Ghi chú mới</button></div>
+  </section>
+  <main class="editor-panel">
+    <div id="work">
+    <div id="primary">
+    <header class="editor-top">
+      <button class="icon mobile-only" id="backList" aria-label="Quay lại danh sách">‹</button>
+      <div class="crumb" id="crumb"><span class="folder-dot"></span> Ghi chú</div>
+      <button class="icon" id="reading" title="Cỡ chữ và màu nền" aria-label="Cỡ chữ và màu nền">Aa</button>
+      <button class="secondary" id="editSwitch" hidden>Chỉnh sửa</button>
+      <div class="editor-actions" id="editorActions">
+        <button id="pinBtn" class="icon" title="Ghim ghi chú" aria-label="Ghim ghi chú">♢</button>
+        <button id="moveBtn" class="icon" title="Chuyển thư mục" aria-label="Chuyển thư mục">▱</button>
+        <button id="deleteBtn" class="icon" title="Xóa ghi chú" aria-label="Xóa ghi chú">⌫</button>
+        </div><button id="noteMore" class="icon" title="Tùy chọn ghi chú" aria-label="Tùy chọn ghi chú">⋯</button>
+    </header>
+    <div id="tabs" hidden><div id="strip" aria-label="Ghi chú đang mở"></div><button type="button" id="plusTab" aria-label="Mở thêm tab" title="Mở thêm tab">＋</button></div>
+    <div class="toolbar" id="toolbar" role="toolbar" aria-label="Định dạng ghi chú">
+      <button class="tool" id="insertMore" title="Công cụ soạn thảo">＋</button>
+      <button class="tool" id="ink" title="Màu chữ và tô sáng"><b>A</b></button>
+      <button class="tool" id="gridTool" title="Bảng"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8h16M2 12.5h16M10 8v9"/></svg></button>
+      <button id="addPhoto" class="tool photo-tool" aria-label="Thêm ảnh" title="Thêm ảnh từ thiết bị"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M3 18l5-5 3 3 5-5 5 5"/></svg> Ảnh</button>
+      <button class="tool" id="headings" title="Kiểu đoạn">H▾</button><button class="tool" data-command="bold" title="In đậm"><b>B</b></button><button class="tool" data-command="italic" title="In nghiêng"><i>I</i></button><button class="tool" data-command="underline" title="Gạch dưới"><u>U</u></button>
+      <span class="toolbar-rule"></span>
+      <button class="tool" data-command="insertUnorderedList" title="Danh sách dấu đầu dòng">☷</button><button class="tool" data-command="insertOrderedList" title="Danh sách đánh số">≡</button><button class="tool" data-command="checklist" title="Danh sách việc cần làm">☑</button><button class="tool" data-command="formatBlock" data-value="blockquote" title="Trích dẫn">❝</button>
+      <span class="toolbar-rule"></span>
+      <button class="tool" data-command="undo" title="Hoàn tác">↶</button><button class="tool" data-command="redo" title="Làm lại">↷</button><button class="tool" data-command="removeFormat" title="Xóa định dạng">Tₓ</button>
+      <div class="toolbar-spacer"></div><button id="focusBtn" class="tool focus-tool" title="Chế độ tập trung">⛶ <span>Tập trung</span></button>
+    </div>
+    <div id="suggest48" hidden></div><div id="emptyEditor" class="empty-editor" hidden><div class="empty-art">✎</div><h2>Không gian dành cho ý tưởng</h2><p>Chọn một ghi chú hoặc tạo ghi chú mới.</p><button id="emptyNew" class="primary">＋ Tạo ghi chú</button></div>
+    <div id="editor" class="editor">
+      <div class="canvas">
+        <div class="note-meta"><span id="noteDate"></span><span id="pinnedLabel" class="pinned-label" hidden>◆ Đã ghim</span></div>
+        <h2 id="viewTitle" class="note-title"></h2><input class="note-title" id="noteTitle" readonly hidden placeholder="Tiêu đề (tùy chọn)" maxlength="250" aria-label="Tiêu đề ghi chú">
+        <div id="photos" hidden></div><div id="noteBody" class="note-body" contenteditable="false" role="textbox" aria-multiline="true" aria-label="Nội dung ghi chú" data-placeholder="Bắt đầu viết tại đây…"></div>
+      </div>
+      <footer class="editor-footer"><span id="wordCount">0 từ</span><span id="savedStatus" class="save-status">✓ Đã lưu</span></footer>
+    </div>
+    <div id="trashBar" class="trash-bar" hidden><span>Ghi chú đang ở thùng rác</span><button id="restoreBtn" class="primary">Khôi phục</button><button id="permanentBtn" class="danger">Xóa vĩnh viễn</button></div>
+    </div>
+    <section id="side" hidden aria-label="Ghi chú song song">
+      <div class="sidehead"><button id="switchSide" title="Đổi vị trí hai ghi chú" aria-label="Đổi vị trí hai ghi chú">⇄</button><div id="handle"></div><button id="sideEdit">Sửa</button><button id="layoutSide"></button><button id="closeSide" title="Đóng ghi chú phụ" aria-label="Đóng ghi chú phụ">×</button></div>
+      <div id="sideScroll"><input id="sideTitle" class="note-title" placeholder="Tiêu đề (tùy chọn)" maxlength="250" aria-label="Tiêu đề ghi chú phụ" hidden><div id="sideImages"></div><div id="sideBody" class="note-body" role="textbox" aria-multiline="true" aria-label="Nội dung ghi chú phụ" contenteditable="false" data-placeholder="Bắt đầu viết tại đây…"></div></div>
+    </section>
+    </div>
+    <button id="endFocus" class="secondary" hidden>Thoát tập trung</button>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="warning" class="warning" role="alert" hidden></div>
+<dialog id="dialog"><div id="dialogContent"></div></dialog>
+<input type="file" id="pdfPicker" accept="application/pdf,.pdf" hidden><input type="file" id="camera47" accept="image/*" capture="environment" hidden><input type="file" id="photoInput" accept="image/*" multiple hidden>
+<script defer src="./pin.js?v=51"></script><script defer src="./manage.js?v=77"></script><script defer src="./knowledge.js?v=49"></script><script src="./app.js?v=76" defer></script>
+</body>
+</html>

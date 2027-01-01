@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html data-pack67="dieuchinhnatri.html" lang="vi">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src data: blob:; script-src 'unsafe-inline'; worker-src blob:; img-src 'self' data: blob:; style-src 'unsafe-inline' 'self'; font-src data: 'self'; form-action 'none'">
+
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2563EB">
+<title>Điều chỉnh Natri máu (Beta) — Hỗ trợ LS</title>
+<style>
+  :root {
+    --ink: #0F172A;
+    --sub: #64748B;
+    --border: #E1E8F5;
+    --accent: #2563EB;
+    --accent2: #0EA5E9;
+    --primary: #2563EB;
+    --primary-dark: #1E3A8A;
+    --primary-light: #EFF6FF;
+    --teal: #0D9488;
+    --danger: #DC2626;
+    --warning: #D97706;
+    --bg: #EEF4FF;
+    --card: #ffffff;
+    --text: #0F172A;
+    --muted: #64748B;
+    --shadow: 0 2px 12px rgba(37,99,235,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    background-color: #EEF4FF;
+    background-image:
+      linear-gradient(rgba(37,99,235,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,0.06) 1px, transparent 1px),
+      radial-gradient(circle at 12% 8%, rgba(37,99,235,0.16), transparent 42%),
+      radial-gradient(circle at 92% 0%, rgba(14,165,233,0.18), transparent 46%),
+      linear-gradient(160deg, #EEF4FF 0%, #E7EEFC 45%, #DCEBFF 100%);
+    background-size: 42px 42px, 42px 42px, auto, auto, auto;
+    background-attachment: fixed;
+    padding-bottom: 40px;
+  }
+  .app-header {
+    background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 60%, #0EA5E9 100%);
+    color: #fff;
+    padding: 18px 20px;
+    box-shadow: 0 4px 18px rgba(37,99,235,0.22);
+  }
+  .app-header-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .app-title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .beta-pill {
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.22);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .app-sub {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 3px;
+  }
+  .container {
+    max-width: 920px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+    background: rgba(255,255,255,0.75);
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .tab-btn:hover { background: rgba(37,99,235,0.08); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(37,99,235,0.28);
+  }
+  .tab-btn.active.hyper {
+    background: linear-gradient(135deg, #C2410C, #EA580C);
+    box-shadow: 0 4px 12px rgba(234,88,12,0.28);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+  }
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 5px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid #CBD5E1;
+    font-size: 14px;
+    color: var(--ink);
+    background: #F8FAFC;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.14);
+  }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .kpi {
+    background: var(--primary-light);
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+    padding: 13px 14px;
+  }
+  .kpi.highlight {
+    background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+    border-color: #60A5FA;
+  }
+  .kpi.warn {
+    background: #FEF3C7;
+    border-color: #FCD34D;
+  }
+  .kpi.danger {
+    background: #FEE2E2;
+    border-color: #FCA5A5;
+  }
+  .kpi.ok {
+    background: #CCFBF1;
+    border-color: #5EEAD4;
+  }
+  .kpi-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .kpi-val {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+  .kpi-sub { font-size: 11.5px; color: #475569; margin-top: 2px; }
+  .alert {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    border: 1px solid transparent;
+    margin-top: 8px;
+  }
+  .alert.ok { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+  .alert.warn { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+  .alert.danger { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+  .formula-box {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  details {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+  summary {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    cursor: pointer;
+    user-select: none;
+  }
+  details p, details li { font-size: 13px; color: #334155; line-height: 1.55; margin-top: 6px; }
+  details ul { padding-left: 18px; margin-top: 4px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 10px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  th { background: #EFF6FF; color: #1E3A8A; font-weight: 700; }
+  .hidden { display: none !important; }
+  .btn-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .btn {
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn:hover { opacity: 0.92; }
+  .disclaimer {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 18px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header-inner">
+    <div>
+      <div class="app-title">
+        <span>⚗️ Điều chỉnh Natri máu</span>
+        <span class="beta-pill">BETA · CÔNG CỤ #11</span>
+      </div>
+      <div class="app-sub">Công thức Adrogué–Madias &amp; Thiếu nước tự do · Theo dõi tốc độ bù an toàn</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="tabs" role="tablist">
+    <button id="tabHypo" class="tab-btn active" type="button" onclick="switchTab('hypo')">
+      📉 Hạ Natri máu (&lt; 135 mEq/L)
+    </button>
+    <button id="tabHyper" class="tab-btn" type="button" onclick="switchTab('hyper')">
+      📈 Tăng Natri máu (&gt; 145 mEq/L)
+    </button>
+  </div>
+
+  <!-- TAB 1: HẠ NATRI MÁU -->
+  <section id="panelHypo">
+    <div class="card">
+      <div class="card-title">📝 Thông số bệnh nhân — Hạ Natri máu</div>
+      <div class="grid">
+        <div class="field">
+          <label for="hWeight">Cân nặng (kg)</label>
+          <input id="hWeight" type="number" step="0.1" min="1" value="60">
+        </div>
+        <div class="field">
+          <label for="hGroup">Nhóm tuổi / Giới (hệ số TBW)</label>
+          <select id="hGroup">
+            <option value="0.6">Nam trưởng thành (0.60)</option>
+            <option value="0.5">Nữ trưởng thành / Nam cao tuổi (0.50)</option>
+            <option value="0.45">Nữ cao tuổi (0.45)</option>
+            <option value="0.6">Trẻ em (0.60)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="hNaCur">Na⁺ hiện tại (mEq/L)</label>
+          <input id="hNaCur" type="number" step="0.5" min="80" max="145" value="120">
+        </div>
+        <div class="field">
+          <label for="hNaTarget">Na⁺ mục tiêu (mEq/L)</label>
+          <input id="hNaTarget" type="number" step="0.5" min="85" max="150" value="126">
+          <div class="hint">Khuyến cáo tăng ≤ 6–8 mEq/L trong 24 giờ</div>
+        </div>
+        <div class="field">
+          <label for="hHours">Thời gian điều chỉnh (giờ)</label>
+          <input id="hHours" type="number" step="1" min="1" max="72" value="24">
+        </div>
+        <div class="field">
+          <label for="hFluid">Dịch truyền</label>
+          <select id="hFluid">
+            <option value="513">NaCl 3% (513 mEq/L)</option>
+            <option value="154">NaCl 0.9% (154 mEq/L)</option>
+            <option value="130">Ringer Lactat (130 mEq/L)</option>
+            <option value="855">NaCl 5% (855 mEq/L)</option>
+            <option value="77">NaCl 0.45% (77 mEq/L)</option>
+            <option value="custom">Tùy chỉnh nồng độ Na⁺...</option>
+          </select>
+        </div>
+        <div class="field hidden" id="hFluidCustomWrap">
+          <label for="hFluidCustom">Na⁺ dịch tùy chỉnh (mEq/L)</label>
+          <input id="hFluidCustom" type="number" step="1" value="513">
+        </div>
+        <div class="field">
+          <label for="hKAdd">K⁺ thêm vào 1L dịch (mEq/L)</label>
+          <input id="hKAdd" type="number" step="1" min="0" value="0">
+          <div class="hint">Tùy chọn (mặc định 0)</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" type="button" onclick="calcHypo()">Tính toán</button>
+        <button class="btn" type="button" onclick="resetHypo()">Đặt lại</button>
+      </div>
+    </div>
+
+    <div class="card" id="hResultCard">
+      <div class="card-title">📊 Kết quả dự tính — Hạ Natri máu</div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Tổng nước cơ thể (TBW)</div>
+          <div class="kpi-val" id="hTBW">—</div>
+          <div class="kpi-sub">lít</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">ΔNa⁺ mỗi 1L dịch</div>
+          <div class="kpi-val" id="hDelta1L">—</div>
+          <div class="kpi-sub">mEq/L mỗi 1.000 mL</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">Tổng dịch cần truyền</div>
+          <div class="kpi-val" id="hVol">—</div>
+          <div class="kpi-sub">mL trong thời gian chọn</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">Tốc độ truyền gợi ý</div>
+          <div class="kpi-val" id="hRate">—</div>
+          <div class="kpi-sub">mL/giờ</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">Tốc độ giọt (dây 20)</div>
+          <div class="kpi-val" id="hDrops">—</div>
+          <div class="kpi-sub" id="hDropsSub">giọt/phút · Vi giọt 60: —</div>
+        </div>
+        <div class="kpi" id="hRate24Box">
+          <div class="kpi-label">Tốc độ tăng quy đổi 24h</div>
+          <div class="kpi-val" id="hDelta24">—</div>
+          <div class="kpi-sub">mEq/L / 24 giờ</div>
+        </div>
+      </div>
+      <div id="hAlert" class="alert ok"></div>
+      <div class="formula-box">
+        <strong>Công thức Adrogué–Madias:</strong><br>
+        <code>ΔNa⁺ (1L dịch) = (Na⁺<sub>dịch</sub> + K⁺<sub>dịch</sub> − Na⁺<sub>BN</sub>) / (TBW + 1)</code><br>
+        <code>Thể tích dịch (L) = (Na⁺<sub>mục tiêu</sub> − Na⁺<sub>BN</sub>) / ΔNa⁺ (1L)</code><br>
+        <code>Tốc độ (mL/giờ) = Thể tích (mL) / Thời gian (giờ)</code>
+      </div>
+      <details>
+        <summary>📚 Hướng dẫn chọn dịch truyền &amp; lưu ý an toàn (Hạ Natri máu)</summary>
+        <ul>
+          <li><strong>Hạ Natri nặng có triệu chứng thần kinh</strong> (co giật, hôn mê, rối loạn ý thức nặng): ưu tiên <strong>NaCl 3%</strong> bolus/truyền theo phác đồ cấp cứu, theo dõi sát Na⁺ máu mỗi 2–4 giờ.</li>
+          <li><strong>Giới hạn an toàn:</strong> tránh tăng Na⁺ <strong>&gt; 8 mEq/L trong 24 giờ</strong> (đặc biệt nhóm nguy cơ cao: nghiện rượu, suy dinh dưỡng, hạ Kali máu, bệnh gan mạn — giữ <strong>≤ 6 mEq/L/24h</strong>) để phòng hội chứng hủy myelin cầu não (ODS).</li>
+        </ul>
+        <table>
+          <thead><tr><th>Dịch truyền</th><th>Na⁺ (mEq/L)</th><th>Ứng dụng thường gặp</th></tr></thead>
+          <tbody>
+            <tr><td>NaCl 3%</td><td>513</td><td>Hạ Natri nặng / có triệu chứng thần kinh, SIADH</td></tr>
+            <tr><td>NaCl 0.9%</td><td>154</td><td>Hạ Natri giảm thể tích nhẹ–vừa</td></tr>
+            <tr><td>Ringer Lactat</td><td>130</td><td>Bù dịch cân bằng khi Na⁺ máu rất thấp</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </div>
+  </section>
+
+  <!-- TAB 2: TĂNG NATRI MÁU -->
+  <section id="panelHyper" class="hidden">
+    <div class="card">
+      <div class="card-title">📝 Thông số bệnh nhân — Tăng Natri máu</div>
+      <div class="grid">
+        <div class="field">
+          <label for="uWeight">Cân nặng (kg)</label>
+          <input id="uWeight" type="number" step="0.1" min="1" value="60">
+        </div>
+        <div class="field">
+          <label for="uGroup">Nhóm tuổi / Giới (hệ số TBW)</label>
+          <select id="uGroup">
+            <option value="0.6">Nam trưởng thành (0.60)</option>
+            <option value="0.5">Nữ trưởng thành / Nam cao tuổi (0.50)</option>
+            <option value="0.45">Nữ cao tuổi (0.45)</option>
+            <option value="0.6">Trẻ em (0.60)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="uNaCur">Na⁺ hiện tại (mEq/L)</label>
+          <input id="uNaCur" type="number" step="0.5" min="145" max="220" value="158">
+        </div>
+        <div class="field">
+          <label for="uNaTarget">Na⁺ mục tiêu (mEq/L)</label>
+          <input id="uNaTarget" type="number" step="0.5" min="135" max="210" value="150">
+          <div class="hint">Tăng Natri mạn (&gt;48h): hạ ≤ 8–10 mEq/L / 24h</div>
+        </div>
+        <div class="field">
+          <label for="uHours">Thời gian điều chỉnh (giờ)</label>
+          <input id="uHours" type="number" step="1" min="1" max="72" value="24">
+        </div>
+        <div class="field">
+          <label for="uFluid">Dịch truyền / đường bù</label>
+          <select id="uFluid">
+            <option value="0">Dextrose 5% / Nước uống (0 mEq/L)</option>
+            <option value="34">NaCl 0.2% (34 mEq/L)</option>
+            <option value="77">NaCl 0.45% (77 mEq/L)</option>
+            <option value="130">Ringer Lactat (130 mEq/L)</option>
+            <option value="154">NaCl 0.9% (154 mEq/L)</option>
+            <option value="custom">Tùy chỉnh nồng độ Na⁺...</option>
+          </select>
+        </div>
+        <div class="field hidden" id="uFluidCustomWrap">
+          <label for="uFluidCustom">Na⁺ dịch tùy chỉnh (mEq/L)</label>
+          <input id="uFluidCustom" type="number" step="1" value="0">
+        </div>
+        <div class="field">
+          <label for="uKAdd">K⁺ thêm vào 1L dịch (mEq/L)</label>
+          <input id="uKAdd" type="number" step="1" min="0" value="0">
+          <div class="hint">Tùy chọn (mặc định 0)</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" type="button" onclick="calcHyper()">Tính toán</button>
+        <button class="btn" type="button" onclick="resetHyper()">Đặt lại</button>
+      </div>
+    </div>
+
+    <div class="card" id="uResultCard">
+      <div class="card-title">📊 Kết quả dự tính — Tăng Natri máu</div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Thiếu nước tự do (FWD)</div>
+          <div class="kpi-val" id="uFWD">—</div>
+          <div class="kpi-sub">lít</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">ΔNa⁺ mỗi 1L dịch</div>
+          <div class="kpi-val" id="uDelta1L">—</div>
+          <div class="kpi-sub">mEq/L mỗi 1.000 mL</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">Tổng dịch cần truyền</div>
+          <div class="kpi-val" id="uVol">—</div>
+          <div class="kpi-sub">mL trong thời gian chọn</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">Tốc độ truyền gợi ý</div>
+          <div class="kpi-val" id="uRate">—</div>
+          <div class="kpi-sub">mL/giờ</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="kpi-label">Tốc độ giọt (dây 20)</div>
+          <div class="kpi-val" id="uDrops">—</div>
+          <div class="kpi-sub" id="uDropsSub">giọt/phút · Vi giọt 60: —</div>
+        </div>
+        <div class="kpi" id="uRate24Box">
+          <div class="kpi-label">Tốc độ hạ quy đổi 24h</div>
+          <div class="kpi-val" id="uDelta24">—</div>
+          <div class="kpi-sub">mEq/L / 24 giờ</div>
+        </div>
+      </div>
+      <div id="uAlert" class="alert ok"></div>
+      <div class="formula-box">
+        <strong>Công thức Thiếu nước tự do &amp; Adrogué–Madias:</strong><br>
+        <code>FWD (L) = TBW × (Na⁺<sub>BN</sub> / Na⁺<sub>mục tiêu</sub> − 1)</code><br>
+        <code>ΔNa⁺ (1L dịch) = (Na⁺<sub>dịch</sub> + K⁺<sub>dịch</sub> − Na⁺<sub>BN</sub>) / (TBW + 1)</code><br>
+        <code>Thể tích dịch (L) = |Na⁺<sub>mục tiêu</sub> − Na⁺<sub>BN</sub>| / |ΔNa⁺ (1L)|</code>
+      </div>
+      <details>
+        <summary>📚 Hướng dẫn lâm sàng &amp; lưu ý an toàn (Tăng Natri máu)</summary>
+        <ul>
+          <li><strong>Cấp (&lt; 48 giờ):</strong> có thể hạ nhanh hơn (1–2 mEq/L/giờ trong vài giờ đầu nếu có triệu chứng nặng) nhưng cần xét nghiệm Na⁺ máu lặp lại mỗi 2–4 giờ.</li>
+          <li><strong>Mạn (&gt; 48 giờ) hoặc không rõ thời gian:</strong> không hạ quá <strong>10 mEq/L trong 24 giờ</strong> (khuyến cáo 8–10 mEq/L/24h) để phòng phù não.</li>
+          <li>Cần cộng thêm lượng nước mất tiếp diễn qua nước tiểu/tiêu hóa/sốt và cân nhắc điều trị nguyên nhân (đái tháo nhạt trung ương/thận, lợi tiểu thẩm thấu...).</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <p class="disclaimer">
+    ⚠️ Công cụ chỉ hỗ trợ ước tính tham khảo theo công thức lâm sàng. Luôn đối chiếu bệnh cảnh, thể tích tuần hoàn và xét nghiệm Na⁺ máu lặp lại định kỳ khi điều trị thực tế.
+  </p>
+</main>
+
+<script>
+function switchTab(mode) {
+  const isHypo = mode === 'hypo';
+  document.getElementById('panelHypo').classList.toggle('hidden', !isHypo);
+  document.getElementById('panelHyper').classList.toggle('hidden', isHypo);
+  document.getElementById('tabHypo').classList.toggle('active', isHypo);
+  document.getElementById('tabHyper').classList.toggle('active', !isHypo);
+  document.getElementById('tabHyper').classList.toggle('hyper', !isHypo);
+}
+
+function getFluidNa(selectId, customId) {
+  const sel = document.getElementById(selectId).value;
+  return sel === 'custom' ? parseFloat(document.getElementById(customId).value) : parseFloat(sel);
+}
+
+document.getElementById('hFluid').addEventListener('change', (e) => {
+  document.getElementById('hFluidCustomWrap').classList.toggle('hidden', e.target.value !== 'custom');
+  calcHypo();
+});
+document.getElementById('uFluid').addEventListener('change', (e) => {
+  document.getElementById('uFluidCustomWrap').classList.toggle('hidden', e.target.value !== 'custom');
+  calcHyper();
+});
+
+function fmt(n, d = 1) {
+  return Number.isFinite(n) ? n.toFixed(d) : '—';
+}
+
+function calcHypo() {
+  const w = parseFloat(document.getElementById('hWeight').value);
+  const f = parseFloat(document.getElementById('hGroup').value);
+  const naCur = parseFloat(document.getElementById('hNaCur').value);
+  const naTgt = parseFloat(document.getElementById('hNaTarget').value);
+  const hrs = parseFloat(document.getElementById('hHours').value);
+  const naFluid = getFluidNa('hFluid', 'hFluidCustom');
+  const kAdd = parseFloat(document.getElementById('hKAdd').value) || 0;
+
+  const tbw = w * f;
+  const delta1L = (naFluid + kAdd - naCur) / (tbw + 1);
+  const alertEl = document.getElementById('hAlert');
+  const box24 = document.getElementById('hRate24Box');
+
+  document.getElementById('hTBW').textContent = fmt(tbw, 1);
+  document.getElementById('hDelta1L').textContent = (delta1L >= 0 ? '+' : '') + fmt(delta1L, 2);
+
+  if (!Number.isFinite(delta1L) || naTgt <= naCur || delta1L <= 0 || !Number.isFinite(hrs) || hrs <= 0) {
+    document.getElementById('hVol').textContent = '—';
+    document.getElementById('hRate').textContent = '—';
+    document.getElementById('hDrops').textContent = '—';
+    document.getElementById('hDropsSub').textContent = 'giọt/phút · Vi giọt 60: —';
+    document.getElementById('hDelta24').textContent = '—';
+    box24.className = 'kpi';
+    alertEl.className = 'alert warn';
+    alertEl.innerHTML = delta1L <= 0
+      ? '⚠️ Dịch truyền đang chọn có nồng độ (Na⁺ + K⁺) thấp hơn hoặc bằng Na⁺ bệnh nhân nên sẽ <strong>không làm tăng Na⁺ máu</strong>.'
+      : '⚠️ Vui lòng nhập <strong>Na⁺ mục tiêu lớn hơn Na⁺ hiện tại</strong> và thời gian hợp lệ.';
+    return;
+  }
+
+  const volL = (naTgt - naCur) / delta1L;
+  const volMl = volL * 1000;
+  const rate = volMl / hrs;
+  const delta24 = ((naTgt - naCur) / hrs) * 24;
+
+  document.getElementById('hVol').textContent = Math.round(volMl).toLocaleString('vi-VN');
+  document.getElementById('hRate').textContent = fmt(rate, 1);
+  document.getElementById('hDrops').textContent = Math.round(rate * 20 / 60);
+  document.getElementById('hDropsSub').textContent = 'giọt/phút · Vi giọt 60: ' + Math.round(rate) + ' g/ph';
+  document.getElementById('hDelta24').textContent = '+' + fmt(delta24, 1);
+
+  if (delta24 > 10) {
+    box24.className = 'kpi danger';
+    alertEl.className = 'alert danger';
+    alertEl.innerHTML = `🚨 <strong>Nguy hiểm:</strong> Tốc độ quy đổi <strong>+${fmt(delta24, 1)} mEq/L/24h</strong> vượt ngưỡng an toàn (nguy cơ hủy myelin cầu não — ODS). Nên giảm mục tiêu hoặc kéo dài thời gian truyền.`;
+  } else if (delta24 > 8) {
+    box24.className = 'kpi warn';
+    alertEl.className = 'alert warn';
+    alertEl.innerHTML = `⚠️ <strong>Thận trọng:</strong> Tốc độ quy đổi <strong>+${fmt(delta24, 1)} mEq/L/24h</strong> hơi cao (khuyến cáo ≤ 6–8 mEq/L/24h). Cần xét nghiệm lại Na⁺ máu mỗi 2–4 giờ.`;
+  } else {
+    box24.className = 'kpi ok';
+    alertEl.className = 'alert ok';
+    alertEl.innerHTML = `✅ <strong>Trong giới hạn an toàn:</strong> Dự kiến tăng <strong>+${fmt(delta24, 1)} mEq/L/24h</strong> (≤ 8 mEq/L/24h). Luôn theo dõi Na⁺ máu định kỳ để điều chỉnh thực tế.`;
+  }
+}
+
+function calcHyper() {
+  const w = parseFloat(document.getElementById('uWeight').value);
+  const f = parseFloat(document.getElementById('uGroup').value);
+  const naCur = parseFloat(document.getElementById('uNaCur').value);
+  const naTgt = parseFloat(document.getElementById('uNaTarget').value);
+  const hrs = parseFloat(document.getElementById('uHours').value);
+  const naFluid = getFluidNa('uFluid', 'uFluidCustom');
+  const kAdd = parseFloat(document.getElementById('uKAdd').value) || 0;
+
+  const tbw = w * f;
+  const fwd = naTgt > 0 ? tbw * (naCur / naTgt - 1) : NaN;
+  const delta1L = (naFluid + kAdd - naCur) / (tbw + 1);
+  const alertEl = document.getElementById('uAlert');
+  const box24 = document.getElementById('uRate24Box');
+
+  document.getElementById('uFWD').textContent = fmt(Math.max(0, fwd), 2);
+  document.getElementById('uDelta1L').textContent = (delta1L >= 0 ? '+' : '') + fmt(delta1L, 2);
+
+  if (!Number.isFinite(delta1L) || naTgt >= naCur || delta1L >= 0 || !Number.isFinite(hrs) || hrs <= 0) {
+    document.getElementById('uVol').textContent = '—';
+    document.getElementById('uRate').textContent = '—';
+    document.getElementById('uDrops').textContent = '—';
+    document.getElementById('uDropsSub').textContent = 'giọt/phút · Vi giọt 60: —';
+    document.getElementById('uDelta24').textContent = '—';
+    box24.className = 'kpi';
+    alertEl.className = 'alert warn';
+    alertEl.innerHTML = delta1L >= 0
+      ? '⚠️ Dịch truyền đang chọn có nồng độ (Na⁺ + K⁺) cao hơn hoặc bằng Na⁺ bệnh nhân nên sẽ <strong>không làm hạ Na⁺ máu</strong>.'
+      : '⚠️ Vui lòng nhập <strong>Na⁺ mục tiêu nhỏ hơn Na⁺ hiện tại</strong> và thời gian hợp lệ.';
+    return;
+  }
+
+  const volL = Math.abs(naTgt - naCur) / Math.abs(delta1L);
+  const volMl = volL * 1000;
+  const rate = volMl / hrs;
+  const delta24 = ((naCur - naTgt) / hrs) * 24;
+
+  document.getElementById('uVol').textContent = Math.round(volMl).toLocaleString('vi-VN');
+  document.getElementById('uRate').textContent = fmt(rate, 1);
+  document.getElementById('uDrops').textContent = Math.round(rate * 20 / 60);
+  document.getElementById('uDropsSub').textContent = 'giọt/phút · Vi giọt 60: ' + Math.round(rate) + ' g/ph';
+  document.getElementById('uDelta24').textContent = '−' + fmt(delta24, 1);
+
+  if (delta24 > 12) {
+    box24.className = 'kpi danger';
+    alertEl.className = 'alert danger';
+    alertEl.innerHTML = `🚨 <strong>Nguy hiểm:</strong> Tốc độ hạ quy đổi <strong>−${fmt(delta24, 1)} mEq/L/24h</strong> quá nhanh (nguy cơ phù não, đặc biệt trong tăng Natri mạn). Nên giảm mục tiêu hoặc kéo dài thời gian truyền.`;
+  } else if (delta24 > 10) {
+    box24.className = 'kpi warn';
+    alertEl.className = 'alert warn';
+    alertEl.innerHTML = `⚠️ <strong>Thận trọng:</strong> Tốc độ hạ quy đổi <strong>−${fmt(delta24, 1)} mEq/L/24h</strong> hơi cao so với ngưỡng khuyến cáo (≤ 10 mEq/L/24h cho tăng Natri mạn).`;
+  } else {
+    box24.className = 'kpi ok';
+    alertEl.className = 'alert ok';
+    alertEl.innerHTML = `✅ <strong>Trong giới hạn an toàn:</strong> Dự kiến hạ <strong>−${fmt(delta24, 1)} mEq/L/24h</strong> (≤ 10 mEq/L/24h). Cộng thêm nước mất tiếp diễn và kiểm tra Na⁺ máu định kỳ.`;
+  }
+}
+
+function resetHypo() {
+  document.getElementById('hWeight').value = 60;
+  document.getElementById('hGroup').value = '0.6';
+  document.getElementById('hNaCur').value = 120;
+  document.getElementById('hNaTarget').value = 126;
+  document.getElementById('hHours').value = 24;
+  document.getElementById('hFluid').value = '513';
+  document.getElementById('hFluidCustomWrap').classList.add('hidden');
+  document.getElementById('hKAdd').value = 0;
+  calcHypo();
+}
+
+function resetHyper() {
+  document.getElementById('uWeight').value = 60;
+  document.getElementById('uGroup').value = '0.6';
+  document.getElementById('uNaCur').value = 158;
+  document.getElementById('uNaTarget').value = 150;
+  document.getElementById('uHours').value = 24;
+  document.getElementById('uFluid').value = '0';
+  document.getElementById('uFluidCustomWrap').classList.add('hidden');
+  document.getElementById('uKAdd').value = 0;
+  calcHyper();
+}
+
+['hWeight','hGroup','hNaCur','hNaTarget','hHours','hFluidCustom','hKAdd'].forEach((id) => {
+  document.getElementById(id).addEventListener('input', calcHypo);
+  document.getElementById(id).addEventListener('change', calcHypo);
+});
+['uWeight','uGroup','uNaCur','uNaTarget','uHours','uFluidCustom','uKAdd'].forEach((id) => {
+  document.getElementById(id).addEventListener('input', calcHyper);
+  document.getElementById(id).addEventListener('change', calcHyper);
+});
+
+calcHypo();
+calcHyper();
+</script>
+<script>document.addEventListener('DOMContentLoaded',function(){
+ const host=window.frameElement
+ if(host?.id==='frame')host.dispatchEvent(new CustomEvent('ue-ready65',{detail:document}))
+},{once:true})</script></body>
+</html>

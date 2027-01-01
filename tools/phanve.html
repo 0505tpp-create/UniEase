@@ -1,0 +1,2215 @@
+<!DOCTYPE html><html data-pack67="phanve.html"><head><meta http-equiv="Content-Security-Policy" content="connect-src data: blob:; script-src 'unsafe-inline'; worker-src blob:; img-src 'self' data: blob:; style-src 'unsafe-inline' 'self'; font-src data: 'self'; form-action 'none'">
+
+
+
+<meta charset="utf-8"><meta name="download_date" content="2026-12-22T14:46:53.216Z"/>
+  
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="description" content="Công cụ hỗ trợ phân độ và hướng dẫn xử trí cấp cứu phản vệ từng bước.">
+  <title>Cấp cứu phản vệ</title>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Cấp cứu phản vệ">
+  <style>
+    :root{
+      --navy:#07192f;--navy2:#0b2748;--blue:#1167b1;--cyan:#12b8c4;
+      --ink:#10223a;--muted:#607086;--line:#dbe4ed;--soft:#f4f7fa;
+      --red:#d62828;--red2:#a8171d;--redsoft:#fff0f1;--orange:#ed7c21;
+      --green:#0c8c63;--greensoft:#ebfaf4;--yellow:#b56a00;--yellowsoft:#fff7e6;
+      --shadow:0 16px 45px rgba(7,25,47,.12);--r:20px;
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#edf2f6;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+    button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}.mono{font-variant-numeric:tabular-nums}.modal-open{overflow:hidden}
+    .appbar{position:sticky;top:0;z-index:40;background:rgba(7,25,47,.97);color:#fff;border-bottom:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px)}
+    .appbar-inner{max-width:1180px;margin:auto;min-height:68px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:11px}.brandmark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#19c5ca,#0873bd);display:grid;place-items:center;font-weight:900;font-size:23px;box-shadow:0 8px 24px rgba(18,184,196,.24)}
+    .brand strong{display:block;letter-spacing:.06em;font-size:14px}.brand small{color:#a9c1d9}.status-pill{font-size:12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 10px;color:#d6e5f3;white-space:nowrap}
+    .shell{max-width:1180px;margin:auto;padding:22px 18px 90px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}
+    .side{position:sticky;top:90px;align-self:start}.side-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 8px 24px rgba(7,25,47,.06)}
+    .side a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);padding:11px 12px;border-radius:12px;font-weight:650;font-size:14px}.side a:hover{background:#eef6fb;color:var(--blue)}.side .danger-link{color:var(--red);background:var(--redsoft)}
+    .side-note{margin:12px 4px 0;color:var(--ink);font-size:12px}.content{min-width:0}.hero{background:linear-gradient(135deg,var(--navy),#0b355d 62%,#0b6875);color:#fff;border-radius:25px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-100px;top:-110px;background:rgba(35,220,215,.10);border:35px solid rgba(255,255,255,.045)}
+    .eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#77e2e2}.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.05;margin:9px 0 12px;max-width:700px}.hero p{max-width:720px;color:#c8d9e9;margin:0;font-size:16px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}
+    .btn{border:0;border-radius:13px;padding:12px 16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none!important}.btn-primary{background:var(--red);color:#fff;box-shadow:0 10px 24px rgba(214,40,40,.27)}.btn-primary:hover{background:var(--red2)}.btn-light{background:#fff;color:var(--navy)}.btn-outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn-outline:hover{border-color:#9db3c7}.btn-green{background:var(--green);color:#fff}.btn-sm{padding:9px 12px;font-size:13px}.btn:disabled{opacity:.48;cursor:not-allowed}
+    .always-warning{margin:0;background:#fff;border:2px solid #f0b6b8;border-radius:20px;padding:18px 18px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow)}.hero-warning{background:linear-gradient(135deg,#fff,#fff8f8);position:relative;overflow:hidden}.hero-warning>div:last-child>strong{font-size:clamp(21px,4vw,30px);line-height:1.12}.always-warning .icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--redsoft);flex:none}.always-warning strong{color:var(--red2);display:block}.always-warning p{margin:3px 0 0;color:var(--ink);font-size:13px}.warning-lines{display:grid;gap:5px;margin-top:7px;font-size:13px}.warning-lines div{padding-left:13px;position:relative}.warning-lines div:before{content:"•";position:absolute;left:0;color:var(--red)}
+    .warning-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.first-dose-guide{border:2px solid #efb4b7}
+    /* MENU: thẻ nhanh trang chủ (intro) */
+    .menu-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 28px rgba(7,25,47,.06);overflow:hidden;margin-top:22px}
+    .menu-head{padding:14px 18px;border-bottom:1px solid var(--line);background:var(--soft)}
+    .menu-head strong{display:block;font-size:11.5px;letter-spacing:.12em;color:var(--muted)}
+    .menu-list{display:grid}
+    .menu-item{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:0;border-bottom:1px solid #eef2f6;background:#fff;padding:15px 18px;color:var(--ink);text-decoration:none;transition:background .15s;font-family:inherit}
+    .menu-item:last-child{border-bottom:0}
+    .menu-item:hover{background:#f2f8fc}
+    .menu-item .mi-n{flex:none;width:30px;height:30px;border-radius:9px;background:#eaf3f9;color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:12px}
+    .menu-item .mi-t{flex:1;min-width:0}
+    .menu-item .mi-t b{display:block;font-size:14.5px;font-weight:800;line-height:1.3}
+    .menu-item .mi-t span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+    .menu-item .mi-a{flex:none;color:var(--muted);font-weight:900;font-size:15px}
+    .menu-item.primary{background:var(--redsoft);border-bottom:1px solid #f2c8ca;animation:menuPulse 2.2s ease-in-out infinite}
+    .menu-item.primary:hover{background:#ffe8ea}
+    .menu-item.primary .mi-n{background:var(--red);color:#fff}
+    .menu-item.primary .mi-t b{color:var(--red2)}
+    .menu-item.primary .mi-t span{color:#8d5f61}
+    .menu-item.primary .mi-a{color:var(--red)}
+    @keyframes menuPulse{0%,100%{box-shadow:inset 0 0 0 2px rgba(214,40,40,.62)}50%{box-shadow:inset 0 0 0 2px rgba(214,40,40,.10)}}
+    @media(prefers-reduced-motion:reduce){.menu-item.primary{animation:none;box-shadow:inset 0 0 0 2px rgba(214,40,40,.5)}}
+    .menu-quick{display:flex;flex-direction:column;gap:8px;padding:14px 18px;border-top:1px solid var(--line);background:var(--soft)}
+    .menu-quick a{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 13px;font-size:12.5px;font-weight:850;color:var(--navy);text-decoration:none}
+    .menu-quick a:hover{border-color:var(--blue);color:var(--blue)}
+    /* VIEW BAR: thanh quay lại khi đang xem 1 thẻ nhanh */
+    .view-bar{display:flex;align-items:center;gap:12px;margin-top:22px;margin-bottom:-8px}
+    .view-bar button{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 14px;font-weight:850;font-size:13px;color:var(--navy);box-shadow:0 4px 14px rgba(7,25,47,.06);cursor:pointer}
+    .view-bar button:hover{border-color:var(--blue);color:var(--blue)}
+    .view-bar span{font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dose-table{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:13px}.dose-cell{border:1px solid var(--line);background:#f9fbfd;border-radius:13px;padding:11px}.dose-cell span{display:block;color:var(--ink);font-size:11px}.dose-cell strong{display:block;color:var(--red2);font-size:15px;margin-top:3px}
+    .section{scroll-margin-top:90px;margin-top:22px}.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 28px rgba(7,25,47,.06);overflow:hidden}.card-head{padding:19px 21px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.card-head h2,.card-head h3{margin:0}.card-head h2{font-size:20px}.card-head p{margin:4px 0 0;color:var(--ink);font-size:13px}.step{width:30px;height:30px;border-radius:10px;background:#e9f5fb;color:var(--blue);display:grid;place-items:center;font-weight:900;flex:none}.card-body{padding:21px}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field label{font-size:13px;font-weight:750;display:block;margin-bottom:7px}.field input{width:100%;border:1px solid #cfdbe6;border-radius:12px;padding:12px;background:#fbfdff;color:var(--ink);outline:none}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(17,103,177,.10)}.hint{font-size:12px;color:var(--ink);margin-top:6px}
+    .seg{display:flex;background:#edf3f7;padding:4px;border-radius:13px}.seg button{flex:1;border:0;background:transparent;padding:10px;border-radius:10px;font-weight:800;color:var(--ink)}.seg button.active{background:#fff;color:var(--navy);box-shadow:0 2px 9px rgba(7,25,47,.10)}
+    .checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.check{position:relative}.check input{position:absolute;opacity:0;pointer-events:none}.check label{display:block;border:1px solid var(--line);border-radius:14px;padding:13px 14px 13px 43px;min-height:68px;background:#fff;cursor:pointer;transition:.16s}.check label:before{content:"";position:absolute;left:14px;top:17px;width:18px;height:18px;border:2px solid #9aacbd;border-radius:6px;background:#fff}.check label strong{display:block;font-size:14px}.check label span{display:block;font-size:12px;color:var(--ink);margin-top:3px}.check input:checked+label{border-color:#4aa8c3;background:#effbfc}.check input:checked+label:before{background:var(--cyan);border-color:var(--cyan);box-shadow:inset 0 0 0 4px #effbfc}.check.severe input:checked+label{border-color:#e46568;background:var(--redsoft)}.check.severe input:checked+label:before{background:var(--red);border-color:var(--red);box-shadow:inset 0 0 0 4px var(--redsoft)}
+    .group-title{font-weight:850;font-size:13px;margin:18px 0 9px;color:#344b62;text-transform:uppercase;letter-spacing:.05em}.action-row{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}.error{display:none;color:var(--red2);background:var(--redsoft);border:1px solid #f1b9bb;border-radius:12px;padding:11px 13px;margin-top:12px;font-size:13px}.error.show{display:block}
+    .result{margin-top:22px}.verdict{padding:20px;border-radius:19px;background:#fff;border:1px solid var(--line);display:flex;align-items:flex-start;gap:14px}.grade{width:70px;height:70px;border-radius:18px;display:grid;place-items:center;font-size:25px;font-weight:950;flex:none;white-space:nowrap}.grade.g1{background:#edf8f2;color:var(--green)}.grade.g2{background:#fff5e5;color:#b56600}.grade.g3,.grade.g4{background:var(--redsoft);color:var(--red)}.grade.g0{background:#edf3f7;color:#5c6d80}.verdict h2{margin:2px 0 5px;font-size:22px}.verdict p{margin:0;color:var(--ink)}
+    .emergency-dose{margin-top:14px;background:linear-gradient(135deg,#8f1019,#b81720 52%,#c61d28);color:#fff;border-radius:21px;padding:21px;box-shadow:0 14px 32px rgba(150,20,28,.24)}.dose-grade-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.dose-grade-title{font-size:19px;font-weight:900;line-height:1.2}.dose-grade-reason{margin:0 0 14px;color:#ffe5e6;font-size:13px}.emergency-dose .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.emergency-dose small{color:#fff;font-weight:750}.patient-context{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 9px}.patient-context span{display:inline-block;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:850}#dosePatientBadge{border:1px solid rgba(255,243,203,.7);background:#fff3cb;color:#693d00}#doseWeightBadge{border:1px solid rgba(208,242,255,.7);background:#d0f2ff;color:#0c4154}.dose-number{font-size:clamp(34px,7vw,58px);line-height:1;font-weight:950;margin:7px 0}.dose-sub{font-weight:780}.dose-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.dose-meta div{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px}.dose-meta span{font-size:11px;color:#fff;display:block}.dose-meta strong{font-size:13px}.dose-actions{display:flex;gap:9px;flex-wrap:wrap}.dose-actions .btn-light{color:var(--red2)}
+    .grade-one{margin-top:14px;background:var(--yellowsoft);border:2px solid #e8bf5d;border-radius:18px;padding:18px}.grade-one h3{margin:0 0 6px;color:#8c5200}.grade-one p{margin:0;color:var(--ink)}.low-grade-warning{display:block;margin:0 0 8px;font-size:14px;font-weight:950;color:#a8171d;letter-spacing:.03em}
+    .timer{margin-top:14px;border:2px solid #efc0c2;background:#fff;border-radius:19px;padding:17px}.timer.active{border-color:var(--red)}.timer-grid{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:center}.clock{font-size:44px;font-weight:950;color:var(--red);text-align:center;background:var(--redsoft);border-radius:16px;padding:13px}.timer h3{margin:0 0 5px}.timer p{margin:0;color:var(--ink);font-size:13px}.log{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink)}.log-item{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+    .counter-bar{display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:center;margin-bottom:14px;padding:12px;border-radius:15px;background:#f7f9fb;border:1px solid var(--line)}.count-bubble{width:66px;height:66px;border-radius:17px;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font-weight:950;font-size:26px;line-height:1}.count-bubble small{display:block;font-size:9px;letter-spacing:.04em}.counter-bar h3{margin:0 0 4px}.counter-bar p{margin:0;color:var(--ink);font-size:12px}.response-panel{margin-top:13px;padding:13px;background:#f6f9fb;border:1px solid var(--line);border-radius:14px}.response-panel strong{display:block;margin-bottom:9px}.response-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.response-buttons button{border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px 8px;font-weight:800;font-size:12px;text-decoration:none}.response-buttons button:hover{border-color:var(--blue)}.response-buttons .better{color:var(--green)}.response-buttons .same{color:var(--yellow)}.response-buttons .worse{color:var(--red)}.next-step{margin-top:13px;padding:14px;border-radius:15px;background:var(--yellowsoft);border:1px solid #e9c66c;color:#271b09}.next-step.critical{background:var(--redsoft);border-color:#e9a8ab;color:var(--red2)}.next-step.better{background:var(--greensoft);border-color:#9ddbc4;color:#087553}.next-step strong{display:block;margin-bottom:3px}.next-step .action-row{margin-top:10px}
+    .plan{margin-top:14px;display:grid;gap:10px}.plan-item{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;display:grid;grid-template-columns:35px 1fr;gap:11px}.plan-item .n{width:35px;height:35px;border-radius:11px;background:#eaf3f9;color:var(--blue);display:grid;place-items:center;font-weight:900}.plan-item.urgent{border-color:#efb4b7;background:#fffafb}.plan-item.urgent .n{background:var(--red);color:#fff}.plan-item.companion{border-color:#c9dbe8;background:#f8fbfd}.plan-item.companion .n{background:var(--navy);color:#fff}.plan-item h4{margin:0 0 6px;font-size:15px}.plan-list{margin:0;padding-left:19px;color:var(--ink);font-size:13px}.plan-list li+li{margin-top:7px}.mini-badge{display:inline-block;border-radius:999px;background:#eef4f8;color:#24384d;padding:4px 8px;font-size:11px;font-weight:800;margin-left:5px}
+    details{border:1px solid var(--line);border-radius:15px;background:#fff;margin-top:10px;overflow:hidden}summary{padding:14px 16px;font-weight:850;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";float:right;color:var(--blue);font-size:20px;line-height:18px}details[open] summary:after{content:"−"}details .detail-body{border-top:1px solid var(--line);padding:15px 16px;color:var(--ink);font-size:14px}.detail-body ul{padding-left:20px;margin:0}.detail-body li+li{margin-top:7px}.danger-details{border-color:#e9a8ab}.danger-details summary{color:var(--red2);background:#fff8f8}
+    .calc{background:#f7fafc;border:1px solid var(--line);border-radius:15px;padding:15px;margin-top:12px}.refractory-card{background:var(--yellowsoft);border-color:#e4bd60}.refractory-card .card-head{background:#fff1c7;border-color:#e4bd60}.iv-question{background:#fff;border:2px solid #e1b44c;border-radius:16px;padding:15px;margin-bottom:14px}.iv-question h3{margin:0 0 5px;color:#7b4a00}.iv-question p{margin:0 0 11px;font-size:13px}#ivAccessSeg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:transparent;padding:0;margin-top:10px}#ivAccessSeg button{border:2px solid #dfc065;background:#fff8dd;border-radius:14px;padding:14px 12px;font-weight:900;color:#674200;box-shadow:0 4px 12px rgba(123,74,0,.08)}#ivAccessSeg button.active{background:#7b4a00;color:#fff;border-color:#7b4a00;box-shadow:0 8px 18px rgba(123,74,0,.22)}.iv-branch{margin-top:12px;border-radius:14px;padding:13px;background:#fff;border:1px solid #e3c575}.iv-branch ul{margin:0;padding-left:20px;font-size:13px}.iv-branch li+li{margin-top:7px}.iv-branch.critical{border-color:#e9a8ab;background:#fff7f7}.special-cautions{margin-top:14px;display:grid;gap:9px}.special-caution{border-radius:14px;padding:12px 14px;background:var(--yellowsoft);border:1px solid #e7c66f;font-size:13px}.special-caution strong{display:block;margin-bottom:5px;color:#784900}.special-caution ul{margin:0;padding-left:19px}.special-caution li+li{margin-top:5px}.special-caution .special-action{margin-top:10px}.special-action{border:1px solid #c9922c;background:#fff;color:#6c4300;border-radius:10px;padding:8px 11px;font-weight:850;font-size:12px}.assessment-figure{margin:0 0 16px;border:1px solid var(--line);border-radius:18px;padding:14px;background:#f8fbff}.assessment-figure strong{display:block;margin-bottom:8px}.assessment-figure p{margin:0 0 10px;font-size:12px;color:var(--ink)}.assessment-figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #cfdbe6}.plan-item:focus{outline:3px solid rgba(17,103,177,.28);outline-offset:3px}.assessment-figure-actions{display:flex;justify-content:flex-end;margin-top:9px}.chart-download{display:inline-flex;align-items:center;justify-content:center;border:1px solid #b8c9d8;background:#fff;color:var(--navy);border-radius:10px;padding:8px 11px;font-size:12px;font-weight:850;text-decoration:none;cursor:pointer}.arrest-protocol{margin-top:14px;border:3px solid var(--red);border-radius:20px;background:#fff;overflow:hidden}.arrest-protocol .arrest-head{background:var(--red);color:#fff;padding:16px 18px}.arrest-protocol .arrest-head h3{margin:0;font-size:21px}.arrest-protocol .arrest-head p{margin:4px 0 0;color:#fff;font-size:13px}.arrest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:15px}.arrest-item{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff}.arrest-item strong{display:block;margin-bottom:6px}.arrest-item ul{margin:0;padding-left:19px;font-size:13px}.arrest-item li+li{margin-top:6px}.special-article{display:grid;gap:12px}.special-case{border:1px solid var(--line);border-radius:16px;padding:15px;background:#fff;scroll-margin-top:92px;transition:box-shadow .25s,border-color .25s,background .25s}.special-case h3{margin:0 0 8px;font-size:16px}.special-case ul{margin:0;padding-left:20px;font-size:13px}.special-case li+li{margin-top:7px}.special-case.highlight{border-color:#e2aa31;background:#fff8df;box-shadow:0 0 0 4px rgba(226,170,49,.22),0 14px 34px rgba(126,83,0,.16)}.log-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}.log-copy{border:1px solid #cbd8e3;background:#fff;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:850;color:var(--navy)}.calc-output{margin-top:12px;background:var(--navy);color:#fff;border-radius:14px;padding:14px}.calc-output strong{font-size:inherit}.calc-output .rate-main{font-size:26px;font-weight:950}.calc-output small{color:#fff}.quick-label{font-size:13px;font-weight:800;margin:14px 0 7px}.quick-options{display:grid;gap:7px}.quick-options.five{grid-template-columns:repeat(5,minmax(0,1fr))}.quick-options.four{grid-template-columns:repeat(4,minmax(0,1fr))}.quick-options button{border:1px solid #cbd8e3;background:#fff;border-radius:11px;padding:10px 6px;font-weight:850;color:var(--ink);text-decoration:none}.quick-options button.active{background:var(--navy);border-color:var(--navy);color:#fff}.fixed-dose{margin-top:13px;background:#eaf3f9;border-radius:12px;padding:11px 13px;color:var(--ink);font-size:13px}.mix-guide{margin-top:12px;border-left:4px solid var(--blue);background:#fff;padding:12px 13px;border-radius:0 12px 12px 0;color:var(--ink);font-size:13px}.mix-guide strong{display:block;margin-bottom:4px}
+    .arrest-tabs{margin:14px 15px 0}.special-caution.tier-danger{background:var(--redsoft);border-color:#e9a8ab}.special-caution.tier-danger strong{color:var(--red2)}.special-caution.tier-info{background:#eaf3f9;border-color:#b8c9d8}.special-caution.tier-info strong{color:var(--navy)}.special-caution.tier-escalate{background:var(--redsoft);border-color:var(--red)}.special-caution.tier-escalate strong{color:var(--red2)}
+    .post-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.post-item{border:1px solid var(--line);border-radius:15px;padding:15px;background:#fff;display:flex;gap:11px;align-items:flex-start}.post-check{flex:none;width:22px;height:22px;margin-top:1px}.post-check svg{width:100%;height:100%;display:block}.post-item-body{min-width:0}.post-item-body h3{font-size:15px;margin:0 0 6px}.post-item-body p{font-size:13px;color:var(--ink);margin:0}.source{font-size:13px;color:#52677c}.source a{color:var(--blue);font-weight:750;text-decoration:underline}.source li+li{margin-top:9px}.notice{background:var(--yellowsoft);border:1px solid #f0d596;border-radius:15px;padding:14px;color:#3c2a0e;font-size:13px;margin-top:13px}
+    .modal{position:fixed;inset:0;z-index:90;background:rgba(7,25,47,.68);backdrop-filter:blur(5px);display:grid;place-items:center;padding:18px}.modal-panel{width:min(840px,100%);max-height:calc(100vh - 36px);overflow:auto;box-shadow:0 25px 70px rgba(0,0,0,.30)}.modal-close{width:36px;height:36px;border:0;border-radius:11px;background:#edf3f7;color:var(--ink);font-size:22px;line-height:1;text-decoration:none}.response-modal-panel{width:min(560px,100%)}.response-modal-panel .card-body{padding-top:16px}
+    .floating-timer{position:fixed;top:132px;right:14px;z-index:75;min-width:188px;max-width:208px;background:rgba(255,255,255,.90);backdrop-filter:blur(14px);border:1px solid rgba(15,23,42,.10);border-radius:14px;padding:10px;color:var(--navy);box-shadow:0 12px 28px rgba(15,23,42,.16)}.floating-timer-top{display:flex;align-items:center;justify-content:space-between;gap:7px}.floating-timer-label{font-size:9.5px;font-weight:850;letter-spacing:.03em;color:var(--muted)}.floating-clock{font-size:25px;font-weight:950;line-height:1;margin:5px 0;color:var(--red2)}.timer-controls{display:flex;gap:5px}.timer-control{width:26px;height:25px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:900;display:flex;align-items:center;justify-content:center;padding:0;font-size:12px;line-height:1}.timer-control:hover{background:#f2f6fa}.timer-assess{width:100%;border:0;border-radius:9px;padding:7px;background:var(--red);color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.02em}
+    .floating{display:none;position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:14px;right:14px;z-index:35;background:var(--red);color:#fff;border:0;border-radius:15px;padding:14px;font-weight:900;box-shadow:0 14px 30px rgba(214,40,40,.35)}
+    .footer{margin-top:22px;color:var(--ink);font-size:12px;text-align:center}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);opacity:0;background:var(--navy);color:#fff;border-radius:12px;padding:11px 15px;z-index:100;transition:.25s;box-shadow:var(--shadow);font-size:13px}.toast.show{transform:translate(-50%,0);opacity:1}
+    @media(max-width:850px){.shell{grid-template-columns:1fr;padding:14px 12px 90px}.side{display:none}.hero{padding:23px 19px;border-radius:20px}.card-head,.card-body{padding:17px}.floating{display:block}.status-pill{display:none}.checks,.grid2,.post-grid,#ivAccessSeg{grid-template-columns:1fr}.dose-meta{grid-template-columns:1fr}.dose-table{grid-template-columns:repeat(2,minmax(0,1fr))}.timer-grid{grid-template-columns:1fr}.clock{font-size:38px}.appbar-inner{min-height:60px}.brandmark{width:38px;height:38px}.section{scroll-margin-top:72px}.floating-timer{top:128px;right:12px;min-width:172px;max-width:190px}.modal{padding:8px}.modal-panel{max-height:calc(100vh - 16px)}.arrest-grid{grid-template-columns:1fr}}
+    @media(max-width:480px){.grid3{grid-template-columns:1fr}.verdict{display:block}.grade{width:58px;height:58px;margin-bottom:10px}.hero h1{font-size:31px}.dose-actions .btn{width:100%}.action-row .btn{width:100%}}
+    @media print{body{background:#fff}.appbar,.side,.hero-actions,.floating,.floating-timer,.modal,.dose-actions,.action-row,.timer .btn,.toast{display:none!important}.shell{display:block;max-width:none;padding:0}.hero{box-shadow:none}.card{box-shadow:none;break-inside:avoid}.section{margin-top:12px}}
+    /* ══════════════════════════════════════════════════════════════════
+       VDOCTOR SHELL – banner chuẩn dùng chung mọi app con + nền lưới
+       công nghệ + pull-to-refresh. Giữ nguyên bảng màu cấp cứu của app
+       (đỏ --red / navy --navy / cyan --cyan) cho banner.
+       ══════════════════════════════════════════════════════════════════ */
+    body{
+      background-color:#EEF4FF;
+      background-image:
+        linear-gradient(rgba(37,99,235,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,.06) 1px, transparent 1px),
+        radial-gradient(circle at 12% 8%, rgba(37,99,235,.16), transparent 42%),
+        radial-gradient(circle at 92% 0%, rgba(14,165,233,.18), transparent 46%),
+        linear-gradient(160deg,#EEF4FF 0%,#E7EEFC 45%,#DCEBFF 100%);
+      background-size:42px 42px,42px 42px,auto,auto,auto;
+      background-attachment:fixed;
+      overscroll-behavior-y:contain;
+    }
+
+    /* ── PULL-TO-REFRESH (touch event tự viết, đồng bộ Vdoctor Hub) ──── */
+    .ptr-indicator{position:fixed;top:0;left:50%;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.18);display:flex;align-items:center;justify-content:center;z-index:400;opacity:0;pointer-events:none;transform:translate(-50%,-60px)}
+    .ptr-indicator.visible{opacity:1}
+    .ptr-indicator.animate{transition:transform .2s ease, opacity .2s ease}
+    .ptr-spinner{width:20px;height:20px;border:2.5px solid var(--line);border-top-color:var(--cyan);border-radius:50%}
+    .ptr-spinner.spin{animation:ptrSpin .7s linear infinite}
+    @keyframes ptrSpin{to{transform:rotate(360deg)}}
+
+    /* ── HEADER (Vdoctor Banner Component v2 — chuẩn chung toàn hệ thống) ──────────────────────────────── */
+    .app-header{
+      background:linear-gradient(135deg,#0F172A,#1E3A8A);
+      color:#fff;padding:16px 18px;border-radius:14px;
+      /* Khớp đúng lề trái/phải với .shell (max-width:1180px, padding 18px)
+         để header thẳng hàng với các card nội dung phía dưới, không bị dính
+         sát mép màn hình và vẫn để lộ nền lưới xung quanh như card khác. */
+      margin:14px 0 0;
+      display:flex;align-items:center;gap:14px;
+      position:relative;
+      box-shadow:0 2px 8px rgba(0,0,0,.18);
+      flex-wrap:nowrap;min-width:0;overflow:hidden;
+    }
+    /* Lề trái/phải của banner nằm ở khung bọc .app-header-wrap (cùng max-width
+       và padding với .shell) chứ KHÔNG ở margin của .app-header: trên điện thoại
+       hub lột .app-header thành dòng tiêu đề bằng margin:14px 0 4px !important —
+       lề nằm ở margin là mất, tiêu đề dính sát mép trái màn hình. */
+    .app-header-wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+    .back-btn{background:none;border:none;color:rgba(255,255,255,.78);font-size:26px;line-height:1;font-weight:300;cursor:pointer;padding:0 2px;margin:0 -4px 0 0;flex-shrink:0;font-family:inherit}
+    .back-btn:hover{color:#fff}
+    .app-header .icon{flex-shrink:0;width:44px;height:44px}
+    .app-header .icon img{width:100%;height:100%;object-fit:cover;display:block}
+    .app-header .header-text{flex:1;min-width:0;padding-right:96px}
+    .app-header h1{font-size:0.95rem;font-weight:800;letter-spacing:.2px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+    .app-header .header-ver{font-size:0.74rem;font-weight:600;opacity:.85;margin:2px 0 0}
+    .app-header .header-sub1{font-size:clamp(0.68rem,2vw,0.78rem);opacity:.85;margin:3px 0 0;white-space:normal;overflow-wrap:break-word}
+    .hdr-chip{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:1px 8px;white-space:nowrap;opacity:.92}
+
+    /* ── MẠNG (nhãn trực tuyến/ngoại tuyến — chuẩn chung, sao y vdoctor-hub.html) ── */
+    .net-pill{position:absolute;top:16px;right:18px;display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.2px;transition:background .25s,color .25s}
+    .net-pill .dot{width:6px;height:6px;border-radius:50%}
+    .net-pill.on{background:rgba(34,197,94,.16);color:#86EFAC}
+    .net-pill.on .dot{background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.25);animation:netBlink 1.4s ease-in-out infinite}
+    .net-pill.off{background:rgba(148,163,184,.18);color:#CBD5E1}
+    .net-pill.off .dot{background:#94A3B8;box-shadow:0 0 0 3px rgba(148,163,184,.2)}
+    @keyframes netBlink{0%,100%{opacity:1}50%{opacity:.25}}
+
+    /* ── AUTH (đồng bộ đăng nhập với Vdoctor Hub qua /api/me) ────────── */
+    .auth-btn{position:absolute;top:44px;right:18px;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:#fff;opacity:.85;text-decoration:none;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);transition:opacity .12s ease,background .12s ease;border:none;cursor:pointer;font-family:inherit;max-width:150px;overflow:hidden;white-space:nowrap}
+    .auth-btn:hover{opacity:1;background:rgba(255,255,255,.18)}
+    .auth-btn.logged-in{padding:3px 10px 3px 3px}
+    .auth-btn .avatar{width:20px;height:20px;border-radius:50%;display:block;flex-shrink:0}
+    .auth-btn.hidden{display:none}
+
+
+    /* ── Layout: banner không dính trần nên chỉnh lại mốc cuộn ───────── */
+    .side{top:18px}
+    .section{scroll-margin-top:18px}
+    .shell{padding-top:16px}
+    .footer-note{max-width:1180px;margin:0 auto;padding:0 18px 26px;text-align:center;color:var(--muted);font-size:12px}
+    .footer-note a{color:var(--blue);font-weight:700}
+
+    @media(max-width:850px){
+      .app-header-wrap{padding:0 12px}
+      .section{scroll-margin-top:12px}
+    }
+    @media print{.app-header,.ptr-indicator,.auth-btn,.back-btn,.footer-note{display:none!important}body{background:#fff!important}}
+
+    /* ══════════════ v8: thu gọn card, reset FAB, modal, đánh giá lại ══════════════ */
+    /* Card thu gọn (kháng trị / trường hợp đặc biệt) */
+    .card.collapsible>.card-head{cursor:pointer;user-select:none;position:relative;padding-right:54px}
+    .card.collapsible>.card-head:after{content:"▾";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:19px;color:var(--muted);transition:transform .2s}
+    .card.collapsible.collapsed>.card-head{border-bottom:0}
+    .card.collapsible:not(.collapsed)>.card-head:after{transform:translateY(-50%) rotate(180deg)}
+    .card.collapsible.collapsed>.card-body{display:none}
+
+    /* Nút LÀM LẠI thả treo góc phải */
+    #resetFab{position:fixed;right:18px;bottom:46px;z-index:80;width:48px;height:48px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(214,40,40,.42);cursor:pointer;transition:box-shadow .18s,transform .18s}
+    #resetFab:hover{box-shadow:0 7px 20px rgba(214,40,40,.55);transform:translateY(-1px)}
+        @media(max-width:850px){#resetFab{right:12px;bottom:164px;width:44px;height:44px;font-size:20px}}
+    @media print{#resetFab{display:none!important}}
+
+    /* Modal phân độ: hạ thấp 10% màn hình + cảnh báo đỏ */
+    #danh-gia{align-items:start;padding-top:10vh}
+    #danh-gia .modal-panel{max-height:calc(90vh - 26px)}
+    @media(max-width:850px){#danh-gia{padding-top:6vh}#danh-gia .modal-panel{max-height:calc(94vh - 14px)}}
+    /* Modal đánh giá đáp ứng: canh giữa màn hình (nội dung ngắn, không cần neo lên đầu) */
+    #responseModal .modal-panel{max-height:calc(90vh - 26px)}
+    @media(max-width:850px){#responseModal .modal-panel{max-height:calc(94vh - 14px)}}
+    /* Cảnh báo phát sáng cho thẻ phản vệ kháng trị sau mũi tiêm bắp thứ 3 không cải thiện */
+    @keyframes khangTriGlow{0%,100%{box-shadow:0 0 0 0 rgba(198,40,40,.5)}50%{box-shadow:0 0 0 14px rgba(198,40,40,0)}}
+    .refractory-card.glow-alert{animation:khangTriGlow 1.4s ease-out infinite;border-color:var(--red)}
+    .refractory-card.glow-alert>.card-head{background:var(--redsoft);border-color:var(--red)}
+    .menu-item.glow-alert{animation:khangTriGlow 1.4s ease-out infinite;background:var(--redsoft)}
+    .menu-item.glow-alert .mi-n{background:var(--red);color:#fff}
+    .menu-item.glow-alert .mi-t b{color:var(--red2)}
+    /* Chọn cách đánh giá đáp ứng: nhanh hoặc chi tiết */
+    .assess-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+    .assess-choice-btn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:2px solid var(--navy);background:var(--navy);color:#fff;border-radius:14px;padding:15px 14px;cursor:pointer}
+    .assess-choice-btn .t{font-weight:900;font-size:14px}
+    .assess-choice-btn .d{font-size:11.5px;opacity:.9;font-weight:600;line-height:1.35}
+    .assess-choice-btn.outline{background:#fff;color:var(--navy)}
+    .assess-choice-btn.outline .d{opacity:.75}
+    @media(max-width:480px){.assess-choice-grid{grid-template-columns:1fr}}
+    /* Modal đánh giá nhanh + xác nhận cải thiện theo ABC */
+    .quick-assess-grid{display:grid;gap:9px;margin-top:4px}
+    .quick-assess-grid button{width:100%;text-align:left;padding:13px 16px;font-size:14px}
+    .quick-better-confirm .check{margin-bottom:9px}
+    #quickAssessModal .modal-panel{width:min(420px,100%)}
+    .modal-caution{border:2px solid #eda3a6;background:var(--redsoft);border-radius:14px;padding:12px 14px;margin-bottom:16px;color:var(--red2);font-size:13px;font-weight:750;display:flex;gap:10px;align-items:flex-start;line-height:1.42}
+    .modal-caution .ic{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px}
+    .modal-caution b{font-weight:900}
+
+    .dose-goals{margin-top:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px}
+    .dose-goals>strong{display:block;font-size:12px;margin-bottom:6px;color:#fff}
+    .dose-goals ul{margin:0;padding-left:18px;font-size:12.5px;color:#fff}
+    .dose-goals li+li{margin-top:4px}
+    .sym-recheck2{display:grid;gap:8px;margin-bottom:4px}
+    .sym-empty{margin:0 0 4px;font-size:12.5px;color:var(--muted)}
+    .sym-row2{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;transition:background .15s,border-color .15s,opacity .15s}
+    .sym-row2.severe{border-color:#e9a8ab}
+    .sym-row2-label{font-size:13px;font-weight:700;line-height:1.3}
+    .sym-toggle{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:#f7f9fb;color:var(--ink);font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+    .sym-toggle.remove{border-color:var(--red);color:var(--red2);background:var(--redsoft)}
+    .sym-toggle.undo{border-color:var(--line);color:var(--muted);background:#f1f3f5}
+    .sym-row2.removed{opacity:.55;background:#f7f9fb}
+    .sym-row2.removed .sym-row2-label{text-decoration:line-through;text-decoration-color:rgba(107,122,153,.55)}
+    .sym-toggle.add{border-color:var(--green);color:var(--green);background:var(--greensoft)}
+    .sym-toggle.added{border-color:var(--green);color:#fff;background:var(--green)}
+    .sym-row2.added{background:var(--greensoft);border-color:#9bd8c1}
+    .confirm-modal-panel{width:min(480px,100%)}
+    .confirm-status{display:inline-block;border-radius:999px;padding:5px 13px;font-size:12px;font-weight:900;letter-spacing:.03em;margin-bottom:9px}
+    .confirm-status.worse{background:var(--redsoft);color:var(--red2)}
+    .confirm-status.same{background:var(--yellowsoft);color:#7b4a00}
+    .confirm-status.partial{background:var(--yellowsoft);color:#7b4a00}
+    .confirm-status.better{background:var(--greensoft);color:var(--green)}
+    #recheckConfirmBody p{margin:0 0 8px;font-size:13.5px;color:var(--ink)}
+    .confirm-grade{font-size:13px;color:var(--muted)}
+    /* Chỉ định tiêm TM chậm khi chưa có đường truyền */
+    .iv-indication{border:2px solid var(--red);background:var(--redsoft);border-radius:14px;padding:13px 15px;margin-bottom:12px}
+    .iv-indication>strong{display:block;color:var(--red2);font-size:15px;letter-spacing:.02em;margin-bottom:5px}
+    .iv-indication p{margin:0 0 7px;font-size:13px;color:var(--ink)}
+    .iv-indication .iv-when{margin:0;padding-left:19px;font-size:13px}
+    .iv-indication .iv-when li+li{margin-top:5px}
+
+    .next-step .ns-grade,.next-step .ns-diff{display:block;margin-top:7px;font-size:12.5px;font-weight:700}
+    .next-step .ns-diff.ok{color:var(--green)}
+    .next-step .ns-diff.bad{color:var(--red2)}
+
+    /* Chú thích nguồn liều */
+    .dose-source{margin-top:11px;font-size:11.5px;font-weight:850;letter-spacing:.02em;color:var(--muted)}
+    .emergency-dose .dose-source{color:#ffd6d6;margin:0 0 13px}
+
+    /* Đánh giá đáp ứng theo từng triệu chứng */
+    .resp-intro{font-size:13px;margin:0 0 6px;color:var(--ink)}
+    .sym-group-title{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:13px 0 6px}
+    .sym-recheck{display:grid;gap:8px}
+    .sym-row{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;transition:background .15s,border-color .15s}
+    .sym-row.was{background:#fff7f7;border-color:#f0c9cb}
+    .sym-row.severe{border-color:#e9a8ab}
+    .sym-row input{margin-top:2px;width:18px;height:18px;flex:none;accent-color:var(--red)}
+    .sym-row label{font-size:13px;font-weight:700;cursor:pointer;line-height:1.35}
+    .sym-row .tag{display:inline-block;margin-left:6px;font-size:9.5px;font-weight:900;border-radius:999px;padding:1px 7px;background:#ffe1e2;color:var(--red2);vertical-align:1px}
+    .sym-row.gone{background:var(--greensoft);border-color:#9bd8c1}
+    .sym-row.gone label{color:var(--green);text-decoration:line-through;text-decoration-color:rgba(12,140,99,.45)}
+    .sym-row.gone .tag{background:#cdefe1;color:var(--green)}
+    .sym-row.newsym{background:#fff4e6;border-color:#e9b268}
+    /* Nhãn phân độ gắn theo từng biểu hiện, dùng chung cho form nhập và đánh giá lại */
+    .sym-tag{display:inline-block;margin-left:6px;font-size:9.5px;font-weight:900;border-radius:999px;padding:2px 8px;vertical-align:1px;letter-spacing:.02em;white-space:nowrap}
+    .sym-tag.g1{background:#edf8f2;color:var(--green)}
+    .sym-tag.g2{background:#fff5e5;color:#b56600}
+    .sym-tag.g3{background:var(--redsoft);color:var(--red)}
+    .sym-tag.g4{background:var(--red);color:#fff}
+    .recheck-bp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px;align-items:end}
+    .recheck-actions{margin-top:12px;display:grid;gap:9px}
+    .quick-response{margin-top:14px;border-top:1px dashed var(--line);padding-top:11px}
+    .quick-response summary{font-size:12px;font-weight:800;color:var(--muted);cursor:pointer}
+    @media(max-width:600px){.recheck-bp{grid-template-columns:1fr}}
+
+  </style>
+<style id="drdtt-hide-vd-header">
+header.vdtop,
+.vdtop-cho,
+.app-header,
+.app-header-wrap,
+.hub-header-wrap,
+.vdp-install-banner,
+.vdp-banner-backdrop,
+.vdp-install-overlay,
+#vdpInstallBanner,
+#vdpBanner,
+#severe-guide-banner,
+.severe-guide-banner,
+#vdpMigrateBanner,
+.vdp-migrate-banner,
+.assistant-banner,
+.assistant-popup {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+html {
+  scroll-padding-top: 18px !important;
+}
+body {
+  padding-top: 16px !important;
+  margin-top: 0 !important;
+}
+.side {
+  top: 16px !important;
+}
+.col-r {
+  top: 16px !important;
+}
+.summary-wrap,
+.appbar {
+  top: 0 !important;
+}
+.shell {
+  padding-top: 16px !important;
+}
+@media (min-width: 901px) {
+  .side { position: sticky !important; top: 16px !important; }
+}
+</style>
+<style id="drdtt-vdp-theme-sync">
+:root, html[data-drdtt-theme="dark"] {
+  --vdp-primary: #7da9c9 !important;
+  --vdp-primary-dark: #5f8fb3 !important;
+  --vdp-card: #111419 !important;
+  --vdp-border: rgba(255,255,255,0.12) !important;
+  --vdp-text: #e6edf3 !important;
+  --vdp-muted: #9aa7b6 !important;
+  --vdp-warn-bg: rgba(125,169,201,0.10) !important;
+  --vdp-warn-text: #b7d2e6 !important;
+  --vdp-shadow: 0 24px 64px rgba(0,0,0,0.58) !important;
+  --vdp-backdrop: rgba(6,8,12,0.72) !important;
+  --vdp-btn-text: #0b0d10 !important;
+}
+html[data-drdtt-theme="light"] {
+  --vdp-primary: #1d5d8c !important;
+  --vdp-primary-dark: #164b73 !important;
+  --vdp-card: #ffffff !important;
+  --vdp-border: #cbd5e1 !important;
+  --vdp-text: #0f172a !important;
+  --vdp-muted: #475569 !important;
+  --vdp-warn-bg: rgba(29,93,140,0.08) !important;
+  --vdp-warn-text: #164b73 !important;
+  --vdp-shadow: 0 20px 50px rgba(15,23,42,0.18) !important;
+  --vdp-backdrop: rgba(15,23,42,0.45) !important;
+  --vdp-btn-text: #ffffff !important;
+}
+html[data-drdtt-theme="slate"] {
+  --vdp-primary: #88a4be !important;
+  --vdp-primary-dark: #6f8ca8 !important;
+  --vdp-card: #2a303c !important;
+  --vdp-border: rgba(216,222,233,0.14) !important;
+  --vdp-text: #dce3ee !important;
+  --vdp-muted: #9aa7ba !important;
+  --vdp-warn-bg: rgba(136,164,190,0.14) !important;
+  --vdp-warn-text: #c2d4e6 !important;
+  --vdp-shadow: 0 24px 64px rgba(0,0,0,0.48) !important;
+  --vdp-backdrop: rgba(18,22,28,0.68) !important;
+  --vdp-btn-text: #181c24 !important;
+}
+html[data-drdtt-theme="night"] {
+  --vdp-primary: #b89f78 !important;
+  --vdp-primary-dark: #9c8460 !important;
+  --vdp-card: #1c1b18 !important;
+  --vdp-border: rgba(255,245,230,0.12) !important;
+  --vdp-text: #ebe6de !important;
+  --vdp-muted: #a8a095 !important;
+  --vdp-warn-bg: rgba(184,159,120,0.12) !important;
+  --vdp-warn-text: #dfd0b8 !important;
+  --vdp-shadow: 0 24px 64px rgba(0,0,0,0.58) !important;
+  --vdp-backdrop: rgba(10,9,8,0.72) !important;
+  --vdp-btn-text: #151412 !important;
+}
+.vdp-overlay {
+  background: var(--vdp-backdrop) !important;
+  backdrop-filter: blur(10px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(130%) !important;
+}
+.vdp-modal {
+  background: var(--vdp-card) !important;
+  border: 1px solid var(--vdp-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--vdp-shadow) !important;
+  color: var(--vdp-text) !important;
+}
+.vdp-modal .vdp-head,
+.vdp-modal .vdp-modal-head {
+  background: transparent !important;
+  border-bottom: 1px solid var(--vdp-border) !important;
+}
+.vdp-modal .vdp-eyebrow,
+.vdp-modal .vdp-kicker {
+  color: var(--vdp-primary) !important;
+}
+.vdp-modal h2,
+.vdp-modal .vdp-title,
+.vdp-modal strong {
+  color: var(--vdp-text) !important;
+}
+.vdp-modal .vdp-lead,
+.vdp-modal li,
+.vdp-modal label,
+.vdp-modal p {
+  color: var(--vdp-muted) !important;
+}
+.vdp-modal label strong,
+.vdp-modal .vdp-check strong,
+.vdp-modal .vdp-lead strong {
+  color: var(--vdp-text) !important;
+}
+.vdp-modal hr,
+.vdp-modal .vdp-divider,
+.vdp-modal .vdp-foot,
+.vdp-modal .vdp-modal-actions {
+  border-color: var(--vdp-border) !important;
+}
+.vdp-modal input[type="checkbox"] {
+  accent-color: var(--vdp-primary) !important;
+}
+.vdp-modal .vdp-btn-primary,
+.vdp-modal button.vdp-primary,
+.vdp-modal .vdp-actions button:last-child,
+.vdp-modal .vdp-modal-actions button.primary,
+.vdp-modal .vdp-modal-actions .vdp-btn-ok {
+  background: var(--vdp-primary) !important;
+  border-color: var(--vdp-primary) !important;
+  color: var(--vdp-btn-text) !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+.vdp-modal .vdp-btn-primary:hover,
+.vdp-modal button.vdp-primary:hover,
+.vdp-modal .vdp-modal-actions .vdp-btn-ok:hover {
+  background: var(--vdp-primary-dark) !important;
+  border-color: var(--vdp-primary-dark) !important;
+}
+</style>
+<script id="drdtt-vdp-theme-js">
+(function(){
+  var VALID = ['light','dark','slate','night'];
+  function apply(m){
+    document.documentElement.setAttribute('data-drdtt-theme', VALID.indexOf(m) !== -1 ? m : 'dark');
+  }
+  window.addEventListener('message', function(e){
+    if (e.data && e.data.type === 'drdtt-gem-theme' && e.data.vars && e.data.vars.uiTheme) {
+      apply(e.data.vars.uiTheme);
+    }
+  });
+  try { apply((new URLSearchParams(window.frameElement?.dataset.search67||location.search).get('theme') || 'light') || 'dark'); } catch (_) { apply('dark'); }
+})();
+</script>
+</head>
+<body><!-- VDOCTOR TOP HEADER (22/09/2026) ==========================================
+     Header MỘT TẦNG cho màn hình ĐIỆN THOẠI: logo + chữ Hỗ trợ LS bên trái,
+     tài khoản bên phải. Neo đầu trang khi cuộn. Dưới 1024px mới hiện; từ
+     1024px trở lên (vỏ PC đặt lớp `pc` lên <html>) thì ẩn hẳn, PC giữ nguyên.
+
+     NGUỒN DUY NHẤT, dùng ở ba nơi:
+       · trang chủ hub + các trang tĩnh: build_pwa_worker_vdoctor.py nhúng
+         ngay sau <body> bằng inject_top_header() (data-che="an");
+       · app con có cờ injectHeader trong PROXY_MAP: hub tiêm lúc proxy
+         bằng injectTopHeader() trong WORKER_TMPL (data-che="tieude").
+       · /article KHÔNG dùng tệp này: app tin tự dựng header trong topBar()
+         (có nhãn vai trò + nút cài đặt riêng), CSS mobile ở article-app.html.
+
+     data-che:
+       an     — ẩn hẳn .app-header cũ của trang (hub, /hop-tac). Trang nào
+                không có .app-header (ba trang tĩnh) thì chỉ thêm header.
+       tieude — app con: GIỮ .app-header cũ nhưng lột nó thành dòng TIÊU ĐỀ
+                đầu nội dung (tên app + dòng mô tả), bỏ icon, nút ‹, nhãn
+                trực tuyến, nút đăng nhập — những thứ đó đã lên header mới.
+                Chỉ hiện header mới khi trang THẬT SỰ có .app-header
+                (:has). App không theo banner chuẩn thì giữ nguyên như cũ,
+                không bao giờ ra hai header chồng nhau.
+
+     Phải nằm NGAY SAU <body>: luật ẩn/lột dùng bộ chọn anh-em `~`, chỉ khớp
+     những gì đứng SAU header trong cùng một cha.
+     Tên lớp tiền tố vdtop- để không đụng CSS của trang chứa nó.
+     =========================================================================== -->
+<style>
+.vdtop,.vdtop-cho,.vdtop-tieude{display:none;}
+.vdtop,.vdtop *{box-sizing:border-box;}
+.vdtop{
+  position:fixed;top:0;left:0;right:0;
+  /* 60: trên nội dung trang (thẻ ghim ô tìm 36, thanh công cụ 30) nhưng
+     DƯỚI mọi hộp thoại (70 trở lên) và vòng kéo-làm-mới (400) — header
+     không được đè lên lớp phủ tối của hộp thoại. */
+  z-index:60;
+  height:calc(54px + env(safe-area-inset-top,0px));
+  /* Khoảng tai thỏ cộng vào padding TRÊN. Từng cộng nhầm vào padding dưới
+     và header đè lên đồng hồ, pin (sổ tay mục lỗi đã gặp). */
+  padding:env(safe-area-inset-top,0px) 12px 0 10px;
+  align-items:center;gap:10px;
+  /* Nen nam o ::before chu khong o day: xem khoi DAI CHE ben duoi. */
+  color:#fff;
+  box-shadow:0 1px 0 rgba(255,255,255,.06),0 2px 10px rgba(15,23,42,.18);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.2;letter-spacing:normal;text-align:left;
+}
+/* DAI CHE (22/09/2026): nen gradient keo nguoc len tren 100px. Mo tu man
+   hinh chinh iPhone, thanh trang thai trong suot (black-translucent) ma
+   trang khong khai viewport-fit=cover — vung sau gio/pin nam TREN header
+   va noi dung cuon lo ra o do. Mot khoi gradient lien nen khong co duong
+   noi mau. Hop header van cao 54px. */
+.vdtop::before{content:"";position:absolute;left:0;right:0;top:-100px;bottom:0;z-index:-1;
+  background:linear-gradient(135deg,#0F172A,#1E3A8A);pointer-events:none;}
+.vdtop a{color:inherit;text-decoration:none;}
+.vdtop-lui{display:none;width:30px;height:40px;align-items:center;justify-content:center;
+  font-size:30px;line-height:1;margin-right:-6px;opacity:.9;flex:none;}
+.vdtop[data-che="tieude"] .vdtop-lui{display:flex;}
+.vdtop-nha{display:flex;align-items:center;gap:10px;min-width:0;flex:none;}
+.vdtop-ic{width:32px;height:32px;border-radius:8px;overflow:hidden;flex:none;display:block;}
+.vdtop-ic img,.vdtop-wm{display:block;}
+.vdtop-ic img{width:100%;height:100%;object-fit:cover;}
+.vdtop-wm{height:19px;width:auto;max-width:none;}
+.vdtop-dan{flex:1;min-width:0;}
+.vdtop-dn{font-size:12px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.35);
+  padding:6px 12px;border-radius:999px;white-space:nowrap;flex:none;}
+.vdtop-tk{position:relative;width:32px;height:32px;border-radius:50%;flex:none;padding:0;
+  border:0;cursor:pointer;background:#0EA5E9;color:#fff;font:700 13px/32px -apple-system,
+  BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;}
+.vdtop-tk img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;}
+/* Chấm trạng thái mạng — thay nhãn "Trực tuyến" của header cũ. */
+.vdtop-tk::after,.vdtop-dn::after{content:"";position:absolute;right:-1px;bottom:-1px;
+  width:9px;height:9px;border-radius:50%;background:#4ADE80;border:2px solid #16295C;}
+.vdtop-dn{position:relative;}
+.vdtop.mat-mang .vdtop-tk::after,.vdtop.mat-mang .vdtop-dn::after{background:#F87171;}
+.vdtop-menu{position:absolute;top:calc(100% - 4px);right:10px;min-width:210px;display:none;
+  background:#fff;color:#0F172A;border-radius:12px;padding:6px;
+  box-shadow:0 14px 40px rgba(16,24,40,.24);border:1px solid #E1E8F5;}
+.vdtop-menu.mo{display:block;}
+.vdtop-menu b{display:block;font-size:13px;padding:8px 10px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.vdtop-menu small{display:block;font-size:11.5px;color:#64748B;padding:0 10px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.vdtop-menu button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;
+  font-size:13px;color:#B91C1C;padding:9px 10px;border-radius:8px;cursor:pointer;border-top:1px solid #EEF2F7;}
+.vdtop-cho{height:calc(54px + env(safe-area-inset-top,0px));flex:none;}
+.vdtop-tieude{margin:14px 0 0;font-size:19px;font-weight:800;line-height:1.3;color:#0F172A;}
+
+@media (max-width:1023.98px){
+  html:not(.pc) .vdtop[data-che="an"],
+  html:not(.pc) body:has(.app-header) > .vdtop[data-che="tieude"]{display:flex;}
+  html:not(.pc) .vdtop[data-che="an"] + .vdtop-cho,
+  html:not(.pc) body:has(.app-header) > .vdtop[data-che="tieude"] + .vdtop-cho{display:block;}
+  /* NEN DAI GIO/PIN (23/09/2026). Do that tren iPhone: phan tu co dinh khong
+     duoc ve ra ngoai mep vung hien thi, nhung dai sau gio/pin lai lay NEN CUA
+     TRANG (canvas). Cho <html> mau dam nhat cua header thi dai do lien mau voi
+     header. Body giu nen sang cua no va phu kin man hinh nen noi dung khong doi. */
+  html:not(.pc):has(> body > .vdtop[data-che="an"]),
+  html:not(.pc):has(> body > .vdtop[data-che="tieude"]):has(.app-header){background:#0F172A;}
+  body:has(> .vdtop[data-che="an"]),
+  body:has(.app-header):has(> .vdtop[data-che="tieude"]){min-height:100vh;min-height:100dvh;}
+  /* Neo nằm dưới header: nhảy tới #mục nào cũng không bị header che. */
+  html:not(.pc):has(.vdtop[data-che="an"]),
+  html:not(.pc):has(body > .vdtop[data-che="tieude"]):has(.app-header){
+    scroll-padding-top:calc(62px + env(safe-area-inset-top,0px));}
+
+  /* che="an": bỏ hẳn băng thương hiệu cũ. */
+  html:not(.pc) .vdtop[data-che="an"] ~ .app-header,
+  html:not(.pc) .vdtop[data-che="an"] ~ * .app-header{display:none !important;}
+  html:not(.pc) .vdtop[data-che="an"] ~ * .vdtop-tieude{display:block;}
+
+  /* che="tieude": lột .app-header thành dòng tiêu đề. !important vì CSS của
+     từng app con viết .app-header theo cách riêng, không biết trước độ ưu
+     tiên. Chỉ lột khi có .header-text — thiếu nó thì không biết giữ gì. */
+  html:not(.pc) .vdtop[data-che="tieude"] ~ .app-header:has(.header-text),
+  html:not(.pc) .vdtop[data-che="tieude"] ~ * .app-header:has(.header-text){
+    background:none !important;box-shadow:none !important;border:0 !important;
+    border-radius:0 !important;padding:0 !important;min-height:0 !important;
+    margin:14px 0 4px !important;position:static !important;overflow:visible !important;
+    color:#0F172A !important;display:block !important;}
+  html:not(.pc) .vdtop[data-che="tieude"] ~ .app-header:has(.header-text) > :not(.header-text),
+  html:not(.pc) .vdtop[data-che="tieude"] ~ * .app-header:has(.header-text) > :not(.header-text){
+    display:none !important;}
+  html:not(.pc) .vdtop[data-che="tieude"] ~ .app-header .header-text,
+  html:not(.pc) .vdtop[data-che="tieude"] ~ * .app-header .header-text{
+    padding:0 !important;margin:0 !important;}
+  html:not(.pc) .vdtop[data-che="tieude"] ~ .app-header .header-text h1,
+  html:not(.pc) .vdtop[data-che="tieude"] ~ * .app-header .header-text h1{
+    color:#0F172A !important;font-size:19px !important;font-weight:800 !important;
+    line-height:1.3 !important;margin:0 !important;}
+  html:not(.pc) .vdtop[data-che="tieude"] ~ .app-header .header-text > :not(h1),
+  html:not(.pc) .vdtop[data-che="tieude"] ~ * .app-header .header-text > :not(h1){
+    color:#64748B !important;opacity:1 !important;white-space:normal !important;
+    font-size:12.5px !important;margin:2px 0 0 !important;}
+}
+</style>
+<header class="vdtop" data-che="tieude">
+  <a class="vdtop-lui" href="index.html" aria-label="Về trang chủ">‹</a>
+  <a class="vdtop-nha" href="index.html" aria-label="Trang chủ">
+    <span class="vdtop-ic"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ctext x=%225%22 y=%2225%22 fill=%22%23ffffff%22 font-size=%2224%22%3EU%3C/text%3E%3C/svg%3E" alt="" width="32" height="32"></span>
+    <img class="vdtop-wm" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ctext x=%225%22 y=%2225%22 fill=%22%23ffffff%22 font-size=%2224%22%3EU%3C/text%3E%3C/svg%3E" alt="ANAESTHESIA" height="19">
+  </a>
+  <span class="vdtop-dan"></span>
+  <span class="vdtop-phai"></span>
+  <div class="vdtop-menu" role="menu"></div>
+</header>
+<div class="vdtop-cho" aria-hidden="true"></div>
+<script>
+(function(){
+  'use strict';
+  var h = document.querySelector('header.vdtop');
+  if(!h) return;
+  // Body khong co nen rieng thi nen dam cua <html> se lo ra khap trang —
+  // dat nen trang cho body truoc. Chi lam khi header dang hien.
+  try{
+    if(getComputedStyle(h).display !== 'none'){
+      var nen = getComputedStyle(document.body).backgroundColor;
+      if(!nen || nen === 'transparent' || /rgba\(0,\s*0,\s*0,\s*0\)/.test(nen))
+        document.body.style.backgroundColor = '#fff';
+    }
+  }catch(e){}
+  // Trạng thái mạng: chấm xanh / đỏ ở góc tài khoản.
+  function mang(){ h.classList.toggle('mat-mang', navigator.onLine === false); }
+  window.addEventListener('online', mang);
+  window.addEventListener('offline', mang);
+  mang();
+
+  // Chạy SAU DOMContentLoaded: trang chủ định nghĩa window.vdMe ở một khối
+  // script NẰM DƯỚI header này. Đợi thì dùng lại đúng một lần gọi /api/me
+  // của trang, không bắn thêm request thứ hai.
+  function me(){
+    if(typeof window.vdMe === 'function') return window.vdMe();
+    return Promise.resolve(new Response(null,{status:404}))
+      .then(function(r){ return r.json(); })
+      .catch(function(){ return { ok:false }; });
+  }
+  function dung(){
+    var phai = h.querySelector('.vdtop-phai');
+    var menu = h.querySelector('.vdtop-menu');
+    me().then(function(d){
+      phai.textContent = '';
+      if(d && d.ok && d.user){
+        var u = d.user;
+        var nut = document.createElement('button');
+        nut.type = 'button'; nut.className = 'vdtop-tk';
+        nut.setAttribute('aria-label', 'Tài khoản');
+        nut.setAttribute('aria-haspopup', 'menu');
+        if(u.avatar_url){
+          var im = document.createElement('img');
+          im.alt = ''; im.referrerPolicy = 'no-referrer'; im.src = u.avatar_url;
+          nut.appendChild(im);
+        } else {
+          nut.textContent = String(u.name || u.email || '?').trim().charAt(0).toUpperCase();
+        }
+        phai.appendChild(nut);
+        // Bấm avatar MỞ menu chứ không đăng xuất ngay: nút 32px ở góc màn
+        // hình rất dễ chạm nhầm.
+        var b = document.createElement('b'); b.textContent = u.name || 'Tài khoản';
+        var sm = document.createElement('small'); sm.textContent = u.email || '';
+        var ra = document.createElement('button'); ra.type = 'button'; ra.textContent = 'Đăng xuất';
+        menu.textContent = ''; menu.appendChild(b); menu.appendChild(sm); menu.appendChild(ra);
+        nut.addEventListener('click', function(e){
+          e.stopPropagation(); menu.classList.toggle('mo');
+        });
+        document.addEventListener('click', function(e){
+          if(!menu.contains(e.target)) menu.classList.remove('mo');
+        });
+        ra.addEventListener('click', function(){
+          ra.disabled = true;
+          fetch('/api/auth/logout', { method:'POST', credentials:'same-origin' })
+            .then(function(){ location.reload(); })
+            .catch(function(){ ra.disabled = false; });
+        });
+      } else {
+        var a = document.createElement('a');
+        a.className = 'vdtop-dn';
+        a.href = '/api/auth/login?next=' + encodeURIComponent(location.pathname + location.search);
+        a.textContent = 'Đăng nhập';
+        phai.appendChild(a);
+      }
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dung);
+  else dung();
+})();
+</script>
+<!-- /VDOCTOR TOP HEADER -->
+
+<div class="ptr-indicator" id="ptrIndicator"><div class="ptr-spinner" id="ptrSpinner"></div></div>
+
+<div class="app-header-wrap"><div class="app-header">
+  <button class="back-btn" type="button" id="btnHub" title="Về trang chủ" aria-label="Về trang chủ">‹</button>
+  <div class="icon"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Ctext x=%225%22 y=%2225%22 fill=%22%23ffffff%22 font-size=%2224%22%3EU%3C/text%3E%3C/svg%3E" alt="ANAESTHESIA" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'V',style:'display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#2563EB;color:#fff;border-radius:10px;font-weight:800;font-size:22px'}))"></div>
+  <div class="header-text">
+    <h1>CẤP CỨU PHẢN VỆ</h1>
+    <p class="header-sub1">Phân độ, liều adrenalin và xử trí phản vệ</p>
+  </div>
+  <span class="net-pill on" id="netPill"><span class="dot"></span><span id="netPillText">Trực tuyến</span></span>
+  <a class="auth-btn hidden" id="authBtn" href="api/auth/login.html">Đăng nhập</a>
+</div></div>
+
+  <main class="shell">
+    <aside class="side" aria-label="Điều hướng">
+      <div class="side-card">
+        <a class="danger-link" href="#huong-dan-lieu-dau" data-go-view="huong-dan-lieu-dau">⚡ Hướng dẫn liều đầu</a>
+        <a class="open-assessment" href="#danh-gia">① Phân độ phản vệ</a>
+        <a href="#ket-qua" data-go-view="ket-qua">💉 Liều và hành động</a>
+        <a href="#khang-tri" data-go-view="khang-tri">⚠ Liều Adrenalin tĩnh mạch</a>
+        <a href="#dac-biet" data-go-view="dac-biet">i Trường hợp đặc biệt</a>
+        <a href="#sau-on-dinh" data-go-view="sau-on-dinh">✓ Sau ổn định</a>
+        <a href="#bang-phan-do" class="open-chart" style="color:#b91c1c;font-weight:700;">📋 Bảng phân độ phản vệ</a>
+        <a href="#tham-khao" data-go-view="tham-khao">↗ Nguồn tham khảo</a>
+      </div>
+      <p class="side-note">Dành cho nhân viên y tế đã được đào tạo. Ưu tiên quy trình cấp cứu và phác đồ của cơ sở.</p>
+    </aside>
+
+    <div class="content">
+
+      <div class="always-warning hero-warning">
+        <div class="icon">!</div><div><strong>NẾU NGHI NGỜ PHẢN VỆ?</strong>
+          <div class="warning-lines">
+            <div>Gọi hỗ trợ, ngừng dị nguyên nếu có và đặt người bệnh ở tư thế an toàn.</div>
+          </div>
+          <div class="warning-actions"><a class="btn btn-primary btn-sm open-assessment" href="#danh-gia">PHÂN ĐỘ VÀ XỬ TRÍ NGAY</a> <button class="btn btn-primary btn-sm open-chart" type="button" style="background:#b91c1c;color:#fff;border:0;">XEM BẢNG PHÂN ĐỘ</button></div>
+        </div>
+      </div>
+
+      <div class="menu-card" id="menuCard">
+        <div class="menu-head"><strong>HƯỚNG DẪN NHANH</strong></div>
+        <div class="menu-list">
+          <button class="menu-item open-assessment primary" type="button"><span class="mi-n">01</span><span class="mi-t"><b>Hướng dẫn xử trí phản vệ</b><span>Nhập biểu hiện để phân độ và lập hướng xử trí</span></span><span class="mi-a">›</span></button>
+          <button class="menu-item" type="button" data-view="huong-dan-lieu-dau"><span class="mi-n">02</span><span class="mi-t"><b>Liều Adrenalin Tiêm bắp (IM)</b><span>Tra nhanh liều theo cân nặng và hướng dẫn tiêm</span></span><span class="mi-a">›</span></button>
+          <button class="menu-item" type="button" data-view="khang-tri"><span class="mi-n">03</span><span class="mi-t"><b>Liều Adrenalin tĩnh mạch</b><span>Phản vệ kháng trị, đáp ứng kém...</span></span><span class="mi-a">›</span></button>
+          <button class="menu-item" type="button" data-view="dac-biet"><span class="mi-n">04</span><span class="mi-t"><b>Trường hợp đặc biệt</b><span>Chẹn beta, gây mê/gây tê, thuốc cản quang, mang thai, gắng sức</span></span><span class="mi-a">›</span></button>
+          <button class="menu-item" type="button" data-view="sau-on-dinh"><span class="mi-n">05</span><span class="mi-t"><b>Theo dõi sau xử trí</b><span>Theo dõi tối thiểu 24 giờ, cấp thẻ dị ứng</span></span><span class="mi-a">›</span></button>
+        </div>
+        <div class="menu-quick">
+          <a href="#tham-khao" data-go-view="tham-khao">Nguồn tham khảo <span>›</span></a>
+        </div>
+      </div>
+
+      <div class="view-bar hidden" id="viewBar">
+        <button type="button" id="backMenu">‹ Hướng dẫn</button>
+        <span id="viewTitle"></span>
+      </div>
+
+      <section class="section card first-dose-guide view hidden" id="huong-dan-lieu-dau">
+        <div class="card-head"><div><h2>Liều Adrenalin Tiêm bắp (IM)</h2><p>Chỉ định ngay khi phân độ phản vệ đạt độ II trở lên.</p></div><div class="step">💉</div></div>
+        <div class="card-body"><div class="dose-table"><div class="dose-cell"><span>Trẻ &lt;10 kg</span><strong>0,2 mg = 0,2 mL</strong></div><div class="dose-cell"><span>Trẻ ~ 10 kg</span><strong>0,25 mg = 0,25 mL</strong></div><div class="dose-cell"><span>Trẻ ~ 20 kg</span><strong>0,3 mg = 0,3 mL</strong></div><div class="dose-cell"><span>Trẻ &gt;30 kg</span><strong>0,5 mg = 0,5 mL</strong></div><div class="dose-cell"><span>Người lớn</span><strong>0,5–1 mg = 0,5–1 mL</strong></div></div><div class="dose-source">Liều theo TT51/2017/TT-BYT</div><div class="mix-guide"><strong>Hướng dẫn tiêm</strong>Dùng adrenalin 1 mg/mL nguyên nồng độ, không pha loãng. Dùng bơm tiêm 1 mL, lấy đúng thể tích được chỉ định và tiêm ngay vào mặt trước ngoài, 1/3 giữa đùi.</div></div>
+      </section>
+
+      <div class="modal hidden" id="danh-gia" role="dialog" aria-modal="true" aria-labelledby="assessmentTitle">
+      <section class="modal-panel card">
+        <div class="card-head"><div><h2 id="assessmentTitle">Phân độ</h2><p>Chỉ nhập dữ liệu cần cho phân độ và tính liều.</p></div><button class="modal-close" id="closeAssessment" type="button" aria-label="Đóng">×</button></div>
+        <div class="card-body">
+          <div class="modal-caution"><span class="ic">!</span><span>App hỗ trợ <b>phân độ</b>, tính liều adrenalin và theo dõi đáp ứng phản vệ. App <b>KHÔNG chẩn đoán phản vệ</b>. Chỉ dùng khi bác sĩ <b>đã nghi ngờ hoặc đã chẩn đoán phản vệ</b> trên lâm sàng.</span></div>
+          <div class="grid2">
+            <div class="field"><label>Nhóm người bệnh</label><div class="seg" id="patientSeg"><button type="button" data-type="adult" class="active">Người lớn</button><button type="button" data-type="child">Trẻ em</button></div></div>
+            <div class="field"><label for="weight">Cân nặng (kg)</label><input id="weight" type="number" inputmode="decimal" min="0.5" max="300" step="0.1" placeholder="Ví dụ: 50"><div class="hint" id="weightHint">Không bắt buộc để tính liều tiêm bắp (IM) người lớn; cần nếu tính truyền.</div></div>
+          </div>
+          <div class="grid2" style="margin-top:14px">
+            <div class="field"><label for="sbp">Huyết áp tâm thu hiện tại (mmHg)</label><input id="sbp" type="number" inputmode="numeric" min="0" max="300" placeholder="Có thể bỏ trống nếu chưa đo được"></div>
+            <div class="field"><label for="baselineSbp">Huyết áp tâm thu nền (mmHg)</label><input id="baselineSbp" type="number" inputmode="numeric" min="30" max="300" placeholder="Nếu biết"><div class="hint">App cảnh báo khi giảm ≥30% so với nền.</div></div>
+          </div>
+          <div class="group-title">Tình huống đặc biệt</div>
+          <div class="checks">
+            <div class="check"><input id="pregnant" type="checkbox"><label for="pregnant"><strong>Đang mang thai</strong><span>Xử trí nền không trì hoãn; cần lưu ý tư thế và phối hợp Sản khoa.</span></label></div>
+            <div class="check"><input id="betaBlocker" type="checkbox"><label for="betaBlocker"><strong>Đang dùng thuốc chẹn beta</strong><span>Có thể đáp ứng adrenalin kém.</span></label></div>
+            <div class="check"><input id="periop" type="checkbox"><label for="periop"><strong>Đang gây mê hoặc gây tê phẫu thuật</strong><span>Dấu hiệu da có thể vắng; lưu ý độc tính thuốc tê.</span></label></div>
+            <div class="check"><input id="contrast" type="checkbox"><label for="contrast"><strong>Liên quan thuốc cản quang</strong><span>Vẫn xử trí phản vệ theo mức độ, kèm lưu ý riêng.</span></label></div>
+          </div>
+
+          <div class="group-title">Da và niêm mạc</div>
+          <div class="checks">
+            <div class="check"><input id="skin" type="checkbox" data-system="skin"><label for="skin"><strong>Mày đay, ngứa, đỏ da hoặc phù mạch <span class="sym-tag g1">ĐỘ I</span></strong><span>Phù môi, phù niêm mạc hoặc tổ chức dưới da.</span></label></div>
+          </div>
+
+          <div class="group-title">Hô hấp và đường thở</div>
+          <div class="checks">
+            <div class="check"><input id="respMild" type="checkbox" data-system="resp"><label for="respMild"><strong>Khó thở nhanh nông hoặc tức ngực <span class="sym-tag g2">ĐỘ II</span></strong><span>Nhịp thở nhanh, thở nông; chưa có dấu hiệu đường thở nặng.</span></label></div>
+            <div class="check"><input id="hoarse" type="checkbox" data-system="resp"><label for="hoarse"><strong>Khàn tiếng hoặc chảy nước mũi <span class="sym-tag g2">ĐỘ II</span></strong><span>Thay đổi giọng nói hoặc chảy mũi mới xuất hiện, chưa có thở rít.</span></label></div>
+            <div class="check severe"><input id="airwaySevere" type="checkbox" data-severe="1"><label for="airwaySevere"><strong>Thở rít thanh quản hoặc phù thanh quản <span class="sym-tag g3">ĐỘ III</span></strong><span>Dấu hiệu đường thở đe dọa tính mạng.</span></label></div>
+            <div class="check severe"><input id="breathingSevere" type="checkbox" data-severe="1"><label for="breathingSevere"><strong>Khò khè, tím tái hoặc rối loạn nhịp thở <span class="sym-tag g3">ĐỘ III</span></strong><span>Dấu hiệu hô hấp đe dọa tính mạng.</span></label></div>
+          </div>
+
+          <div class="group-title">Tiêu hóa</div>
+          <div class="checks">
+            <div class="check"><input id="gi" type="checkbox" data-system="gi"><label for="gi"><strong>Đau bụng, nôn hoặc tiêu chảy <span class="sym-tag g2">ĐỘ II</span></strong><span>Biểu hiện tiêu hóa cấp tính.</span></label></div>
+          </div>
+
+          <div class="group-title">Tuần hoàn và thần kinh</div>
+          <div class="checks">
+            <div class="check"><input id="circMild" type="checkbox" data-system="circ"><label for="circMild"><strong>Nhịp tim nhanh hoặc loạn nhịp <span class="sym-tag g2">ĐỘ II</span></strong><span>Huyết áp chưa tụt hoặc có thể tăng.</span></label></div>
+            <div class="check severe"><input id="circulationSevere" type="checkbox" data-severe="1"><label for="circulationSevere"><strong>Tụt huyết áp, sốc hoặc mạch nhanh nhỏ <span class="sym-tag g3">ĐỘ III</span></strong><span>Bao gồm huyết áp không đo được.</span></label></div>
+            <div class="check severe"><input id="neuroSevere" type="checkbox" data-severe="1"><label for="neuroSevere"><strong>Vật vã, hôn mê, co giật hoặc rối loạn cơ tròn <span class="sym-tag g3">ĐỘ III</span></strong><span>Rối loạn ý thức đe dọa tính mạng.</span></label></div>
+            <div class="check severe" style="grid-column:1/-1"><input id="arrest" type="checkbox" data-severe="1"><label for="arrest"><strong>NGỪNG HÔ HẤP HOẶC NGỪNG TUẦN HOÀN <span class="sym-tag g4">ĐỘ IV</span></strong><span>Kích hoạt hồi sinh tim phổi ngay, không chờ app.</span></label></div>
+          </div>
+          <div class="action-row"><button class="btn btn-primary" id="buildPlan" type="button">LẬP HƯỚNG XỬ TRÍ</button><button class="btn btn-outline" id="clearForm" type="button">Làm lại</button></div>
+          <div class="error" id="formError" role="alert"></div>
+        </div>
+      </section>
+      </div>
+
+      <section class="section result hidden" id="ket-qua" aria-live="polite">
+        <div class="verdict" id="verdictCard"><div class="grade g0" id="gradeBadge">–</div><div><h2 id="gradeTitle">Chưa phân độ</h2><p id="gradeReason"></p></div></div>
+        <div class="special-cautions hidden" id="specialCautions"></div>
+
+        <div class="emergency-dose hidden" id="doseCard">
+          <div class="dose-grade-row"><div class="dose-grade-title" id="doseGradeTitle">Phản vệ độ II · nặng</div></div><p class="dose-grade-reason" id="doseGradeReason"></p>
+          <div class="top"><div><small><strong>Adrenalin 1 mg/mL</strong> · <strong>Tiêm Bắp (IM) Ngay</strong></small><div class="patient-context"><span id="dosePatientBadge">NGƯỜI LỚN</span><span id="doseWeightBadge" class="hidden">50 kg</span></div><div class="dose-number mono" id="doseNumber">–</div><div class="dose-sub" id="doseSub">–</div></div><div aria-hidden="true" style="font-size:34px">💉</div></div>
+          <div class="dose-meta"><div><span>Vị trí</span><strong>Mặt trước ngoài, 1/3 giữa đùi</strong></div><div><span>Đánh giá lại</span><strong>3–5 phút/lần</strong></div><div><span>HA mục tiêu</span><strong id="bpTarget">HA tâm thu ≥90 mmHg</strong></div></div>
+          <div class="dose-goals"><strong>Mục tiêu:</strong><ul><li><strong>A:</strong> hết thở rít, phù thanh quản.</li><li><strong>B:</strong> hết khó thở, khò khè; nhịp thở và SpO₂ trở lại bình thường.</li><li><strong>C:</strong> huyết áp đạt mục tiêu và duy trì ổn định, không cần thêm thuốc vận mạch; mạch và tri giác trở lại bình thường.</li><li>Triệu chứng da, tiêu hóa giảm rõ.</li></ul></div>
+          <p id="doseNote" style="font-size:12px;color:#fff;margin:0 0 8px"></p>
+          <div class="dose-source">Liều theo TT51/2017/TT-BYT</div>
+          <div class="dose-actions"><button class="btn btn-light" id="logDose" type="button">ĐÃ TIÊM BẮP LIỀU ĐẦU · BẮT ĐẦU ĐẾM</button></div>
+        </div>
+
+        <div class="grade-one hidden" id="gradeOneCard"><span class="low-grade-warning">KHÔNG CHỦ QUAN</span><h3>Độ I: chưa có chỉ định adrenalin thường quy</h3><ul class="plan-list"><li>Theo dõi sát vì phản vệ có thể nặng lên nhanh và không nhất thiết diễn tiến tuần tự.</li><li>Chuẩn bị sẵn adrenalin và phương tiện cấp cứu.</li><li>Methylprednisolon: người lớn 1–2 mg/kg tĩnh mạch (IV); trẻ em tối đa 50 mg.</li><li>Diphenhydramin: người lớn 25–50 mg; trẻ em 10–25 mg, tiêm bắp (IM) hoặc tĩnh mạch (IV).</li><li>Nếu xuất hiện thêm cơ quan thứ hai hoặc dấu hiệu nặng: chuyển ngay sang xử trí độ II–III.</li></ul></div>
+
+        <div class="timer hidden" id="timerCard">
+          <div class="counter-bar"><div class="count-bubble"><div><span id="doseCount">0</span><small>MŨI TIÊM BẮP</small></div></div><div><h3 id="counterTitle">Chưa ghi nhận mũi tiêm</h3><p id="counterText">Theo dõi mũi đã dùng và đánh giá đáp ứng sau mỗi 3–5 phút.</p></div></div>
+          <div class="timer-grid"><div class="clock mono" id="clockMirror">03:00</div><div><h3 id="timerTitle">Đang chờ đánh giá lại</h3><p id="timerText">Đánh giá lại sau 3–5 phút hoặc sớm hơn nếu người bệnh nặng lên.</p><div class="action-row"><button class="btn btn-outline btn-sm" id="assessNowInline" type="button">ĐÁNH GIÁ NGAY</button></div></div></div>
+          <div class="next-step hidden" id="nextStep"></div>
+          <div class="log"><div class="log-head"><strong>Diễn biến điều trị</strong><button class="log-copy" id="copySummary" type="button">Sao Chép</button></div><div id="doseLog"></div></div>
+        </div>
+
+        <div class="special-caution tier-danger hidden" id="lastArrestCaution"><strong>NGHI NGỘ ĐỘC THUỐC TÊ · KHÔNG ÁP DỤNG MÁY MÓC LIỀU ADRENALIN ALS CHUẨN</strong><ul><li>Đang gây mê/gây tê khi ngừng tim: cân nhắc ngộ độc thuốc tê (LAST) chồng lấp phản vệ.</li><li>Vẫn CPR/ALS bình thường nhưng hiệu chỉnh liều adrenalin bolus xuống ≤ 1 mcg/kg, không dùng vasopressin/chẹn kênh calci/chẹn beta, và dùng ngay Nhũ Dịch Lipid 20%.</li></ul><button class="special-action" type="button" data-special-target="special-periop">XEM PROTOCOL LAST</button></div>
+        <div class="arrest-protocol hidden" id="arrestProtocol">
+          <div class="arrest-head"><h3>NGỪNG TIM: HỒI SINH TIM PHỔI NGAY</h3><p>Không tiếp tục chờ bộ đếm phản vệ. Chuyển sang BLS/ALS và xử trí nguyên nhân có thể đảo ngược.</p></div>
+          <div class="seg arrest-tabs" id="arrestTabs"><button type="button" class="active" data-arrest-tab="adult">NGƯỜI LỚN</button><button type="button" data-arrest-tab="child">TRẺ EM</button></div>
+          <div class="arrest-grid" id="arrestGridAdult">
+            <div class="arrest-item"><strong>1. Gọi đội hồi sức + máy sốc điện</strong><ul><li>Kích hoạt báo động ngừng tim.</li><li>Lấy monitor/defibrillator, oxy, bóng AMBU và xe cấp cứu.</li><li>Phân công người ép tim, đường thở, monitor/sốc điện và thuốc.</li></ul></div>
+            <div class="arrest-item"><strong>2. Ép tim chất lượng cao</strong><ul><li>100–120 lần/phút.</li><li>Độ sâu 5–6 cm, nhả hoàn toàn lồng ngực.</li><li>Giảm tối đa thời gian gián đoạn ép tim.</li><li>Chưa có đường thở nâng cao: 30 ép : 2 nhịp thở.</li></ul></div>
+            <div class="arrest-item"><strong>3. Oxy và thông khí</strong><ul><li>Bóp bóng với oxy nồng độ cao.</li><li>Mỗi nhịp khoảng 1 giây, đủ làm ngực nâng.</li><li>Khi đã có ống nội khí quản/SGA: ép tim liên tục 100–120/phút.</li><li>Thông khí khoảng 10 lần/phút.</li></ul></div>
+            <div class="arrest-item"><strong>4. Phân tích nhịp mỗi 2 phút</strong><ul><li>VF/pVT: sốc điện theo máy, lập tức ép tim lại 2 phút.</li><li>PEA/vô tâm thu: không sốc.</li><li>Tiếp tục CPR 2 phút và dùng adrenaline theo ALS.</li></ul></div>
+            <div class="arrest-item"><strong>5. Adrenalin trong ngừng tim</strong><ul><li>Nhịp không sốc: 1 mg IV/IO càng sớm càng tốt.</li><li>VF/pVT: dùng sau cú sốc thứ 3.</li><li>Lặp 1 mg mỗi 3–5 phút trong khi ALS tiếp tục.</li></ul></div>
+            <div class="arrest-item"><strong>6. Xử trí nguyên nhân phản vệ</strong><ul><li>Tiếp tục kiểm soát đường thở và oxy hóa.</li><li>Bù dịch tinh thể khi nghi giảm thể tích.</li><li>Ngừng dị nguyên nếu còn đang truyền hoặc tiếp xúc.</li><li>Tìm và xử trí các nguyên nhân có thể đảo ngược khác.</li></ul></div>
+            <div class="arrest-item"><strong>7. Thai kỳ</strong><ul><li>Thực hiện CPR/ALS ngay.</li><li>Đẩy tử cung sang trái thủ công.</li><li>Gọi Sản khoa để phối hợp hồi sức mẹ.</li><li>Đánh giá chỉ định can thiệp sản khoa khẩn cấp.</li></ul></div>
+          </div>
+          <div class="arrest-grid hidden" id="arrestGridChild">
+            <div class="arrest-item"><strong>1. Gọi đội hồi sức nhi + máy sốc điện</strong><ul><li>Kích hoạt báo động ngừng tim, gọi đội hồi sức nhi/PLS.</li><li>Lấy monitor/defibrillator nhi, oxy, bóng AMBU cỡ trẻ em và xe cấp cứu.</li><li>Phân công người ép tim, đường thở, monitor/sốc điện và thuốc.</li></ul></div>
+            <div class="arrest-item"><strong>2. Thông khí ban đầu + ép tim chất lượng cao</strong><ul><li>Cho 5 nhịp thở cứu hộ ban đầu trước khi ép tim.</li><li>Ép tim 100–120 lần/phút, nhả hoàn toàn lồng ngực.</li><li>Độ sâu ít nhất 1/3 đường kính trước–sau lồng ngực: khoảng 4 cm ở nhũ nhi, 5 cm ở trẻ lớn.</li><li>1 người cấp cứu chưa được đào tạo PLS: tỷ lệ 30:2. Từ 2 người được đào tạo PLS trở lên: tỷ lệ 15:2.</li></ul></div>
+            <div class="arrest-item"><strong>3. Oxy và thông khí</strong><ul><li>Bóp bóng với oxy nồng độ cao, mỗi nhịp đủ làm ngực nâng.</li><li>Khi đã có đường thở nâng cao: ép tim liên tục 100–120/phút.</li><li>Tần số thông khí và liều/năng lượng sốc điện theo cân nặng, theo phác đồ PLS của cơ sở.</li></ul></div>
+            <div class="arrest-item"><strong>4. Phân tích nhịp mỗi 2 phút</strong><ul><li>VF/pVT: sốc điện theo máy (liều nhi theo cân nặng), lập tức ép tim lại 2 phút.</li><li>PEA/vô tâm thu: không sốc, tiếp tục CPR 2 phút.</li></ul></div>
+            <div class="arrest-item"><strong>5. Adrenalin trong ngừng tim</strong><ul><li>10 mcg/kg (0,01 mg/kg) IV/IO, tối đa 1 mg/lần.</li><li>Lặp lại mỗi 3–5 phút trong khi CPR/PLS tiếp tục.</li><li>Nồng độ pha loãng và cách dùng theo phác đồ PLS của cơ sở.</li></ul></div>
+            <div class="arrest-item"><strong>6. Xử trí nguyên nhân phản vệ</strong><ul><li>Tiếp tục kiểm soát đường thở và oxy hóa.</li><li>Bù dịch tinh thể khi nghi giảm thể tích.</li><li>Ngừng dị nguyên nếu còn đang truyền hoặc tiếp xúc.</li><li>Tìm và xử trí các nguyên nhân có thể đảo ngược khác.</li></ul></div>
+          </div>
+        </div>
+
+        <div class="plan" id="actionPlan"></div>
+
+        <div id="adjunctDetails" class="hidden"></div><div id="adjunctBody" class="hidden"></div>
+      </section>
+
+      <section class="section card refractory-card view hidden" id="khang-tri">
+        <div class="card-head"><div><h2>Liều Adrenalin tĩnh mạch</h2><p>Chỉ định khi phản vệ kháng trị: đã tiêm bắp tối đa mũi mà chưa cải thiện, hoặc có chỉ định tiêm/truyền tĩnh mạch.</p></div><div class="step">2</div></div>
+        <div class="card-body" id="khang-tri-body">
+          <div class="iv-question" id="ivAccessQuestion">
+            <h3>Đã có đường truyền tĩnh mạch chưa?</h3>
+            <p>Chọn tình trạng hiện tại để mở đúng hướng xử trí kháng trị.</p>
+            <div class="seg" id="ivAccessSeg"><button type="button" data-access="yes">ĐÃ CÓ ĐƯỜNG TRUYỀN</button><button type="button" data-access="no">CHƯA CÓ ĐƯỜNG TRUYỀN</button></div>
+            <div class="iv-branch hidden" id="ivYesBranch"><ul><li><strong>Adrenalin Truyền Tĩnh Mạch Liên Tục:</strong> khởi đầu <strong>0,1 mcg/kg/phút</strong>.</li><li><strong>Điều Chỉnh:</strong> mỗi <strong>3–5 phút</strong> theo huyết áp, tưới máu và đáp ứng lâm sàng.</li><li><strong>Tiếp Tục:</strong> <strong>Oxy</strong>, <strong>Monitor</strong> và <strong>Bù Dịch</strong> theo đáp ứng.</li></ul></div>
+            <div class="iv-branch critical hidden" id="ivNoBranch"><div class="iv-indication"><strong>TIÊM TĨNH MẠCH CHẬM 50–100 mcg NGAY</strong><p>Người lớn, khi <b>chưa có đường truyền</b> và có <b>bất kỳ</b> tình huống sau:</p><ul class="iv-when"><li>Mạch <strong>không bắt được</strong> <em>và</em> huyết áp <strong>không đo được</strong>.</li><li>Dấu hiệu <strong>hô hấp hoặc tiêu hóa nặng lên</strong> sau <strong>2–3 mũi tiêm bắp</strong>.</li><li>Có <strong>nguy cơ ngừng tuần hoàn</strong>.</li></ul></div><ul><li><strong>Cách Pha:</strong> <strong>1 ống Adrenalin 1 mg</strong> + <strong>9 mL nước cất</strong> → dung dịch <strong>Adrenalin 1/10.000</strong> (<strong>100 mcg/mL</strong>).</li><li><strong>Người Lớn:</strong> tiêm <strong>0,5–1 mL</strong> dung dịch trên (<strong>50–100 mcg</strong>) <strong>tĩnh mạch chậm trong 1–3 phút</strong>; nhắc lại sau <strong>3 phút</strong> nếu chưa đáp ứng.</li><li><strong>Lưu Ý Liều:</strong> liều adrenalin tĩnh mạch trong phản vệ chỉ bằng <strong>1/10</strong> liều adrenalin tĩnh mạch của cấp cứu ngừng tuần hoàn – <strong>không dùng 1 mg</strong>.</li><li><strong>Bắt Buộc Theo Dõi:</strong> monitor liên tục ECG, <strong>SpO₂</strong> và huyết áp; nguy cơ tăng huyết áp kịch phát, loạn nhịp và thiếu máu cơ tim khi tiêm quá nhanh.</li><li><strong>Trẻ Em:</strong> <strong>không áp dụng</strong> tiêm tĩnh mạch chậm này – tiếp tục <strong>tiêm bắp</strong> và khẩn trương lấy đường truyền/đường tủy xương (IO).</li><li><strong>Ngay Sau Đó:</strong> thiết lập <strong>đường truyền tĩnh mạch cỡ lớn</strong> (cân nhắc <strong>IO</strong> nếu thất bại), ưu tiên thêm đường truyền thứ hai để bù dịch nhanh và chuyển sang <strong>truyền adrenalin liên tục</strong>.</li></ul></div>
+          </div>
+          <div class="calc hidden" id="infusionCalc">
+            <div class="field"><label for="infusionWeight">Cân nặng dùng để tính truyền (kg)</label><input id="infusionWeight" type="number" inputmode="decimal" min="0.5" max="300" step="0.1" placeholder="Nhập cân nặng"></div>
+            <div class="quick-label">Số ống adrenalin 1 mg/mL</div><div class="quick-options five" id="ampouleOptions"><button type="button" data-value="1" class="active">1 ống</button><button type="button" data-value="2">2 ống</button><button type="button" data-value="3">3 ống</button><button type="button" data-value="4">4 ống</button><button type="button" data-value="5">5 ống</button></div>
+            <div class="quick-options four" id="volumeOptions" aria-label="Thể tích cuối"><button type="button" data-value="100">100 mL</button><button type="button" data-value="250" class="active">250 mL</button><button type="button" data-value="500">500 mL</button><button type="button" data-value="1000">1.000 mL</button></div>
+            <div class="mix-guide" id="mixGuide"><strong>Cách pha với túi NaCl 0,9% 250 mL</strong>Thêm toàn bộ 1 ống adrenalin 1 mg/mL vào túi, trộn nhẹ và dán nhãn nồng độ 4 mcg/mL.</div>
+            <div class="fixed-dose"><strong>Liều khởi đầu cố định: 0,1 mcg/kg/phút.</strong> Điều chỉnh mỗi 3–5 phút theo đáp ứng.</div>
+            <div class="calc-output hidden" id="infusionOutput"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section card view hidden" id="dac-biet">
+        <div class="card-head"><div><h2>Các trường hợp đặc biệt</h2></div><div class="step">i</div></div>
+        <div class="card-body special-article" id="dac-biet-body">
+          <div class="special-case" id="special-beta">
+            <h3>Người đang dùng thuốc chẹn beta</h3>
+            <ul>
+              <li><strong>ABC</strong> và xử trí phản vệ nền không thay đổi; theo dõi sát huyết áp và hội chẩn hồi sức sớm.</li>
+              <li>Nếu thuốc cường beta-2 đáp ứng kém: có thể thêm <strong>Ipratropium 0,5 mg</strong> khí dung hoặc <strong>2 nhát xịt</strong>.</li>
+              <li>Nếu tụt huyết áp và nhịp chậm không đáp ứng với <strong>Adrenalin</strong>: <strong>Glucagon</strong> người lớn <strong>1–5 mg</strong> tĩnh mạch trong <strong>5 phút</strong>.</li>
+              <li><strong>Trẻ Em:</strong> <strong>Glucagon 20–30 mcg/kg</strong>, tối đa <strong>1 mg</strong>.</li>
+              <li><strong>Sau Liều Đầu:</strong> có thể truyền <strong>Glucagon 5–15 mcg/phút</strong> theo đáp ứng.</li>
+              <li>Bảo đảm đường thở vì glucagon có thể gây nôn.</li>
+            </ul>
+          </div>
+
+          <div class="special-case" id="special-periop">
+            <h3>Trong gây mê hoặc gây tê phẫu thuật</h3>
+            <ul>
+              <li>Dấu hiệu da có thể vắng hoặc khó nhận biết.</li>
+              <li>Theo dõi tụt huyết áp, giảm SpO₂, mạch nhanh, thay đổi monitor và ran rít mới xuất hiện.</li>
+              <li>Có thể lấy tryptase tại thời điểm chẩn đoán và tryptase nền khi phù hợp.</li>
+              <li>Xử trí trước tiên theo đúng phác đồ phản vệ theo phân độ ở trên (adrenalin tiêm bắp, oxy, dịch truyền, theo dõi sát) – không trì hoãn chỉ vì đang cân nhắc thêm nguyên nhân khác.</li>
+              <li>Nếu có dùng thuốc tê: nghĩ thêm đến <strong>độc tính toàn thân của thuốc tê (LAST)</strong> khi biểu hiện phù hợp – dấu hiệu thần kinh (tê quanh miệng, ù tai, kích thích, co giật) thường đi trước dấu hiệu tim mạch. Ngừng ngay thuốc tê nếu còn đang dùng và chuẩn bị sẵn bộ <strong>Nhũ Dịch Lipid 20%</strong> phòng khi cần, kể cả khi chưa phân biệt được ngay với phản vệ.</li>
+              <li>Nếu diễn tiến đến <strong>ngừng tuần hoàn</strong> và nghĩ đến LAST: vẫn CPR/ALS như bình thường nhưng cần hiệu chỉnh – giảm liều bolus adrenalin xuống <strong>≤ 1 mcg/kg</strong> (người lớn ~<strong>50–100 mcg</strong>/lần, không dùng 1 mg như ALS chuẩn), <strong>không dùng vasopressin, chẹn kênh calci, chẹn beta</strong> hay thuốc tê khác; co giật ưu tiên <strong>benzodiazepin</strong>.</li>
+              <li><strong>Nhũ Dịch Lipid 20%</strong> khi cần: người lớn <strong>&gt;70 kg</strong> bolus <strong>100 mL</strong>/2–3 phút rồi truyền <strong>200–250 mL/15–20 phút</strong>; <strong>&lt;70 kg</strong> hoặc trẻ em bolus <strong>1,5 mL/kg</strong>/2–3 phút rồi truyền <strong>0,25 mL/kg/phút</strong>; có thể lặp bolus và tăng tốc độ truyền nếu còn mất ổn định, tổng liều không vượt ~12 mL/kg; duy trì thêm ít nhất 10 phút sau ổn định và theo dõi kéo dài vì có thể tái phát muộn.</li>
+              <li>Nguồn: <a href="https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity" target="_blank" rel="noopener">ASRA · Checklist for Treatment of LAST (2020)</a>. Luôn đối chiếu protocol của cơ sở.</li>
+            </ul>
+          </div>
+
+          <div class="special-case" id="special-contrast">
+            <h3>Liên quan thuốc cản quang</h3>
+            <ul>
+              <li>Khi đã có biểu hiện phản vệ: xử trí cấp cứu theo mức độ như phác đồ chung.</li>
+              <li>Ngừng thuốc cản quang nếu còn đang sử dụng.</li>
+              <li>Theo dõi sát hô hấp, tuần hoàn và đáp ứng sau adrenalin.</li>
+              <li>Khi cần sử dụng lại thuốc cản quang về sau: ưu tiên đánh giá nguy cơ và lựa chọn thuốc cản quang áp lực thẩm thấu thấp, không ion hóa theo quy trình cơ sở.</li>
+            </ul>
+          </div>
+
+          <div class="special-case" id="special-pregnant">
+            <h3>Mang thai</h3>
+            <ul>
+              <li><strong>Không Trì Hoãn Adrenalin</strong> khi đã có chỉ định.</li>
+              <li><strong>Ưu Tiên Tư Thế Nghiêng Trái</strong> hoặc giảm chèn ép chủ–chậu.</li>
+              <li>Phối hợp Sản khoa sớm.</li>
+              <li>Nếu ngừng tim: thực hiện CPR/ALS đồng thời đẩy tử cung sang trái thủ công và kích hoạt đội Sản khoa.</li>
+            </ul>
+          </div>
+
+          <div class="special-case" id="special-exercise">
+            <h3>Phản vệ do gắng sức và phản vệ vô căn</h3>
+            <ul>
+              <li>Phản vệ do gắng sức: ngừng vận động ngay từ triệu chứng đầu tiên.</li>
+              <li>Xử trí đợt cấp theo mức độ phản vệ.</li>
+              <li>Sau ổn định: đánh giá chuyên khoa Dị ứng–Miễn dịch để tìm yếu tố khởi phát.</li>
+              <li>Phản vệ vô căn chỉ được đặt ra khi có biểu hiện phản vệ nhưng chưa xác định được nguyên nhân.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section card view hidden" id="sau-on-dinh">
+        <div class="card-head"><div><h2>Theo dõi sau xử trí</h2><p>Không kết thúc ca chỉ vì triệu chứng đã hết.</p></div><div class="step">3</div></div>
+        <div class="card-body">
+          <div class="post-grid">
+            <div class="post-item"><span class="post-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="var(--green)"></circle><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div class="post-item-body"><h3>Theo dõi tối thiểu 24 giờ</h3><p>Giai đoạn cấp: mạch, HA, nhịp thở, SpO₂, tri giác mỗi 3–5 phút. Khi ổn định: mỗi 1–2 giờ, đề phòng phản vệ pha hai.</p></div></div>
+            <div class="post-item"><span class="post-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="var(--green)"></circle><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div class="post-item-body"><h3>Ghi nhận đầy đủ</h3><p>Thời điểm khởi phát, dị nguyên nghi ngờ, dấu hiệu từng cơ quan, sinh hiệu, thời gian/liều/đường dùng adrenalin và đáp ứng.</p></div></div>
+            <div class="post-item"><span class="post-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="var(--green)"></circle><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div class="post-item-body"><h3>Cấp thẻ dị ứng</h3><p>Ghi dị nguyên hoặc thuốc nghi ngờ/chắc chắn, biểu hiện lâm sàng và dặn người bệnh luôn cung cấp thông tin này khi khám chữa bệnh.</p></div></div>
+            <div class="post-item"><span class="post-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="var(--green)"></circle><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><div class="post-item-body"><h3>Báo cáo và chuyển chuyên khoa</h3><p>Báo cáo phản ứng có hại của thuốc theo quy định; hẹn đánh giá Dị ứng–Miễn dịch lâm sàng khi phù hợp.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section card limit-caution" id="gioi-han">
+        <div class="card-body"><div class="modal-caution" style="margin:0"><span class="ic">!</span><span><b>Giới hạn:</b> App giả định người dùng đã nghĩ đến phản vệ và chỉ hỗ trợ phân độ, tính liều, theo dõi đáp ứng và gợi ý bước xử trí tiếp theo. Công cụ không thay thế đánh giá lâm sàng, đào tạo hồi sức, y lệnh hay phác đồ của cơ sở. Liều trẻ em hiển thị theo các bậc cân nặng "khoảng"; cần đối chiếu phác đồ cơ sở khi cân nặng nằm sát ranh giới.</span></div></div>
+      </section>
+      <section class="section card view hidden" id="tham-khao">
+        <div class="card-head"><div><h2>Nguồn tham khảo</h2></div><div class="step">i</div></div>
+        <div class="card-body source" id="tham-khao-body">
+          <ul>
+            <li><a href="https://thuvienphapluat.vn/van-ban/The-thao-Y-te/Thong-tu-51-2017-TT-BYT-huong-dan-phong-chan-doan-va-xu-tri-phan-ve-320095.aspx" target="_blank" rel="noopener">Thông tư 51/2017/TT-BYT</a>: nguồn chính cho chẩn đoán, phân độ, liều adrenalin, truyền dịch và theo dõi tại Việt Nam.</li>
+            <li><a href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/special-circumstances-guidelines" target="_blank" rel="noopener">Resuscitation Council UK 2025</a>: đối chiếu nguyên tắc nhận diện sớm, adrenalin tiêm bắp (IM) ngay, lặp lại khi chưa cải thiện và truyền dịch tinh thể.</li>
+            <li><a href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines" target="_blank" rel="noopener">Resuscitation Council UK 2025 · Adult BLS</a>: tần số, độ sâu ép tim và thông khí cơ bản.</li>
+            <li><a href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines" target="_blank" rel="noopener">Resuscitation Council UK 2025 · Adult ALS</a>: nhịp sốc/không sốc và adrenaline trong ngừng tim người lớn.</li>
+            <li><a href="https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity" target="_blank" rel="noopener">ASRA · Checklist for Treatment of Local Anesthetic Systemic Toxicity (2020)</a>: ALS hiệu chỉnh và nhũ dịch lipid trong ngộ độc thuốc tê.</li>
+            <li><a href="https://www.allergy.org.au/hp/anaphylaxis/acute-management-in-pregnancy-guidelines" target="_blank" rel="noopener">ASCIA · Acute Management of Anaphylaxis in Pregnancy</a>: xử trí phản vệ trong thai kỳ và tư thế nghiêng trái.</li>
+            <li><a href="https://www.worldallergyorganizationjournal.org/article/S1939-4551%2820%2930375-6/fulltext" target="_blank" rel="noopener">World Allergy Organization Anaphylaxis Guidance 2020</a>: adrenalin tiêm bắp (IM) là điều trị hàng đầu.</li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="footer-note">
+  </div>
+
+
+  <button id="resetFab" type="button" title="Làm lại từ đầu" aria-label="Làm lại từ đầu">↺</button>
+  <button class="floating open-chart" type="button">XEM BẢNG PHÂN ĐỘ</button>
+
+  <div class="floating-timer hidden" id="floatingTimer" aria-live="polite">
+    <div class="floating-timer-top"><span class="floating-timer-label" id="floatingDoseLabel">MŨI TIÊM BẮP 1</span><div class="timer-controls"><button class="timer-control" id="pauseTimer" type="button" aria-label="Tạm dừng" title="Tạm dừng">Ⅱ</button><button class="timer-control" id="endTimer" type="button" aria-label="Ẩn bộ đếm nổi" title="Ẩn bộ đếm nổi (bộ đếm ở thẻ mũi tiêm vẫn chạy)">×</button></div></div>
+    <div class="floating-clock mono" id="clock">03:00</div>
+    <button class="timer-assess" id="assessNow" type="button">ĐÁNH GIÁ LẠI</button>
+  </div>
+
+
+  <div class="modal hidden" id="chartModal" role="dialog" aria-modal="true" aria-labelledby="chartModalTitle">
+    <section class="modal-panel card">
+      <div class="card-head"><div><h2 id="chartModalTitle">Bảng phân độ phản vệ</h2><p>Sơ đồ chẩn đoán và xử trí phản vệ.</p></div><button class="modal-close" id="closeChartModal" type="button" aria-label="Đóng">×</button></div>
+      <div class="card-body"><div class="assessment-figure" style="margin:0"><img id="chartModalImage" alt="Sơ đồ chẩn đoán và xử trí phản vệ"><div class="assessment-figure-actions"><button class="chart-download" id="downloadAssessmentImageModal" type="button">TẢI ẢNH</button></div></div></div>
+    </section>
+  </div>
+
+  <div class="modal hidden" id="responseModal" role="dialog" aria-modal="true" aria-labelledby="responseTitle">
+    <section class="modal-panel response-modal-panel card">
+      <div class="card-head"><div><h2 id="responseTitle">Đánh giá đáp ứng</h2><p id="responseSubtitle">Chọn tình trạng sau mũi adrenalin gần nhất.</p></div><button class="modal-close" id="closeResponse" type="button" aria-label="Đóng">×</button></div>
+      <div class="card-body">
+        <div class="assess-choice" id="assessChoice">
+          <p class="resp-intro">Chọn cách đánh giá đáp ứng.</p>
+          <div class="assess-choice-grid">
+            <button class="assess-choice-btn" id="chooseQuick" type="button"><span class="t">ĐÁNH GIÁ NHANH</span><span class="d">Chọn nhanh cải thiện / chưa cải thiện / nặng hơn / ngừng tim.</span></button>
+            <button class="assess-choice-btn outline" id="chooseDetailed" type="button"><span class="t">ĐÁNH GIÁ CHI TIẾT</span><span class="d">Tick lại từng triệu chứng để app đánh giá lại.</span></button>
+          </div>
+        </div>
+        <div class="assess-detail hidden" id="assessDetail">
+          <button class="btn btn-outline btn-sm" id="backToChoice" type="button" style="margin-bottom:12px">‹ QUAY LẠI</button>
+          <p class="resp-intro">Bỏ tick biểu hiện đã hết; tick thêm nếu xuất hiện biểu hiện mới. Nhãn <b>BAN ĐẦU</b> đánh dấu biểu hiện đã ghi nhận từ trước.</p>
+          <div class="sym-recheck" id="recheckList"></div>
+          <div class="recheck-bp"><div class="field"><label for="sbpRecheck">Huyết áp tâm thu hiện tại (mmHg)</label><input id="sbpRecheck" type="number" inputmode="numeric" min="0" max="300" placeholder="Bỏ trống nếu chưa đo được"></div><div class="field"><label for="baselineSbpEcho">Huyết áp tâm thu nền (mmHg)</label><input id="baselineSbpEcho" type="number" inputmode="numeric" min="30" max="300" placeholder="Nếu biết"></div></div>
+          <div class="recheck-actions"><button class="btn btn-primary" id="submitRecheck" type="button" style="width:100%">XÁC NHẬN ĐÁNH GIÁ LẠI</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="modal hidden" id="quickAssessModal" role="dialog" aria-modal="true" aria-labelledby="quickAssessTitle">
+    <section class="modal-panel confirm-modal-panel card">
+      <div class="card-head"><div><h2 id="quickAssessTitle">Đánh giá nhanh</h2><p>Chọn nhanh tình trạng hiện tại.</p></div><button class="modal-close" id="closeQuickAssess" type="button" aria-label="Đóng">×</button></div>
+      <div class="card-body">
+        <div class="quick-assess-grid" id="quickAssessGrid"><button class="btn btn-green" id="quickBetterBtn" type="button">CẢI THIỆN</button><button class="btn btn-outline" type="button" data-response="same">CHƯA CẢI THIỆN</button><button class="btn btn-primary" style="background:var(--red2)" type="button" data-response="worse">NẶNG HƠN</button><button class="btn btn-primary" style="background:var(--red)" type="button" data-response="arrest">NGỪNG TIM</button></div>
+        <div class="quick-better-confirm hidden" id="quickBetterConfirm">
+          <p class="resp-intro">Xác nhận cả 3 tiêu chí trước khi ghi nhận cải thiện:</p>
+          <div class="check"><input id="qbcAirway" type="checkbox"><label for="qbcAirway"><strong>Đường thở (A) ổn</strong><span>Hết thở rít, phù thanh quản.</span></label></div>
+          <div class="check"><input id="qbcBreathing" type="checkbox"><label for="qbcBreathing"><strong>Hô hấp (B) ổn</strong><span>Hết khó thở, khò khè; SpO₂ bình thường.</span></label></div>
+          <div class="check"><input id="qbcCirc" type="checkbox"><label for="qbcCirc"><strong>Tuần hoàn (C) ổn</strong><span>Huyết áp đạt mục tiêu, mạch và tri giác bình thường.</span></label></div>
+          <div class="recheck-actions"><button class="btn btn-green" id="qbcConfirmBtn" type="button" style="width:100%" disabled="">XÁC NHẬN CẢI THIỆN</button><button class="btn btn-outline" id="qbcBackBtn" type="button" style="width:100%">‹ QUAY LẠI</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="modal hidden" id="recheckConfirmModal" role="dialog" aria-modal="true" aria-labelledby="recheckConfirmTitle">
+    <section class="modal-panel confirm-modal-panel card">
+      <div class="card-head"><div><h2 id="recheckConfirmTitle">Xác nhận đánh giá lại</h2><p>Kiểm tra thay đổi trước khi ghi nhận.</p></div><button class="modal-close" id="closeRecheckConfirm" type="button" aria-label="Đóng">×</button></div>
+      <div class="card-body" id="recheckConfirmBody"></div>
+      <div class="card-body" style="padding-top:0"><div class="recheck-actions"><button class="btn btn-primary" id="confirmRecheckBtn" type="button" style="width:100%">XÁC NHẬN</button><button class="btn btn-outline" id="backRecheckBtn" type="button" style="width:100%">QUAY LẠI CHỈNH SỬA</button></div></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="hidden" aria-hidden="true" style="display:none"><img id="assessmentChart" alt="Sơ đồ chẩn đoán và xử trí phản vệ" loading="lazy" decoding="async" src="./phanve-98ebde9b2125.jpeg"></div>
+
+  <script>
+  (()=>{
+    'use strict';
+    const $=id=>document.getElementById(id);
+    let patientType='adult', lastResult=null, injections=[], treatmentEvents=[], timerId=null, deadlineAt=null, timerPaused=false, pausedRemaining=180, selectedAmpoules=1, selectedVolume=250, ivAccess=null, curRaw=null, curP=null, curS=null, curA=null, recheckState={}, recheckBaseline={}, pendingRecheck=null;
+    const MAX_IM_DOSES=3;
+
+    const checked=id=>$(id).checked;
+    const num=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:null};
+    const fmt=(n,d=1)=>Number(n).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+    const quickFractions={'0,2':'≈ 1/5 ống Adrenalin 1 mg/1 mL','0,25':'≈ 1/4 ống Adrenalin 1 mg/1 mL','0,3':'≈ 1/3 ống Adrenalin 1 mg/1 mL','0,5':'≈ 1/2 ống Adrenalin 1 mg/1 mL','1':'≈ 1 ống Adrenalin 1 mg/1 mL','0,5–1':'≈ 1/2–1 ống Adrenalin 1 mg/1 mL'};
+
+    function openAssessment(e){if(e&&e.preventDefault)e.preventDefault();$('danh-gia').classList.remove('hidden');document.body.classList.add('modal-open');setTimeout(()=>$('weight').focus(),60)}
+    function closeAssessment(){$('danh-gia').classList.add('hidden');document.body.classList.remove('modal-open')}
+    function openChartModal(e){if(e&&e.preventDefault)e.preventDefault();$('chartModalImage').src=$('assessmentChart').src;$('chartModal').classList.remove('hidden');document.body.classList.add('modal-open')}
+    function closeChartModal(){$('chartModal').classList.add('hidden');if($('danh-gia').classList.contains('hidden')&&$('responseModal').classList.contains('hidden'))document.body.classList.remove('modal-open')}
+    function openResponseModal(){
+      if(!injections.length)return;
+      $('responseTitle').textContent='Đánh giá sau mũi tiêm bắp (IM) '+injections.length;
+      $('responseSubtitle').textContent='Kiểm lại từng biểu hiện đã ghi nhận để app đánh giá lại.';
+      const base=(lastResult&&lastResult.raw)||{};
+      recheckBaseline=Object.assign({},base,curRaw||{});
+      recheckState=Object.assign({},recheckBaseline);
+      renderRecheckList();
+      const p=curP||(lastResult&&lastResult.p)||{};
+      $('sbpRecheck').value=(p.sbp===null||p.sbp===undefined)?'':p.sbp;
+      $('baselineSbpEcho').value=(p.baseline===null||p.baseline===undefined)?'':p.baseline;
+      $('assessChoice').classList.remove('hidden');$('assessDetail').classList.add('hidden');
+      $('responseModal').classList.remove('hidden');document.body.classList.add('modal-open');
+    }
+    function showAssessDetail(){$('assessChoice').classList.add('hidden');$('assessDetail').classList.remove('hidden');renderRecheckList()}
+    function showAssessChoice(){$('assessDetail').classList.add('hidden');$('assessChoice').classList.remove('hidden')}
+
+    /* Danh sách kiểm đủ 9 triệu chứng theo nhóm cơ quan, giống form nhập ban đầu.
+       Triệu chứng đã có lúc mở popup được gắn nhãn BAN ĐẦU; bỏ tick thì gạch
+       ngang (đã hết); tick thêm triệu chứng mới chưa có trước đó thì tô cam. */
+    function renderRecheckList(){
+      let html='';
+      SYM_DEFS.forEach(g=>{
+        html+='<div class="sym-group-title">'+g.g+'</div>';
+        g.items.forEach(it=>{
+          const id=it[0],label=it[1],severe=it[2],gradeLabel=it[3];
+          const was=!!recheckBaseline[id],isChecked=!!recheckState[id];
+          const cls=['sym-row'];
+          if(severe)cls.push('severe');
+          if(was)cls.push('was');
+          if(was&&!isChecked)cls.push('gone');
+          if(!was&&isChecked)cls.push('newsym');
+          html+='<div class="'+cls.join(' ')+'"><input type="checkbox" id="rc_'+id+'" data-sym="'+id+'"'+(isChecked?' checked':'')+'><label for="rc_'+id+'">'+label+' <span class="sym-tag '+GRADE_TIER[gradeLabel]+'">ĐỘ '+gradeLabel+'</span>'+(was?' <span class="tag">BAN ĐẦU</span>':'')+'</label></div>';
+        });
+      });
+      $('recheckList').innerHTML=html;
+      document.querySelectorAll('#recheckList [data-sym]').forEach(cb=>cb.addEventListener('change',()=>{
+        const id=cb.getAttribute('data-sym');recheckState[id]=cb.checked;renderRecheckList();
+      }));
+    }
+
+    /* So sánh theo từng vùng lâm sàng A/B/C (hô hấp, tuần hoàn, thần kinh) thay vì
+       đếm tổng số triệu chứng, để da/tiêu hoá đỡ không "nâng" trạng thái lên
+       cải thiện một phần khi vấn đề A/B/C chưa hề thay đổi.
+       resp/circ/neuro: 0 = không có, 1 = mức nhẹ, 2 = mức đe doạ tính mạng. */
+    function domainSeverity(s,bpLow){
+      return {
+        resp:(s.airway||s.breathing)?2:(s.resp?1:0),
+        circ:(s.shock||bpLow)?2:(s.circ?1:0),
+        neuro:s.neuro?2:0
+      };
+    }
+
+    /* Phân độ lại từ recheckState rồi suy ra mức đáp ứng.
+       worse   : tăng độ HOẶC một vùng A/B/C nặng lên
+       better  : không còn dấu hiệu đe doạ A/B/C, độ ≤ I và huyết áp không thấp
+       partial : có ít nhất một vùng A/B/C thực sự cải thiện (hoặc huyết áp tâm thu
+                 tăng lên dù vẫn còn thấp) nhưng chưa đạt mức cải thiện hoàn toàn.
+                 Da/tiêu hoá đỡ đơn thuần KHÔNG được tính là cải thiện một phần.
+       same    : không đổi */
+    function computeRecheckDiff(){
+      const base=lastResult.raw||{},prevRaw=curRaw||base;
+      const raw=Object.assign({},recheckState);raw.arrest=false;
+      const sbpNew=num('sbpRecheck'),baseNew=num('baselineSbpEcho'),prevP=curP||lastResult.p;
+      const p=Object.assign({},prevP,{sbp:sbpNew,baseline:baseNew!==null?baseNew:prevP.baseline});
+      const sNew=symptomFromRaw(raw),aNew=deriveAssessment(p,sNew);
+      const prevS=curS||lastResult.s,prevA=curA||lastResult.a;
+      const domPrev=domainSeverity(prevS,prevA.bp.low),domNew=domainSeverity(sNew,aNew.bp.low);
+      const domKeys=['resp','circ','neuro'];
+      const worseByDomain=domKeys.some(k=>domNew[k]>domPrev[k]);
+      const improvedDomains=domKeys.filter(k=>domNew[k]<domPrev[k]);
+      const bpImproved=(prevP.sbp!==null&&prevP.sbp!==undefined)&&(sbpNew!==null)&&sbpNew>prevP.sbp;
+      let status;
+      if(aNew.grade>prevA.grade||worseByDomain)status='worse';
+      else if(domNew.resp===0&&domNew.circ===0&&domNew.neuro===0&&aNew.grade<=1)status='better';
+      else if(improvedDomains.length||bpImproved)status='partial';
+      else status='same';
+      /* HA tăng so với lần đo trước nhưng chưa cải thiện ở vùng A/B/C nào khác và vẫn còn thấp:
+         cảnh báo huyết động chưa ổn định thay vì để "cải thiện một phần" trông như đã ổn. */
+      const bpOnlyImprovement=status==='partial'&&bpImproved&&!improvedDomains.length&&aNew.bp.low;
+      const resolved=[],appeared=[],stillPresent=[];
+      SYM_DEFS.forEach(g=>g.items.forEach(it=>{
+        const id=it[0];
+        if(prevRaw[id]&&!raw[id])resolved.push(it[1].toLowerCase());
+        else if(!prevRaw[id]&&raw[id])appeared.push(it[1].toLowerCase());
+        else if(prevRaw[id]&&raw[id])stillPresent.push(it[1].toLowerCase());
+      }));
+      const gradeNames={0:'không còn đủ tiêu chuẩn phân độ',1:'phản vệ độ I',2:'phản vệ độ II',3:'phản vệ độ III',4:'phản vệ độ IV'};
+      return {raw,p,sNew,aNew,status,resolved,appeared,stillPresent,gradeName:gradeNames[aNew.grade],bpLow:aNew.bp.low,bpOnlyImprovement};
+    }
+
+    function openRecheckConfirm(){
+      if(!lastResult){toast('Chưa có kết quả phân độ.');return}
+      pendingRecheck=computeRecheckDiff();
+      renderRecheckConfirm(pendingRecheck);
+      $('recheckConfirmModal').classList.remove('hidden');
+    }
+
+    function renderRecheckConfirm(d){
+      const meta={
+        worse:{title:'TRIỆU CHỨNG NẶNG HƠN',cls:'worse',lead:'Xuất hiện thêm: '+(d.appeared.join(', ')||'dấu hiệu nặng mới')+'.'},
+        same:{title:'CHƯA CẢI THIỆN',cls:'same',lead:'Vẫn còn: '+(d.stillPresent.join(', ')||'các biểu hiện trước đó')+'.'},
+        partial:{title:'CẢI THIỆN MỘT PHẦN',cls:'partial',lead:(d.resolved.length?'Đã mất: '+d.resolved.join(', ')+'. ':'')+(d.stillPresent.length?'Vẫn còn: '+d.stillPresent.join(', ')+'.':'')},
+        better:{title:'CẢI THIỆN',cls:'better',lead:'Đã mất: '+(d.resolved.join(', ')||'các biểu hiện trước đó')+'.'}
+      };
+      const m=meta[d.status];
+      let html='<div class="confirm-status '+m.cls+'">'+m.title+'</div><p>'+m.lead+'</p>';
+      if(d.bpLow)html+='<p class="confirm-grade">Huyết áp đang thấp.</p>';
+      if(d.bpOnlyImprovement)html+='<div class="special-caution tier-warn" style="margin-top:10px"><strong>HUYẾT ĐỘNG CHƯA ỔN ĐỊNH</strong><ul><li>Huyết áp tâm thu tăng so với lần đo trước nhưng vẫn còn thấp và chưa có vùng A/B/C nào khác cải thiện – tiếp tục bù dịch, theo dõi sát, không xem là đã ổn định.</li></ul></div>';
+      $('recheckConfirmBody').innerHTML=html;
+    }
+
+    function closeRecheckConfirm(){$('recheckConfirmModal').classList.add('hidden')}
+
+    function finalizeRecheck(){
+      if(!pendingRecheck)return;
+      const d=pendingRecheck;
+      curRaw=d.raw;curP=d.p;curS=d.sNew;curA=d.aNew;
+      closeRecheckConfirm();
+      recordResponse(d.status,{gradeName:d.gradeName,grade:d.aNew.grade,resolved:d.resolved,appeared:d.appeared,bpLow:d.bpLow});
+      pendingRecheck=null;
+    }
+    function closeResponseModal(){$('responseModal').classList.add('hidden');$('quickAssessModal').classList.add('hidden');resetQuickAssessView();if($('danh-gia').classList.contains('hidden'))document.body.classList.remove('modal-open')}
+    function openQuickAssess(){$('responseModal').classList.add('hidden');resetQuickAssessView();$('quickAssessModal').classList.remove('hidden');document.body.classList.add('modal-open')}
+    function closeQuickAssessModal(){$('quickAssessModal').classList.add('hidden');if($('danh-gia').classList.contains('hidden')&&$('responseModal').classList.contains('hidden'))document.body.classList.remove('modal-open')}
+    function resetQuickAssessView(){$('quickAssessGrid').classList.remove('hidden');$('quickBetterConfirm').classList.add('hidden');['qbcAirway','qbcBreathing','qbcCirc'].forEach(id=>$(id).checked=false);updateQbcConfirmState()}
+    function updateQbcConfirmState(){$('qbcConfirmBtn').disabled=!($('qbcAirway').checked&&$('qbcBreathing').checked&&$('qbcCirc').checked)}
+    function showQuickBetterConfirm(){$('quickAssessGrid').classList.add('hidden');$('quickBetterConfirm').classList.remove('hidden')}
+    function showQuickAssessGrid(){$('quickBetterConfirm').classList.add('hidden');$('quickAssessGrid').classList.remove('hidden')}
+
+    function setPatient(type){
+      patientType=type;
+      document.querySelectorAll('#patientSeg button').forEach(b=>b.classList.toggle('active',b.dataset.type===type));
+      $('weightHint').textContent=type==='child'?'Bắt buộc để chọn đúng bậc liều adrenalin trẻ em.':'Không bắt buộc để tính liều tiêm bắp (IM) người lớn; cần nếu tính truyền.';
+    }
+
+    function patientData(){return {type:patientType,weight:num('weight'),sbp:num('sbp'),baseline:num('baselineSbp'),pregnant:checked('pregnant'),beta:checked('betaBlocker'),periop:checked('periop'),contrast:checked('contrast')}}
+
+    /* Danh mục biểu hiện dùng chung cho biểu mẫu phân độ và bảng đánh giá lại */
+    const SYM_DEFS=[
+      {g:'Da và niêm mạc',items:[['skin','Mày đay, ngứa, đỏ da hoặc phù mạch',0,'I']]},
+      {g:'Hô hấp và đường thở',items:[['respMild','Khó thở nhanh nông hoặc tức ngực',0,'II'],['hoarse','Khàn tiếng hoặc chảy nước mũi',0,'II'],['airwaySevere','Thở rít thanh quản hoặc phù thanh quản',1,'III'],['breathingSevere','Khò khè, tím tái hoặc rối loạn nhịp thở',1,'III']]},
+      {g:'Tiêu hóa',items:[['gi','Đau bụng, nôn hoặc tiêu chảy',0,'II']]},
+      {g:'Tuần hoàn và thần kinh',items:[['circMild','Nhịp tim nhanh hoặc loạn nhịp',0,'II'],['circulationSevere','Tụt huyết áp, sốc hoặc mạch nhanh nhỏ',1,'III'],['neuroSevere','Vật vã, hôn mê, co giật hoặc rối loạn cơ tròn',1,'III']]}
+    ];
+    const GRADE_TIER={I:'g1',II:'g2',III:'g3',IV:'g4'};
+    const SYM_IDS=['skin','respMild','hoarse','gi','circMild','airwaySevere','breathingSevere','circulationSevere','neuroSevere','arrest'];
+    const SEVERE_KEYS=['airway','breathing','shock','neuro'];
+    const SYM_FLAGS=['skin','resp','gi','circ','airway','breathing','shock','neuro'];
+
+    function rawFromDom(){const r={};SYM_IDS.forEach(id=>r[id]=checked(id));return r}
+    function symptomFromRaw(r){
+      const d={skin:!!r.skin,resp:!!(r.respMild||r.hoarse),gi:!!r.gi,circ:!!r.circMild,airway:!!r.airwaySevere,breathing:!!r.breathingSevere,shock:!!r.circulationSevere,neuro:!!r.neuroSevere,arrest:!!r.arrest};
+      d.respAny=d.resp||d.airway||d.breathing; d.circAny=d.circ||d.shock||d.neuro;
+      d.systemCount=[d.skin,d.respAny,d.gi,d.circAny].filter(Boolean).length;
+      return d;
+    }
+    function symptomData(){return symptomFromRaw(rawFromDom())}
+    function countFlags(x){return SYM_FLAGS.filter(k=>x[k]).length}
+
+    function bpFlags(p){
+      const lowAbsolute=p.sbp!==null&&(p.type==='adult'?p.sbp<90:p.sbp<70);
+      const drop30=p.sbp!==null&&p.baseline!==null&&p.sbp<=p.baseline*0.7;
+      return {lowAbsolute,drop30,low:lowAbsolute||drop30};
+    }
+
+    function deriveAssessment(p,s){
+      const bp=bpFlags(p); if(bp.low)s.shock=true,s.circAny=true,s.systemCount=[s.skin,s.respAny,s.gi,true].filter(Boolean).length;
+      let grade=0,reason='Các biểu hiện đã chọn chưa đủ để xếp một trong bốn mức độ. Cần đánh giá lại toàn bộ ABCDE và diễn tiến.';
+      if(s.arrest){grade=4;reason='Có ngừng hô hấp hoặc ngừng tuần hoàn.'}
+      else if(s.airway||s.breathing||s.shock||s.neuro){grade=3;reason='Có biểu hiện đe dọa đường thở, hô hấp, tuần hoàn hoặc ý thức.'}
+      else if(s.systemCount>=2){grade=2;reason='Có biểu hiện ở từ hai hệ cơ quan.'}
+      else if(s.skin&&s.systemCount===1){grade=1;reason='Chỉ ghi nhận biểu hiện da, tổ chức dưới da hoặc niêm mạc.'}
+      const highRisk=grade>=2;
+      return {grade,reason,bp,highRisk};
+    }
+
+    function imDose(type,weight){
+      if(type==='adult') return {mg:'0,5–1',ml:'0,5–1',note:'Chọn liều cụ thể trong khoảng theo phác đồ cơ sở và tình trạng người bệnh.'};
+      if(!(weight>0)) return null;
+      if(weight<10)return {mg:'0,2',ml:'0,2',note:'Bậc liều cho trẻ sơ sinh hoặc trẻ dưới 10 kg.'};
+      if(weight<20)return {mg:'0,25',ml:'0,25',note:'Bậc liều cho trẻ ~ 10 kg.'};
+      if(weight<=30)return {mg:'0,3',ml:'0,3',note:'Bậc liều cho trẻ ~ 20 kg.'};
+      return {mg:'0,5',ml:'0,5',note:'Bậc liều cho trẻ trên 30 kg.'};
+    }
+
+    function showError(text){$('formError').textContent=text;$('formError').classList.add('show')}
+    function clearError(){$('formError').classList.remove('show')}
+
+    function resetTreatmentState(){
+      injections=[];treatmentEvents=[];clearInterval(timerId);timerId=null;deadlineAt=null;timerPaused=false;pausedRemaining=180;
+      $('timerCard').classList.add('hidden');$('timerCard').classList.remove('active');$('floatingTimer').classList.add('hidden');$('nextStep').classList.add('hidden');
+      $('doseLog').innerHTML='';$('doseCount').textContent='0';$('counterTitle').textContent='Chưa ghi nhận mũi tiêm';$('counterText').textContent='Theo dõi mũi đã dùng và đánh giá đáp ứng sau mỗi 3–5 phút.';
+      ivAccess=null;document.querySelectorAll('#ivAccessSeg button').forEach(x=>x.classList.remove('active'));$('ivYesBranch').classList.add('hidden');$('ivNoBranch').classList.add('hidden');$('infusionCalc').classList.add('hidden');$('infusionOutput').classList.add('hidden');
+      $('logDose').disabled=false;$('logDose').textContent='ĐÃ TIÊM BẮP LIỀU ĐẦU · BẮT ĐẦU ĐẾM';$('arrestProtocol').classList.add('hidden');$('verdictCard').classList.remove('hidden');renderCountdown(180);closeResponseModal();$('khang-tri').classList.remove('glow-alert');
+    }
+
+    function buildPlan(){
+      clearError();const rawSnapshot=rawFromDom();const p=patientData(),s=symptomFromRaw(rawSnapshot),hasClinicalSign=Object.entries(s).some(([k,v])=>!['respAny','circAny','systemCount'].includes(k)&&v)||bpFlags(p).low;
+      if(!hasClinicalSign){showError('Chưa chọn biểu hiện lâm sàng nào. Nếu có dấu hiệu đe dọa tính mạng, xử trí ngay và không chờ app.');return}
+      resetTreatmentState();
+      const a=deriveAssessment(p,s),weightValid=p.type==='adult'||(p.weight>0&&p.weight<=150),dose=weightValid?imDose(p.type,p.weight):null;lastResult={p,s,a,dose,created:new Date(),raw:rawSnapshot};curRaw=Object.assign({},rawSnapshot);curP=Object.assign({},p);curS=s;curA=a;renderResult(lastResult);
+      if(p.type==='child'&&!weightValid&&a.grade>=2&&a.grade<=3)showError('Đã ưu tiên hiển thị hướng xử trí khẩn cấp. Hãy nhập cân nặng hợp lệ và bấm “Lập hướng xử trí” lại để tính liều adrenalin trẻ em.');
+      if(p.weight>0){$('infusionWeight').value=p.weight;calcInfusion(true)}
+      try{window.dispatchEvent(new CustomEvent('vdoctor:calc-done',{detail:{item:'Cấp cứu phản vệ · độ '+(a.grade||'chưa xác định')}}))}catch(e){}
+    }
+
+    function renderResult(r){
+      const {p,s,a,dose}=r,gradeNames={0:'Chưa xếp được mức độ',1:'Phản vệ độ I · nhẹ',2:'Phản vệ độ II · nặng',3:'Phản vệ độ III · NGUY KỊCH',4:'Phản vệ độ IV · ngừng tuần hoàn'};
+      $('ket-qua').classList.remove('hidden');$('gradeBadge').className='grade g'+a.grade;$('gradeBadge').textContent=a.grade?'ĐỘ '+roman(a.grade):'?';$('gradeBadge').classList.toggle('hidden',a.grade>=1&&a.grade<=3);$('gradeTitle').textContent=gradeNames[a.grade];
+      let context=a.reason;if(a.bp.low)context+=' Huyết áp đang thấp hoặc giảm ít nhất 30% so với nền.';$('gradeReason').textContent=context;
+      const useAdrenaline=a.grade===2||a.grade===3;
+      $('verdictCard').classList.toggle('hidden',useAdrenaline);$('doseCard').classList.toggle('hidden',!useAdrenaline);$('gradeOneCard').classList.toggle('hidden',a.grade!==1);$('arrestProtocol').classList.toggle('hidden',a.grade!==4);if(a.grade===4){setArrestTab(p.type);$('lastArrestCaution').classList.toggle('hidden',!p.periop)}
+      if(useAdrenaline){$('doseGradeTitle').textContent=gradeNames[a.grade];$('doseGradeReason').textContent=context;}
+      $('logDose').disabled=useAdrenaline&&!dose;
+      $('dosePatientBadge').textContent=p.type==='adult'?'NGƯỜI LỚN':'TRẺ EM';$('doseWeightBadge').classList.toggle('hidden',!(p.weight>0));if(p.weight>0)$('doseWeightBadge').textContent=fmt(p.weight,1)+' kg';
+      if(useAdrenaline&&dose){const eq=quickFractions[dose.mg]||'';$('doseNumber').textContent=dose.mg+' mg';$('doseSub').textContent=eq||'';$('doseNote').textContent='Lấy trực tiếp bằng bơm tiêm 1 mL, không pha loãng khi tiêm bắp. '+dose.note;$('bpTarget').textContent=p.type==='adult'?'HA tâm thu ≥90 mmHg':'HA tâm thu ≥70 mmHg'}
+      else if(useAdrenaline){$('doseNumber').textContent='CHƯA TÍNH ĐƯỢC';$('doseSub').textContent='Nhập cân nặng trẻ em để chọn đúng bậc liều';$('doseNote').textContent='Không trì hoãn gọi hỗ trợ và các bước ABC trong khi xác định cân nặng.'}
+      closeAssessment();renderSpecialCautions(r);renderActions(r);renderAdjuncts(r);$('ket-qua').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    function roman(n){return ['','I','II','III','IV'][n]||'–'}
+
+    function adjunctLines(r){
+      const p=r.p,s=r.s,lines=['<strong>Salbutamol:</strong> co thắt phế quản dùng <strong>5 mg</strong> khí dung; hoặc xịt <strong>100 mcg</strong>, người lớn <strong>2–4 nhát/lần</strong>, trẻ em <strong>2 nhát/lần</strong>. Không thay thế <strong>Adrenalin</strong>.','<strong>Methylprednisolon:</strong> người lớn <strong>1–2 mg/kg</strong> tĩnh mạch (IV); trẻ em tối đa <strong>50 mg</strong>.','<strong>Diphenhydramin:</strong> người lớn <strong>25–50 mg</strong>; trẻ em <strong>10–25 mg</strong>, tiêm bắp (IM) hoặc tĩnh mạch (IV).'];
+      if(s.airway)lines.push('<strong>Đường Thở:</strong> nếu có phù thanh quản hoặc thở rít, chuẩn bị kiểm soát đường thở sớm; không chờ thuốc hỗ trợ phát huy tác dụng.');
+      if(p.beta)lines.push('<strong>Chẹn Beta:</strong> có thể đáp ứng kém với <strong>Adrenalin</strong>; xem mục <strong>Các Trường Hợp Đặc Biệt</strong> để dùng <strong>Glucagon</strong> khi phù hợp.');
+      if(p.pregnant)lines.push('<strong>Thai Kỳ:</strong> tiếp tục <strong>Adrenalin</strong> khi có chỉ định, ưu tiên tư thế nghiêng trái và phối hợp <strong>Sản Khoa</strong>.');
+      return lines;
+    }
+
+    /* Tư thế cá thể hoá: sốc → nằm kê chân; khó thở nổi trội → tư thế dễ thở;
+       thai kỳ → nghiêng trái / đẩy tử cung sang trái. */
+    function positionAdvice(r){
+      const p=r.p,s=r.s,bp=(r.a&&r.a.bp)||{};
+      const shock=!!(s.shock||bp.low), respLead=!!(s.airway||s.breathing||s.resp);
+      let out;
+      if(p.pregnant){
+        out='<strong>Tư Thế (Thai Kỳ):</strong> ưu tiên <strong>nằm nghiêng trái</strong> hoặc <strong>đẩy tử cung sang trái thủ công</strong> để giảm chèn ép tĩnh mạch chủ dưới'+(shock?', kèm <strong>kê cao chân</strong> nếu người bệnh dung nạp được':'')+(respLead&&!shock?'; có thể nâng nhẹ đầu–ngực nếu khó thở nổi trội và không có tụt huyết áp':'')+'. Không để đứng hoặc đi lại đột ngột.';
+      }else if(shock){
+        out='<strong>Tư Thế (Sốc / Tụt Huyết Áp):</strong> ưu tiên <strong>nằm ngửa, kê cao hai chân</strong> để tăng hồi lưu tĩnh mạch'+(respLead?'; nếu khó thở nặng khiến người bệnh không nằm được, có thể cho nửa ngồi trong lúc tiếp tục xử trí và đánh giá lại thường xuyên':'')+'. Không cho ngồi dậy, đứng lên hoặc đi lại đột ngột – thay đổi tư thế nhanh có thể gây ngừng tuần hoàn.';
+      }else if(respLead){
+        out='<strong>Tư Thế (Khó Thở Nổi Trội):</strong> để người bệnh ở <strong>tư thế thoải mái nhất để thở</strong>, thường là ngồi hoặc nửa ngồi; không ép nằm nếu không dung nạp được, và không để đứng hoặc đi lại. Nếu xuất hiện tụt huyết áp: chuyển ngay sang <strong>nằm, kê cao chân</strong>.';
+      }else{
+        out='<strong>Tư Thế:</strong> cho <strong>nằm tại chỗ</strong> theo khả năng dung nạp; không để đứng dậy hoặc đi lại đột ngột dù triệu chứng có vẻ nhẹ.';
+      }
+      if(s.neuro)out+=' Nếu <strong>giảm ý thức nhưng còn thở</strong>: đặt <strong>tư thế hồi phục (nghiêng an toàn)</strong>.';
+      else if(s.gi)out+=' Nếu <strong>nôn</strong>: nghiêng đầu sang một bên (hoặc tư thế hồi phục) và hút sạch đường thở.';
+      return out;
+    }
+
+    function renderActions(r){
+      const {p,a}=r,fluid=p.type==='adult'?'<strong>NaCl 0,9%</strong> <strong>1.000–2.000 mL</strong> truyền nhanh':(p.weight?`<strong>NaCl 0,9%</strong> <strong>${fmt(p.weight*10,0)}–${fmt(p.weight*20,0)} mL</strong> trong <strong>10–20 phút</strong>`:'<strong>NaCl 0,9%</strong> <strong>10–20 mL/kg</strong> trong <strong>10–20 phút</strong>');
+      const position=positionAdvice(r);
+      let items=[];
+      if(a.grade===4){
+        items=[
+          {title:'CHUYỂN NGAY SANG PROTOCOL NGỪNG TIM',lines:['<strong>CPR</strong> chất lượng cao ngay lập tức.','Gắn monitor/defibrillator và bóp bóng với <strong>Oxy</strong>.','Xử trí theo nhịp; xem card ngừng tim phía trên.'],urgent:true},
+          {title:'XỬ TRÍ KÈM THEO',lines:['<strong>Ngừng Ngay</strong> tiếp xúc với thuốc hoặc dị nguyên nếu có.','Gọi ekip cấp cứu/hồi sức và phân công nhiệm vụ rõ ràng.','Tiếp tục <strong>ABC</strong>, bù dịch, tìm và xử trí nguyên nhân có thể đảo ngược.'],companion:true}
+        ];
+      }else if(a.grade>=2){
+        items=[
+          {title:'ADRENALIN TIÊM BẮP (IM) NGAY',lines:['<strong>Tiêm Bắp (IM)</strong> vào mặt trước ngoài, 1/3 giữa đùi.','<strong>Đánh Giá Lại</strong> sau <strong>3–5 phút</strong>.','<strong>Nhắc Lại</strong> cùng liều nếu chưa ổn định.'],urgent:true},
+          {title:'XỬ TRÍ KÈM THEO',lines:[
+            '<strong>Ngừng Ngay</strong> tiếp xúc với thuốc, dịch truyền hoặc dị nguyên nếu có thể.',
+            'Gọi ekip cấp cứu/hồi sức và báo hỗ trợ ngay.',
+            position,
+            p.type==='adult'?'<strong>Oxy</strong> <strong>6–10 L/phút</strong> qua mặt nạ; theo dõi liên tục <strong>SpO₂</strong>, <strong>ECG</strong>, mạch, tri giác và đo huyết áp mỗi <strong>3–5 phút</strong>.':'<strong>Oxy</strong> <strong>2–4 L/phút</strong> qua mặt nạ; theo dõi liên tục <strong>SpO₂</strong>, <strong>ECG</strong>, mạch, tri giác và đo huyết áp mỗi <strong>3–5 phút</strong>.',
+            '<strong>Thiết Lập</strong> đường truyền tĩnh mạch cỡ lớn/catheter; ưu tiên thêm đường truyền thứ hai để truyền dịch nhanh.',
+            fluid+'; có thể nhắc lại theo đáp ứng.',
+            a.grade>=3?'<strong>Chuẩn Bị Kiểm Soát Đường Thở</strong> sớm; đặt nội khí quản nếu thở rít tăng hoặc không đáp ứng; chuẩn bị phương án mở khí quản cấp cứu nếu không đặt được ống.':'<strong>Đánh Giá ABCDE</strong> liên tục; để sẵn bóng AMBU, <strong>Oxy</strong> và phương tiện kiểm soát đường thở nếu diễn tiến.',
+            '<strong>Hội Chẩn</strong> Cấp cứu/Hồi sức; phối hợp Dị ứng–Miễn dịch lâm sàng khi có điều kiện.'
+          ],companion:true},
+          {title:'THUỐC VÀ CAN THIỆP HỖ TRỢ SAU DÙNG ADRENALIN',lines:adjunctLines(r)}
+        ];
+      }else if(a.grade===1){
+        items=[
+          {title:'KHÔNG CHỦ QUAN',lines:['<strong>Ngừng Dị Nguyên</strong> nếu xác định được.','Theo dõi sát vì độ I vẫn có thể chuyển nhanh sang độ II–IV.','Chuẩn bị sẵn <strong>Adrenalin</strong> và phương tiện cấp cứu.'],urgent:true},
+          {title:'ĐIỀU TRỊ TRIỆU CHỨNG',lines:['<strong>Methylprednisolon:</strong> người lớn <strong>1–2 mg/kg</strong> tĩnh mạch (IV), trẻ em tối đa <strong>50 mg</strong>.','<strong>Diphenhydramin:</strong> người lớn <strong>25–50 mg</strong>, trẻ em <strong>10–25 mg</strong>, tiêm bắp (IM) hoặc tĩnh mạch (IV).']},
+          {title:'THEO DÕI',lines:['Theo dõi liên tục ít nhất <strong>24 giờ</strong>.','Nếu xuất hiện thêm cơ quan thứ hai hoặc dấu hiệu nặng: chuyển ngay sang xử trí độ II–III.']}
+        ];
+      }else{
+        items=[
+          {title:'ĐÁNH GIÁ LẠI MỨC ĐỘ',lines:['<strong>Đánh Giá Lại ABCDE</strong>.','Kiểm tra sinh hiệu và diễn tiến theo thời gian.']},
+          {title:'ƯU TIÊN DẤU HIỆU NẶNG',lines:['Nếu xuất hiện vấn đề đường thở, hô hấp hoặc tuần hoàn: chuyển ngay sang xử trí độ III.']}
+        ];
+      }
+      $('actionPlan').innerHTML=items.map((it,i)=>`<div ${i===0?'id="action-step-1"':''} class="plan-item ${it.urgent?'urgent':''} ${it.companion?'companion':''}"><div class="n">${i+1}</div><div><h4>${it.title}</h4><ul class="plan-list">${it.lines.map(line=>`<li>${line}</li>`).join('')}</ul></div></div>`).join('');
+    }
+
+    /* Lớp cảnh báo an toàn thêm SAU khi đã phân độ theo TT51, KHÔNG thay đổi
+       deriveAssessment()/kết quả phân độ. Chỉ nhắc bác sĩ cân nhắc chẩn đoán
+       khác hoặc đối chiếu thêm khi tổ hợp đầu vào dễ gây hiểu quá mức. */
+    function computeSafetyCautions(r){
+      const p=r.p,s=r.s,a=r.a,list=[];
+      const isolated=(...keys)=>['skin','resp','gi','circ','airway','breathing','shock','neuro'].every(k=>keys.includes(k)?s[k]:!s[k]);
+      if(a.grade===1)list.push({tier:'warn',title:'BIỂU HIỆN DA ĐƠN THUẦN',lines:['Mày đay/phù mạch đơn thuần không đặc hiệu cho phản vệ.']});
+      if(a.grade===0&&s.systemCount===1)list.push({tier:'warn',title:'CÂN NHẮC CHẨN ĐOÁN KHÁC',lines:['Tiếp tục đánh giá thời điểm khởi phát, yếu tố nghi ngờ và ABC.']});
+      if(a.grade===2&&s.circ){
+        if(s.gi&&!s.skin&&!s.respAny&&!a.bp.low)list.push({tier:'danger',title:'CÂN NHẮC CHẨN ĐOÁN KHÁC',lines:['Đau bụng/nôn kết hợp nhịp nhanh có nhiều nguyên nhân khác.']});
+        else list.push({tier:'warn',title:'CHẨN ĐOÁN NHẠY CẢM · NHỊP NHANH KHÔNG ĐẶC HIỆU',lines:['Nhịp nhanh/loạn nhịp không phải tiêu chí tim mạch độc lập trong bệnh cảnh chẩn đoán phản vệ.']});
+      }
+      if(a.bp.drop30&&!a.bp.lowAbsolute)list.push({tier:'warn',title:'GIẢM ≥30% SO VỚI HA NỀN',lines:['Được xếp là tụt huyết áp theo tiêu chuẩn giảm ≥30% so với nền, dù trị số tuyệt đối chưa dưới ngưỡng cấp cứu.']});
+      if(s.shock&&isolated('shock'))list.push({tier:'danger',title:'TỤT HUYẾT ÁP ĐƠN ĐỘC',lines:['Nếu chưa có mối liên quan thời gian với dị nguyên, khảo sát thêm nguyên nhân shock khác: giảm thể tích, nhiễm khuẩn, shock tim…']});
+      if(s.airway&&isolated('airway'))list.push({tier:'danger',title:'ĐƯỜNG THỞ NGUY CƠ CAO',lines:['Ưu tiên xử trí đường thở ngay. Nếu bệnh cảnh dị nguyên không rõ, đồng thời cân nhắc dị vật hoặc nguyên nhân thanh quản khác.']});
+      if(s.breathing&&isolated('breathing'))list.push({tier:'danger',title:'ĐƯỜNG THỞ NGUY CƠ CAO',lines:['Vẫn ưu tiên xử trí A/B nếu nguy kịch. Nếu bối cảnh dị nguyên không rõ, cân nhắc hen, COPD, hít sặc hoặc nguyên nhân hô hấp khác.']});
+      if(s.neuro&&isolated('neuro'))list.push({tier:'danger',title:'RỐI LOẠN THẦN KINH ĐƠN ĐỘC',lines:['Không đặc hiệu cho phản vệ nếu không có bệnh cảnh phù hợp. Đánh giá song song đột quỵ, hạ đường huyết, ngộ độc, co giật và các nguyên nhân khác.']});
+      if(p.type==='child'&&(s.circ||s.shock)&&(p.sbp===null||p.sbp===undefined||p.sbp>=70))list.push({tier:'info',title:'ĐỐI CHIẾU HUYẾT ÁP THEO TUỔI',lines:['App đang phân độ theo ngưỡng TT51 là SBP <70 mmHg. Một số tiêu chuẩn quốc tế dùng ngưỡng <70 + 2×tuổi ở trẻ dưới 10 tuổi; không dựa riêng vào con số 70 mmHg khi lâm sàng gợi ý giảm tưới máu.']});
+      if(p.periop&&(s.shock||s.neuro||(s.circ&&!s.skin)))list.push({tier:'danger',title:'PHẢN VỆ hoặc NGỘ ĐỘC THUỐC TÊ (LAST)?',lines:['Hai bệnh cảnh có thể chồng lấp. Không trì hoãn xử trí ABC/phản vệ khi phù hợp, đồng thời ngừng thuốc tê và chuẩn bị protocol LAST/Nhũ dịch Lipid 20%.'],target:'special-periop'});
+      if(p.contrast&&!s.skin&&!s.respAny&&(s.gi||s.circ||s.shock))list.push({tier:'info',title:'PHẢN ỨNG CẢN QUANG CÓ THỂ KHÔNG PHẢI ALLERGIC-LIKE',lines:['Buồn nôn/nôn, cảm giác nóng bừng, chóng mặt hoặc phản xạ phế vị có thể thuộc nhóm phản ứng physiologic thay vì allergic-like. App không đủ dữ liệu để phân biệt hoàn toàn – đây là lưu ý, không thay đổi phân độ.']});
+      return list;
+    }
+
+    function renderSpecialCautions(r){
+      const p=r.p,s=r.s,a=r.a,box=$('specialCautions'),notes=[];
+      const caution=(title,lines,opts)=>{opts=opts||{};const tier=opts.tier||'warn';const btn=opts.target?`<button class="special-action" type="button" data-special-target="${opts.target}">CÁCH XỬ TRÍ</button>`:'';return `<div class="special-caution tier-${tier}"><strong>${title}</strong><ul>${lines.map(x=>`<li>${x}</li>`).join('')}</ul>${btn}</div>`};
+      if(p.pregnant)notes.push(caution('MANG THAI',['Không trì hoãn xử trí phản vệ nền.','Ưu tiên nghiêng trái/giảm chèn ép chủ–chậu.','Gọi Sản khoa phối hợp.'],{target:'special-pregnant'}));
+      if(p.beta){
+        if(s.shock||a.bp.low)notes.push(caution('CHẸN BETA · NGUY CƠ ĐÁP ỨNG KÉM',['Không dựa vào nhịp tim đơn độc để đánh giá đáp ứng; phản ứng với Adrenalin có thể kém.','Hội chẩn hồi sức sớm và xem xét Glucagon khi phù hợp.'],{tier:'danger',target:'special-beta'}));
+        else notes.push(caution('ĐANG DÙNG CHẸN BETA',['Có thể đáp ứng adrenalin kém.','Theo dõi sát huyết áp và hội chẩn hồi sức sớm.'],{target:'special-beta'}));
+      }
+      if(p.periop)notes.push(caution('ĐANG GÂY MÊ/GÂY TÊ',['Dấu hiệu da có thể vắng.','Theo dõi tụt huyết áp, giảm SpO₂, thay đổi monitor và ran rít mới.','Nghĩ thêm đến độc tính toàn thân thuốc tê nếu phù hợp.'],{target:'special-periop'}));
+      if(p.contrast)notes.push(caution('LIÊN QUAN THUỐC CẢN QUANG',['Xử trí cấp vẫn theo mức độ phản vệ.','Ngừng thuốc cản quang nếu còn đang sử dụng.'],{target:'special-contrast'}));
+      computeSafetyCautions(r).forEach(c=>notes.push(caution(c.title,c.lines,{tier:c.tier,target:c.target})));
+      box.innerHTML=notes.join('');box.classList.toggle('hidden',notes.length===0);
+      box.querySelectorAll('[data-special-target]').forEach(btn=>btn.addEventListener('click',()=>focusSpecialCase(btn.dataset.specialTarget)));
+    }
+
+    /* ============================================================
+       MENU / VIEW: thẻ nhanh trang chủ (intro) + quay lại bằng lịch sử trình duyệt
+       ============================================================ */
+    const VIEWS={
+      'huong-dan-lieu-dau':'Liều Adrenalin Tiêm bắp (IM)',
+      'khang-tri':'Liều Adrenalin tĩnh mạch',
+      'dac-biet':'Các trường hợp đặc biệt',
+      'sau-on-dinh':'Theo dõi sau xử trí',
+      'tham-khao':'Nguồn tham khảo'
+    };
+    let currentView=null;
+
+    function markMenuActive(id){
+      document.querySelectorAll('.menu-item[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+    }
+
+    function showViewUI(id,anchor){
+      if(!VIEWS[id])return;
+      currentView=id;
+      document.querySelectorAll('.section.view').forEach(v=>v.classList.add('hidden'));
+      $('menuCard').classList.add('hidden');
+      $('viewBar').classList.remove('hidden');
+      $('viewTitle').textContent=VIEWS[id];
+      $(id).classList.remove('hidden');
+      if(id==='khang-tri'){$('khang-tri').classList.remove('glow-alert');const mi=document.querySelector('.menu-item[data-view="khang-tri"]');if(mi)mi.classList.remove('glow-alert')}
+      markMenuActive(id);
+      /* Cuộn tới thanh "‹ Hướng dẫn" thay vì đỉnh trang, vì #ket-qua (ca đang xử trí)
+         không thuộc hệ thống view và có thể vẫn đang hiển thị phía trên các view khác. */
+      $('viewBar').scrollIntoView({block:'start'});
+      if(anchor){
+        setTimeout(()=>{
+          const t=$(anchor);if(!t)return;
+          document.querySelectorAll('.special-case.highlight').forEach(x=>x.classList.remove('highlight'));
+          t.classList.add('highlight');
+          t.scrollIntoView({behavior:'smooth',block:'center'});
+          setTimeout(()=>t.classList.remove('highlight'),3200);
+        },80);
+      }
+    }
+
+    function showMenuUI(){
+      currentView=null;
+      document.querySelectorAll('.section.view').forEach(v=>v.classList.add('hidden'));
+      $('menuCard').classList.remove('hidden');
+      $('viewBar').classList.add('hidden');
+      markMenuActive(null);
+    }
+
+    /* Điều hướng thẻ nhanh có đẩy lịch sử: cho phép vuốt/nút back của trình duyệt
+       quay về trang chủ (intro) của app trước khi thoát hẳn ra Vdoctor Hub. */
+    function showView(id,anchor){
+      if(!VIEWS[id])return;
+      showViewUI(id,anchor);
+      if(!(history.state&&history.state.phanveView===id)){
+        history.pushState({phanveView:id},'','#'+id);
+      }
+    }
+
+    window.addEventListener('popstate',e=>{
+      const v=e.state&&e.state.phanveView;
+      if(v&&VIEWS[v])showViewUI(v);else showMenuUI();
+    });
+
+    function setSection(id,open){
+      const sec=$(id);if(!sec||!sec.classList.contains('collapsible'))return;
+      sec.classList.toggle('collapsed',!open);
+      if(id==='khang-tri'&&open)sec.classList.remove('glow-alert');
+      const head=sec.querySelector('.card-head');if(head)head.setAttribute('aria-expanded',open?'true':'false');
+    }
+    function expandSection(id){if(VIEWS[id]){showView(id);return}setSection(id,true)}
+
+    function focusSpecialCase(id){
+      showView('dac-biet',id);
+    }
+
+    function renderAdjuncts(r){$('adjunctDetails').classList.add('hidden');$('adjunctBody').innerHTML='';}
+
+    function signal(){
+      try{navigator.vibrate&&navigator.vibrate([180,90,180]);const C=window.AudioContext||window.webkitAudioContext;if(C){const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.08;o.start();o.stop(c.currentTime+.18)}}catch(e){}
+    }
+
+    function addTreatmentEvent(text){
+      const now=new Date();
+      const last=treatmentEvents[treatmentEvents.length-1];
+      if(last&&last.text===text&&now-last.time<1500)return;
+      treatmentEvents.push({time:now,text});
+      renderLog();
+    }
+
+    function logInjection(first=false){
+      if(!lastResult||!lastResult.dose)return;
+      if(injections.length>=MAX_IM_DOSES){toast('Đã đạt tối đa '+MAX_IM_DOSES+' mũi tiêm bắp (IM). Chuyển sang phản vệ kháng trị.');closeResponseModal();expandSection('khang-tri');setTimeout(()=>$('khang-tri').scrollIntoView({behavior:'smooth',block:'start'}),60);return}
+      const t=new Date();injections.push({time:t,dose:lastResult.dose.mg+' mg ('+lastResult.dose.ml+' mL) tiêm bắp (IM)',response:null});closeResponseModal();$('timerCard').classList.remove('hidden');$('timerCard').classList.add('active');$('nextStep').classList.add('hidden');$('logDose').disabled=true;if(first)$('logDose').textContent='ĐÃ GHI NHẬN LIỀU TIÊM BẮP';renderCounter();renderLog();startTimer();const step1=$('action-step-1');if(step1){step1.setAttribute('tabindex','-1');setTimeout(()=>{step1.focus({preventScroll:true});step1.scrollIntoView({behavior:'smooth',block:'center'})},80)}toast('Đã ghi nhận mũi tiêm bắp số '+injections.length+' lúc '+t.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'}));
+    }
+
+    function renderCounter(){
+      const count=injections.length,last=injections[count-1];$('doseCount').textContent=count;
+      if(last&&last.response==='better'){$('counterTitle').textContent='Đã cải thiện sau mũi '+count;$('counterText').textContent='Dừng bộ đếm nhắc liều, tiếp tục theo dõi sát và xử trí sau ổn định.';return}
+      if(count===1){$('counterTitle').textContent='Đã tiêm bắp (IM) mũi đầu tiên';$('counterText').textContent='Đánh giá lại trong 3–5 phút. Nếu chưa cải thiện, tiêm nhắc lại cùng liều.'}
+      else if(count===2){$('counterTitle').textContent='Đã tiêm bắp (IM) 2 mũi';$('counterText').textContent='Nếu vẫn không cải thiện: gọi hỗ trợ hồi sức, bảo đảm đường truyền và bù đủ dịch, chuẩn bị truyền adrenalin liên tục.'}
+      else{$('counterTitle').textContent='Đã tiêm bắp (IM) '+count+' mũi';$('counterText').textContent='Nếu vẫn không cải thiện hoặc nặng hơn: xử trí phản vệ kháng trị và chuyển sang adrenalin truyền liên tục.'}
+    }
+
+    function recordResponse(status,detail){
+      if(!injections.length){toast('Chưa ghi nhận mũi tiêm nào.');return}
+      const count=injections.length,last=injections[count-1];last.response=status;
+      const responseLabels={better:'Cải thiện rõ',partial:'Cải thiện một phần',same:'Chưa cải thiện',worse:'Nặng hơn',arrest:'Ngừng tim'};
+      let logLine='Đánh giá sau mũi '+count+': '+responseLabels[status]+'.';
+      if(detail&&detail.bpLow)logLine+=' Huyết áp đang thấp.';
+      if(detail&&detail.resolved&&detail.resolved.length)logLine+=' Đã hết: '+detail.resolved.join('; ')+'.';
+      if(detail&&detail.appeared&&detail.appeared.length)logLine+=' Mới xuất hiện: '+detail.appeared.join('; ')+'.';
+      addTreatmentEvent(logLine);
+      clearInterval(timerId);timerId=null;deadlineAt=null;timerPaused=false;$('floatingTimer').classList.add('hidden');closeResponseModal();
+      if(status==='arrest'){showArrestProtocol();return}
+      const box=$('nextStep');box.className='next-step';let title='',text='',actions='',khangTriAlert=false,escalateBadge=false;
+      const curPatient=curP||(lastResult&&lastResult.p)||{};
+      if(status==='better'){
+        title='Cải thiện rõ';
+        text='Không còn dấu hiệu nặng và không còn tiêu chuẩn phản vệ cần adrenalin. Tiếp tục oxy, theo dõi sinh hiệu sát và chuyển sang checklist sau ổn định.';
+        if(curPatient.pregnant)text+=' Huyết áp mẹ ổn không đồng nghĩa tưới máu thai đã ổn – tiếp tục đánh giá tim thai/CTG theo dõi sản khoa.';
+        box.classList.add('better');
+        actions='<button class="btn btn-green btn-sm" id="goStable" type="button">ĐẾN THEO DÕI SAU ỔN ĐỊNH</button>';
+      }else{
+        const worse=status==='worse',partial=status==='partial';
+        if(count===1){
+          title=worse?'Nặng hơn sau mũi đầu':(partial?'Mới cải thiện một phần sau mũi đầu':'Chưa cải thiện sau mũi đầu');
+          text=worse?'Gọi hỗ trợ hồi sức, kiểm soát ABC, truyền dịch nhanh và tiêm bắp (IM) nhắc lại cùng liều.'
+              :partial?'Vẫn còn tiêu chuẩn phản vệ cần adrenalin. Tiếp tục oxy, bù dịch, theo dõi sát và tiêm bắp (IM) nhắc lại cùng liều.'
+              :'Tiếp tục oxy, theo dõi, bù dịch và tiêm bắp (IM) nhắc lại cùng liều.';
+          if(worse)box.classList.add('critical');
+          actions='<button class="btn btn-primary btn-sm" id="nextDoseAction" type="button">ĐÃ TIÊM BẮP MŨI 2</button>';
+        }else if(count===2){
+          title=worse?'Nặng hơn sau 2 mũi tiêm bắp (IM)':(partial?'Mới cải thiện một phần sau 2 mũi tiêm bắp (IM)':'Không đáp ứng sau 2 mũi tiêm bắp (IM)');
+          text='Bảo đảm đường truyền và bù đủ dịch. Gọi ekip hồi sức, chuẩn bị adrenalin truyền liên tục; có thể tiêm bắp (IM) mũi thứ 3 (mũi cuối) trong lúc chuẩn bị.';
+          box.classList.add('critical');
+          escalateBadge=true;
+          actions='<button class="btn btn-primary btn-sm" id="nextDoseAction" type="button">ĐÃ TIÊM BẮP MŨI 3</button><button class="btn btn-outline btn-sm" id="openInfusionAction" type="button">PHẢN VỆ KHÁNG TRỊ</button>';
+        }else{
+          title=(worse?'Nặng hơn':(partial?'Chỉ cải thiện một phần':'Không đáp ứng'))+' sau '+count+' mũi tiêm bắp (IM)';
+          text='Đã đạt tối đa '+MAX_IM_DOSES+' mũi tiêm bắp (IM), không tiêm bắp thêm. Chuyển sang xử trí phản vệ kháng trị: adrenalin truyền tĩnh mạch liên tục sau khi đã bù đủ dịch và tiếp tục kiểm soát ABC.';
+          box.classList.add('critical');
+          escalateBadge=true;
+          actions='<button class="btn btn-primary btn-sm" id="openInfusionAction" type="button">PHẢN VỆ KHÁNG TRỊ</button>';
+          khangTriAlert=true;
+        }
+      }
+      let extra='';
+      if(detail&&detail.bpLow)extra+='<span class="ns-grade">Huyết áp đang thấp.</span>';
+      if(detail&&detail.resolved&&detail.resolved.length)extra+='<span class="ns-diff ok">Đã hết: '+detail.resolved.join('; ')+'</span>';
+      if(detail&&detail.appeared&&detail.appeared.length)extra+='<span class="ns-diff bad">Mới xuất hiện: '+detail.appeared.join('; ')+'</span>';
+      const badge=escalateBadge?'<span class="sym-tag g3" style="display:inline-block;margin:0 0 6px">NGHI PHẢN VỆ KHÁNG TRỊ</span>':'';
+      box.innerHTML=badge+'<strong>'+title+'</strong><span>'+text+'</span>'+extra+'<div class="action-row">'+actions+'</div>';
+      box.classList.remove('hidden');renderCounter();renderLog();
+      if(khangTriAlert){$('khang-tri').classList.add('glow-alert');const mi=document.querySelector('.menu-item[data-view="khang-tri"]');if(mi)mi.classList.add('glow-alert')}
+      const next=$('nextDoseAction'),inf=$('openInfusionAction'),stable=$('goStable');
+      if(next)next.addEventListener('click',()=>logInjection(false));
+      if(inf)inf.addEventListener('click',()=>{addTreatmentEvent('Chuyển sang đánh giá và xử trí phản vệ kháng trị.');expandSection('khang-tri');setTimeout(()=>$('khang-tri').scrollIntoView({behavior:'smooth',block:'start'}),60)});
+      if(stable)stable.addEventListener('click',()=>{const _s=$('sau-on-dinh');if(_s){document.querySelectorAll('.section.view').forEach(v=>v.classList.add('hidden'));const _mc=$('menuCard');if(_mc)_mc.classList.add('hidden');const _vb=$('viewBar');if(_vb)_vb.classList.remove('hidden');const _vt=$('viewTitle');if(_vt)_vt.textContent='Theo dõi sau xử trí';_s.classList.remove('hidden');try{history.replaceState(null,'','#sau-on-dinh')}catch(_){}_s.scrollIntoView({behavior:'smooth',block:'start'})}});
+      setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'center'}),350);
+    }
+
+    function setArrestTab(type){
+      const isChild=type==='child';
+      document.querySelectorAll('#arrestTabs [data-arrest-tab]').forEach(b=>b.classList.toggle('active',b.dataset.arrestTab===(isChild?'child':'adult')));
+      $('arrestGridAdult').classList.toggle('hidden',isChild);
+      $('arrestGridChild').classList.toggle('hidden',!isChild);
+    }
+    function showArrestProtocol(){
+      const last=treatmentEvents[treatmentEvents.length-1];if(!last||!last.text.includes('Ngừng tim'))addTreatmentEvent('Ghi nhận ngừng tim · chuyển ngay sang CPR/ALS.');
+      else addTreatmentEvent('Chuyển ngay sang CPR/ALS.');
+      clearInterval(timerId);timerId=null;deadlineAt=null;timerPaused=false;pausedRemaining=0;$('floatingTimer').classList.add('hidden');closeResponseModal();renderCountdown(0);
+      $('timerCard').classList.remove('active');$('arrestProtocol').classList.remove('hidden');setArrestTab(patientType);$('lastArrestCaution').classList.toggle('hidden',!(lastResult&&lastResult.p&&lastResult.p.periop));$('nextStep').classList.add('hidden');renderLog();
+      $('arrestProtocol').scrollIntoView({behavior:'smooth',block:'start'});signal();
+    }
+
+    function renderCountdown(seconds){const s=Math.max(0,Math.ceil(seconds)),text=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('clock').textContent=text;$('clockMirror').textContent=text}
+    function currentRemaining(){if(timerPaused)return pausedRemaining;if(!deadlineAt)return 0;return Math.max(0,Math.ceil((deadlineAt-Date.now())/1000))}
+    function startTimer(){clearInterval(timerId);pausedRemaining=180;timerPaused=false;deadlineAt=Date.now()+180000;$('pauseTimer').textContent='Ⅱ';$('pauseTimer').title='Tạm dừng';$('floatingDoseLabel').textContent='MŨI TIÊM BẮP '+injections.length;$('floatingTimer').classList.remove('hidden');renderCountdown(180);timerId=setInterval(updateTimer,250)}
+    function updateTimer(){
+      if(timerPaused)return;const remaining=currentRemaining();renderCountdown(remaining);if(remaining<=0)finishTimer()
+    }
+    function finishTimer(){clearInterval(timerId);timerId=null;deadlineAt=null;pausedRemaining=0;timerPaused=false;renderCountdown(0);$('pauseTimer').textContent='Ⅱ';signal();openResponseModal()}
+    function togglePause(){if(!injections.length)return;if(timerPaused){timerPaused=false;deadlineAt=Date.now()+pausedRemaining*1000;$('pauseTimer').textContent='Ⅱ';$('pauseTimer').title='Tạm dừng';timerId=setInterval(updateTimer,250)}else{pausedRemaining=currentRemaining();timerPaused=true;clearInterval(timerId);timerId=null;$('pauseTimer').textContent='▶';$('pauseTimer').title='Tiếp tục'}renderCountdown(pausedRemaining)}
+    function assessNow(){if(!injections.length)return;pausedRemaining=currentRemaining();timerPaused=true;clearInterval(timerId);timerId=null;$('pauseTimer').textContent='▶';openResponseModal()}
+    function hideFloatingTimer(){$('floatingTimer').classList.add('hidden')}
+    function closeResponseAndResume(){closeResponseModal();if(timerPaused&&pausedRemaining>0&&injections.length&&!injections[injections.length-1].response){timerPaused=false;deadlineAt=Date.now()+pausedRemaining*1000;$('pauseTimer').textContent='Ⅱ';timerId=setInterval(updateTimer,250)}}
+    function renderLog(){
+      const entries=[];
+      injections.forEach((x,i)=>entries.push({time:x.time,html:`<strong>Mũi ${i+1}</strong>: ${x.dose}`}));
+      treatmentEvents.forEach(x=>entries.push({time:x.time,html:x.text}));
+      entries.sort((a,b)=>a.time-b.time);
+      $('doseLog').innerHTML=entries.length?entries.map(x=>`<div class="log-item"><span>${x.html}</span><span>${x.time.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span></div>`).join(''):'<div style="font-size:12px;color:var(--muted)">Chưa ghi nhận diễn biến điều trị.</div>';
+    }
+
+    function infusionRate(weight,mg,ml,target=0.1){if(!(weight>0&&mg>0&&ml>0&&target>0))return null;const concentration=mg*1000/ml,mLh=target*weight*60/concentration;return {concentration,mLh,mLmin:mLh/60,drops:mLh/3}}
+    function updateMixGuide(){const concentration=selectedAmpoules*1000/selectedVolume;$('mixGuide').innerHTML='<strong>Cách pha với túi NaCl 0,9% '+fmt(selectedVolume,0)+' mL</strong>Thêm toàn bộ '+selectedAmpoules+' ống adrenalin 1 mg/mL vào túi, trộn nhẹ và dán nhãn nồng độ '+fmt(concentration,2)+' mcg/mL.'}
+    function calcInfusion(silent=false){
+      const weight=num('infusionWeight'),mg=selectedAmpoules,ml=selectedVolume,target=0.1;if(ivAccess!=='yes'){$('infusionOutput').classList.add('hidden');return}if(!(weight>0&&weight<=300)){$('infusionOutput').classList.add('hidden');if(!silent)toast('Vui lòng nhập cân nặng hợp lệ.');return}const r=infusionRate(weight,mg,ml,target);if(!r){if(!silent)toast('Kiểm tra lại dữ liệu pha.');return}
+      updateMixGuide();$('infusionOutput').classList.remove('hidden');$('infusionOutput').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><small><strong>${selectedAmpoules} ống</strong> = <strong>${selectedAmpoules} mg</strong> trong thể tích cuối <strong>${fmt(selectedVolume,0)} mL</strong> · nồng độ <strong>${fmt(r.concentration,2)} mcg/mL</strong></small><span class="mini-badge">${fmt(weight,1)} kg</span></div><br><span class="rate-main">${fmt(r.mLh,1)} mL/giờ (${fmt(r.drops,0)} giọt/phút)</span><div style="font-size:12px;color:#fff;margin-top:5px">Quy đổi giọt theo dây <strong>20 giọt/mL</strong>.</div><div style="font-size:12px;color:#fff;margin-top:9px"><strong>Đối Chiếu Độc Lập</strong> số ống, thể tích cuối, nồng độ và tốc độ trước khi truyền. Điều chỉnh mỗi <strong>3–5 phút</strong> theo đáp ứng.</div>`;
+    }
+
+    function summaryText(){
+      if(!lastResult)return 'Chưa có kết quả.';
+      const r=lastResult,lines=['CẤP CỨU PHẢN VỆ',`Phân độ: ${r.a.grade?roman(r.a.grade):'chưa xác định'} – ${r.a.reason}`];
+      if(r.a.grade>=2&&r.dose)lines.push(`Adrenalin tiêm bắp (IM): ${r.dose.mg} mg · ${quickFractions[r.dose.mg]||''}, mặt trước ngoài đùi; đánh giá lại 3–5 phút.`);
+      const entries=[];
+      injections.forEach((x,i)=>entries.push({time:x.time,text:`Mũi ${i+1}: ${x.dose}`}));
+      treatmentEvents.forEach(x=>entries.push({time:x.time,text:x.text}));
+      entries.sort((a,b)=>a.time-b.time);
+      if(entries.length){lines.push('Diễn biến điều trị:');entries.forEach(x=>lines.push(`${x.time.toLocaleTimeString('vi-VN')} · ${x.text}`));}
+      return lines.join('\n');
+    }
+    async function copyText(text){try{await navigator.clipboard.writeText(text);toast('Đã sao chép.')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Đã sao chép.')}}
+    let toastTimer;function toast(text){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').classList.add('show');toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
+
+    function reset(){
+      document.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);document.querySelectorAll('input[type=number]').forEach(x=>x.value='');selectedAmpoules=1;selectedVolume=250;ivAccess=null;document.querySelectorAll('#ampouleOptions button').forEach(x=>x.classList.toggle('active',x.dataset.value==='1'));document.querySelectorAll('#volumeOptions button').forEach(x=>x.classList.toggle('active',x.dataset.value==='250'));setPatient('adult');lastResult=null;injections=[];treatmentEvents=[];clearInterval(timerId);timerId=null;deadlineAt=null;timerPaused=false;pausedRemaining=180;$('ket-qua').classList.add('hidden');$('timerCard').classList.add('hidden');$('floatingTimer').classList.add('hidden');$('nextStep').classList.add('hidden');$('infusionOutput').classList.add('hidden');$('infusionCalc').classList.add('hidden');$('ivYesBranch').classList.add('hidden');$('ivNoBranch').classList.add('hidden');document.querySelectorAll('#ivAccessSeg button').forEach(x=>x.classList.remove('active'));$('specialCautions').classList.add('hidden');$('arrestProtocol').classList.add('hidden');$('logDose').disabled=false;$('logDose').textContent='ĐÃ TIÊM BẮP LIỀU ĐẦU · BẮT ĐẦU ĐẾM';curRaw=null;curP=null;curS=null;curA=null;recheckState={};recheckBaseline={};pendingRecheck=null;closeRecheckConfirm();$('recheckList').innerHTML='';$('sbpRecheck').value='';$('baselineSbpEcho').value='';setSection('khang-tri',false);$('khang-tri').classList.remove('glow-alert');const khangTriMenuItem=document.querySelector('.menu-item[data-view="khang-tri"]');if(khangTriMenuItem)khangTriMenuItem.classList.remove('glow-alert');setSection('dac-biet',false);setSection('tham-khao',false);document.querySelectorAll('.special-case.highlight').forEach(x=>x.classList.remove('highlight'));showMenuUI();history.replaceState({phanveView:null},'');renderCountdown(180);updateMixGuide();closeResponseModal();clearError();toast('Đã làm mới biểu mẫu.')
+    }
+
+    document.querySelectorAll('#patientSeg button').forEach(b=>b.addEventListener('click',()=>setPatient(b.dataset.type)));
+    document.querySelectorAll('#arrestTabs [data-arrest-tab]').forEach(b=>b.addEventListener('click',()=>setArrestTab(b.dataset.arrestTab)));
+    document.querySelectorAll('.open-assessment').forEach(b=>b.addEventListener('click',openAssessment));document.querySelectorAll('.open-chart').forEach(b=>b.addEventListener('click',openChartModal));$('closeAssessment').addEventListener('click',closeAssessment);$('closeChartModal').addEventListener('click',closeChartModal);$('buildPlan').addEventListener('click',buildPlan);$('clearForm').addEventListener('click',reset);$('logDose').addEventListener('click',()=>logInjection(true));$('copySummary').addEventListener('click',()=>copyText(summaryText()));
+    $('pauseTimer').addEventListener('click',togglePause);$('endTimer').addEventListener('click',hideFloatingTimer);$('assessNow').addEventListener('click',assessNow);$('assessNowInline').addEventListener('click',assessNow);$('closeResponse').addEventListener('click',closeResponseAndResume);$('chooseQuick').addEventListener('click',openQuickAssess);$('chooseDetailed').addEventListener('click',showAssessDetail);$('backToChoice').addEventListener('click',showAssessChoice);$('closeQuickAssess').addEventListener('click',closeResponseAndResume);$('quickBetterBtn').addEventListener('click',showQuickBetterConfirm);$('qbcBackBtn').addEventListener('click',showQuickAssessGrid);$('qbcConfirmBtn').addEventListener('click',()=>{if($('qbcConfirmBtn').disabled)return;recordResponse('better')});['qbcAirway','qbcBreathing','qbcCirc'].forEach(id=>$(id).addEventListener('change',updateQbcConfirmState));
+    document.querySelectorAll('[data-response]').forEach(b=>b.addEventListener('click',()=>recordResponse(b.dataset.response)));
+    document.querySelectorAll('#ampouleOptions button').forEach(b=>b.addEventListener('click',()=>{selectedAmpoules=Number(b.dataset.value);document.querySelectorAll('#ampouleOptions button').forEach(x=>x.classList.toggle('active',x===b));updateMixGuide();calcInfusion(true)}));
+    document.querySelectorAll('#volumeOptions button').forEach(b=>b.addEventListener('click',()=>{selectedVolume=Number(b.dataset.value);document.querySelectorAll('#volumeOptions button').forEach(x=>x.classList.toggle('active',x===b));updateMixGuide();calcInfusion(true)}));
+    $('infusionWeight').addEventListener('input',()=>calcInfusion(true));document.querySelectorAll('#ivAccessSeg button').forEach(b=>b.addEventListener('click',()=>{const previous=ivAccess;ivAccess=b.dataset.access;document.querySelectorAll('#ivAccessSeg button').forEach(x=>x.classList.toggle('active',x===b));$('ivYesBranch').classList.toggle('hidden',ivAccess!=='yes');$('ivNoBranch').classList.toggle('hidden',ivAccess!=='no');$('infusionCalc').classList.toggle('hidden',ivAccess!=='yes');if(ivAccess==='yes'){calcInfusion(true);if(previous!=='yes')addTreatmentEvent('Đã có đường truyền tĩnh mạch · chuyển chuẩn bị Adrenalin truyền tĩnh mạch liên tục.');}else{$('infusionOutput').classList.add('hidden');if(previous!=='no')addTreatmentEvent('Chưa có đường truyền tĩnh mạch · chuyển nhánh tiêm tĩnh mạch chậm và thiết lập đường truyền.');}}));
+    function downloadAssessmentChart(){const a=document.createElement('a');a.href=$('assessmentChart').src;a.download='so-do-phan-ve-thong-tu-51.jpg';document.body.appendChild(a);a.click();a.remove()}
+    async function shareAssessmentChart(){
+      try{
+        const resp=await fetch($('chartModalImage').src);
+        const blob=await resp.blob();
+        const file=new File([blob],'so-do-phan-ve-thong-tu-51.jpg',{type:blob.type||'image/jpeg'});
+        if(navigator.canShare&&navigator.canShare({files:[file]})){
+          await navigator.share({files:[file],title:'Sơ đồ chẩn đoán và xử trí phản vệ'});
+          return;
+        }
+      }catch(e){if(e&&e.name==='AbortError')return}
+      downloadAssessmentChart();
+    }
+    $('downloadAssessmentImageModal').addEventListener('click',shareAssessmentChart);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('recheckConfirmModal').classList.contains('hidden'))closeRecheckConfirm();else if(!$('quickAssessModal').classList.contains('hidden'))closeResponseAndResume();else if(!$('responseModal').classList.contains('hidden'))closeResponseAndResume();else if(!$('chartModal').classList.contains('hidden'))closeChartModal();else closeAssessment()}});updateMixGuide();
+
+    /* ══════════════════════════════════════════════════════════════
+       UX NHẬP LIỆU: con trỏ sẵn trong trường, Enter nhảy trường kế,
+       Enter ở trường cuối = LẬP HƯỚNG XỬ TRÍ. Nút LÀM LẠI trên banner.
+       ══════════════════════════════════════════════════════════════ */
+    const FLOW=['weight','sbp','baselineSbp'];
+    FLOW.forEach((id,i)=>{
+      const el=$(id); if(!el) return;
+      el.addEventListener('focus',()=>{try{el.select()}catch(e){}});
+      el.addEventListener('keydown',e=>{
+        if(e.key!=='Enter') return;
+        e.preventDefault();
+        const nxt=FLOW.slice(i+1).map(x=>$(x)).find(x=>x&&!x.disabled);
+        if(nxt){nxt.focus();try{nxt.select()}catch(err){}}
+        else {$('buildPlan').focus();$('buildPlan').click()}
+      });
+    });
+    const iw=$('infusionWeight');
+    if(iw){
+      iw.addEventListener('focus',()=>{try{iw.select()}catch(e){}});
+      iw.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();iw.blur();calcInfusion(true)}});
+    }
+    document.querySelectorAll('#ivAccessSeg button').forEach(b=>b.addEventListener('click',()=>{
+      if(b.dataset.access==='yes'&&iw) setTimeout(()=>{iw.focus();try{iw.select()}catch(e){}},80);
+    }));
+
+    /* Nút LÀM LẠI trên banner – hỏi lại nếu đang có mũi tiêm/bộ đếm chạy,
+       tránh xóa nhầm nhật ký điều trị giữa lúc cấp cứu. */
+    function hardReset(){
+      if(injections.length||timerId){
+        if(!window.confirm('Làm lại sẽ xóa nhật ký mũi tiêm và bộ đếm đang chạy. Tiếp tục?')) return;
+      }
+      reset();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    $('resetFab').addEventListener('click',hardReset);
+    window.appReset=hardReset;
+
+    /* Card thu gọn: bấm tiêu đề để mở/đóng; bấm link điều hướng thì tự mở */
+    document.querySelectorAll('.card.collapsible>.card-head').forEach(head=>{
+      const sec=head.parentElement;
+      const toggle=()=>setSection(sec.id,sec.classList.contains('collapsed'));
+      head.addEventListener('click',toggle);
+      head.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+      const id=a.getAttribute('href').slice(1),t=$(id);
+      if(t&&t.classList.contains('collapsible'))expandSection(id);
+      if(VIEWS[id]){e.preventDefault();showView(id)}
+    }));
+
+    /* Thẻ nhanh trang chủ: bấm để mở view tương ứng; nút "‹ Hướng dẫn" quay lại
+       trang chủ bằng history.back() để đồng bộ với thao tác vuốt lùi của iOS. */
+    document.querySelectorAll('.menu-item[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+    $('backMenu').addEventListener('click',()=>history.back());
+    history.replaceState({phanveView:null},'');
+    showMenuUI();
+    $('submitRecheck').addEventListener('click',openRecheckConfirm);
+    $('confirmRecheckBtn').addEventListener('click',finalizeRecheck);
+    $('backRecheckBtn').addEventListener('click',closeRecheckConfirm);
+    $('closeRecheckConfirm').addEventListener('click',closeRecheckConfirm);
+
+    window.__ANAPHYLAXIS_APP_TEST__={deriveAssessment,imDose,infusionRate,showView,showMenuUI,expandSection};
+  })();
+  </script>
+<script>
+/* ============================================================
+   HUB: nút "‹" quay lại Vdoctor Hub (cùng origin thì lùi lịch sử).
+   ============================================================ */
+function goToHub(){
+  try{
+    if(document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname === '/' && history.length > 1){
+      history.back();
+      return;
+    }
+  }catch(e){}
+  location.href = '/';
+}
+(function(){
+  var btnHub = document.getElementById('btnHub');
+  if(btnHub) btnHub.addEventListener('click', goToHub);
+})();
+
+/* ============================================================
+   MẠNG: nhãn trực tuyến/ngoại tuyến trên banner (chuẩn chung, như
+   Vdoctor Hub và các app đã đồng bộ header: mlct, tăng kali...).
+   ============================================================ */
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+(function(){
+  var pill = document.getElementById('netPill'), pillText = document.getElementById('netPillText');
+  if(!pill) return;
+  function mang(){
+    var on = navigator.onLine !== false;
+    pill.className = 'net-pill ' + (on ? 'on' : 'off');
+    if(pillText) pillText.textContent = on ? 'Trực tuyến' : 'Ngoại tuyến';
+  }
+  window.addEventListener('online', mang);
+  window.addEventListener('offline', mang);
+  mang();
+})();
+
+/* ============================================================
+   AUTH: đồng bộ trạng thái đăng nhập với Vdoctor Hub qua /api/me
+   (Hub xử lý OAuth + session cookie cùng origin, app con chỉ đọc).
+   ============================================================ */
+var AUTH_STATE = { checked: false, user: null };
+
+function refreshAuthState(){
+  return Promise.resolve(new Response(null,{status:404}))
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      AUTH_STATE.user = (data && data.ok && data.user) ? data.user : null;
+      AUTH_STATE.checked = true;
+      return AUTH_STATE.user;
+    })
+    .catch(function(){
+      AUTH_STATE.user = null;
+      AUTH_STATE.checked = true;
+      return null;
+    });
+}
+
+(function(){
+  var btn = document.getElementById('authBtn');
+  if(!btn) return;
+  btn.href = '/api/auth/login?next=' + encodeURIComponent(location.pathname);
+  refreshAuthState().then(function(user){
+    if(user){
+      btn.classList.add('logged-in');
+      btn.removeAttribute('href');
+      var av = (user.avatar_url && /^https?:\/\//.test(user.avatar_url))
+        ? '<img class="avatar" src="' + esc(user.avatar_url) + '" alt="">'
+        : '';
+      var displayName = user.name || user.email || 'Tài khoản';
+      btn.innerHTML = av + '<span>' + esc(displayName) + '</span>';
+      btn.addEventListener('click', function(){
+        fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' })
+          .then(function(){ location.reload(); });
+      });
+    } else {
+      btn.textContent = 'Đăng nhập';
+    }
+    btn.classList.remove('hidden');
+  });
+})();
+
+/* ============================================================
+   PULL-TO-REFRESH (tự viết bằng touch event – Safari/iOS và chế độ
+   standalone không hỗ trợ kéo-làm-mới gốc đồng đều). Đồng bộ cách làm
+   với Vdoctor Hub. Không kích hoạt khi đang mở modal (đang cấp cứu).
+   ============================================================ */
+(function(){
+  var THRESHOLD = 70, MAX_PULL = 120;
+  var indicator = document.getElementById('ptrIndicator');
+  var spinner = document.getElementById('ptrSpinner');
+  if(!indicator) return;
+  var startY = 0, pull = 0, pulling = false, refreshing = false;
+  function topNow(){ return window.scrollY || document.documentElement.scrollTop || 0; }
+  function blocked(){ return document.body.classList.contains('modal-open'); }
+  function setPull(px, animate){
+    pull = px;
+    indicator.classList.toggle('animate', !!animate);
+    indicator.style.transform = 'translate(-50%,' + (px - 60) + 'px)';
+  }
+  document.addEventListener('touchstart', function(e){
+    if(refreshing || blocked()){ pulling = false; return; }
+    pulling = topNow() <= 0;
+    startY = e.touches[0].clientY;
+  }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    if(!pulling || refreshing) return;
+    var dy = e.touches[0].clientY - startY;
+    if(dy <= 0 || topNow() > 0){
+      pulling = false;
+      indicator.classList.remove('visible');
+      setPull(0, true);
+      return;
+    }
+    indicator.classList.add('visible');
+    setPull(Math.min(dy * 0.5, MAX_PULL), false);
+  }, {passive:true});
+  document.addEventListener('touchend', function(){
+    if(!pulling || refreshing) return;
+    pulling = false;
+    if(pull >= THRESHOLD){
+      refreshing = true;
+      spinner.classList.add('spin');
+      setPull(46, true);
+      setTimeout(function(){ location.reload(); }, 200);
+    } else {
+      indicator.classList.remove('visible');
+      setPull(0, true);
+    }
+  }, {passive:true});
+})();
+</script>
+<meta charset="utf-8">
+<!-- Cloudflare Web Analytics — nhúng qua platform-ui-snippet.html nên tự
+     động có mặt trên Hub và mọi app con (không cần gắn riêng từng app). -->
+
+<!-- ============================================================
+     VDOCTOR PLATFORM UI (dùng chung toàn nền tảng — nhúng thẳng vào
+     vdoctor-hub.html VÀ tiêm qua proxy vào mọi app con, xem
+     build_pwa_worker_vdoctor.py hàm proxyApp()/injectPlatformUI()).
+     Gồm: (1) popup tuyên bố y khoa mỗi lần vào app/web, (2) banner
+     nhắc cài PWA sau khi dùng xong 1 lượt tính toán trong app con —
+     bấm "Cài đặt" sẽ điều hướng sang trang cố định /tai-xuong (xem
+     build_pwa_worker_vdoctor.py) thay vì mở modal. Thanh nav chân
+     trang (Trang chủ/Chính sách/Vdoctor/Tải xuống/Thống kê) là 1
+     snippet RIÊNG — xem vdoctor-nav-snippet.html — không nằm trong
+     file này. Toàn bộ CSS/JS ở đây đặt tên tiền tố "vdp-"/"vdp"/"VDP"
+     để không đụng biến/class của từng app con.
+     ============================================================ -->
+<style>
+:root{
+  --vdp-primary:#1f6feb;
+  --vdp-primary-dark:#1757b8;
+  --vdp-card:#ffffff;
+  --vdp-border:#e4e7ec;
+  --vdp-text:#152033;
+  --vdp-muted:#667085;
+  --vdp-warn-bg:#fff8e6;
+  --vdp-warn-text:#7a4b00;
+  --vdp-shadow:0 18px 60px rgba(16,24,40,.20);
+}
+.vdp-overlay{
+  position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;
+  padding:20px;background:rgba(15,23,42,.54);backdrop-filter:blur(4px);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+.vdp-overlay.open{display:flex;}
+/* Logo / ten app o dau trang app-mini: bam la ve trang chu Vdoctor.
+   :focus-visible chu khong phai :focus — the nay gio co tabindex nen bam
+   chuot vao cung "focus", ve vien moi lan bam thi nhin nhu loi. */
+.vdp-ve-nha{cursor:pointer;}
+.vdp-ve-nha:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px;}
+.vdp-modal{
+  width:min(620px,100%);max-height:calc(100vh - 40px);overflow:auto;
+  background:var(--vdp-card);border-radius:18px;box-shadow:var(--vdp-shadow);
+  border:1px solid rgba(255,255,255,.4);color:var(--vdp-text);
+}
+.vdp-modal-head{padding:24px 24px 16px;border-bottom:1px solid var(--vdp-border);}
+.vdp-eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--vdp-primary);margin-bottom:7px;}
+.vdp-modal-head h2{margin:0;font-size:22px;line-height:1.25;}
+.vdp-modal-body{padding:20px 24px 8px;}
+.vdp-lead{margin:0 0 16px;font-size:15px;line-height:1.65;}
+.vdp-notice{background:var(--vdp-warn-bg);color:var(--vdp-warn-text);border-radius:14px;padding:14px 15px;font-size:14px;line-height:1.55;margin-bottom:18px;}
+.vdp-points{margin:0;padding-left:20px;}
+.vdp-points li{margin:0 0 10px;line-height:1.55;color:#344054;font-size:14px;}
+.vdp-checks{margin-top:18px;border-top:1px solid var(--vdp-border);padding-top:17px;}
+.vdp-check-row{display:flex;gap:11px;align-items:flex-start;margin-bottom:12px;cursor:pointer;user-select:none;}
+.vdp-check-row input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--vdp-primary);flex:0 0 auto;}
+.vdp-check-main{font-weight:700;font-size:14px;line-height:1.5;}
+.vdp-check-sub{display:block;margin-top:2px;color:var(--vdp-muted);font-weight:400;}
+.vdp-modal-actions{display:flex;gap:10px;justify-content:flex-end;padding:16px 24px 24px;}
+/* Nut phu cho cac hop co HAI lua chon. Hub co san lop nay trong file
+   rieng cua no; snippet dung chung thi phai tu mang theo. */
+.vdp-btn-phu{border-radius:12px;padding:11px 16px;font-weight:700;font-size:14px;
+  cursor:pointer;border:1px solid var(--vdp-border);background:transparent;
+  color:inherit;font-family:inherit;flex:0 0 auto;}
+.vdp-btn{border-radius:12px;padding:11px 16px;font-weight:750;font-size:14px;cursor:pointer;border:1px solid var(--vdp-primary);background:var(--vdp-primary);color:#fff;font-family:inherit;}
+.vdp-btn:hover:not(:disabled){background:var(--vdp-primary-dark);border-color:var(--vdp-primary-dark);}
+.vdp-btn:disabled{opacity:.45;cursor:not-allowed;}
+.vdp-modal-x{border:none;background:none;font-size:18px;line-height:1;cursor:pointer;color:var(--vdp-muted);padding:4px;}
+
+@media (max-width:560px){
+  .vdp-modal-head,.vdp-modal-body{padding-left:18px;padding-right:18px;}
+  .vdp-modal-actions{padding-left:18px;padding-right:18px;}
+  .vdp-modal-head h2{font-size:19px;}
+}
+
+/* ── Banner nhắc cài PWA ── */
+.vdp-install-banner{
+  position:fixed;left:0;right:0;bottom:0;z-index:9998;
+  display:none;align-items:flex-start;gap:12px;
+  background:var(--vdp-card);border-top:1px solid var(--vdp-border);
+  box-shadow:0 -8px 28px rgba(16,24,40,.16);
+  padding:16px 44px 16px 16px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--vdp-text);
+  transform:translateY(100%);transition:transform .28s ease;
+}
+.vdp-install-banner.open{display:flex;transform:translateY(0);}
+@media (min-width:560px){
+  .vdp-install-banner{
+    left:auto;right:20px;bottom:20px;max-width:380px;border-radius:16px;border:1px solid var(--vdp-border);
+    box-shadow:var(--vdp-shadow);transform:translateY(18px) scale(.98);opacity:0;
+  }
+  .vdp-install-banner.open{transform:translateY(0) scale(1);opacity:1;}
+}
+.vdp-banner-icon{font-size:26px;line-height:1;flex-shrink:0;}
+.vdp-banner-body{flex:1;min-width:0;}
+.vdp-banner-title{font-weight:800;font-size:14.5px;margin-bottom:2px;}
+.vdp-banner-desc{font-size:12.5px;color:var(--vdp-muted);line-height:1.5;margin-bottom:10px;}
+.vdp-banner-remember{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--vdp-muted);cursor:pointer;user-select:none;margin-bottom:10px;}
+.vdp-banner-remember input{width:14px;height:14px;accent-color:var(--vdp-primary);}
+.vdp-banner-cta{border:none;background:var(--vdp-primary);color:#fff;font-weight:750;font-size:13px;border-radius:10px;padding:8px 14px;cursor:pointer;font-family:inherit;}
+.vdp-banner-cta:hover{background:var(--vdp-primary-dark);}
+.vdp-banner-close{position:absolute;top:10px;right:10px;border:none;background:none;font-size:15px;color:var(--vdp-muted);cursor:pointer;padding:6px;line-height:1;}
+
+/* Modal hướng dẫn cài đặt (vdp-install-*) đã chuyển thành 1 trang cố định
+   /tai-xuong (xem build_pwa_worker_vdoctor.py) — không còn mở modal ở đây
+   nữa, banner bên dưới điều hướng thẳng tới trang đó. */
+
+/* ── Banner báo đổi tên miền (chỉ hiện trên *.workers.dev cũ) ── */
+.vdp-migrate{
+  position:fixed;top:0;left:0;right:0;z-index:10001;
+  display:none;gap:11px;align-items:flex-start;
+  background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;
+  padding:12px 42px 12px 14px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  box-shadow:0 4px 18px rgba(16,24,40,.28);
+}
+.vdp-migrate.open{display:flex;}
+.vdp-migrate-icon{font-size:20px;line-height:1.15;flex-shrink:0;}
+.vdp-migrate-body{flex:1;min-width:0;}
+.vdp-migrate-title{font-weight:800;font-size:14px;margin-bottom:3px;}
+.vdp-migrate-desc{font-size:12.5px;line-height:1.5;opacity:.93;margin-bottom:9px;}
+.vdp-migrate-cta{
+  display:inline-block;background:#fff;color:#1E3A8A;font-weight:800;font-size:13px;
+  border-radius:9px;padding:8px 14px;text-decoration:none;font-family:inherit;white-space:nowrap;
+}
+.vdp-migrate-cta:hover{background:#EAF1FF;}
+.vdp-migrate-x{
+  position:absolute;top:8px;right:10px;border:none;background:none;color:#fff;opacity:.7;
+  font-size:15px;cursor:pointer;padding:6px;line-height:1;font-family:inherit;
+}
+.vdp-migrate-x:hover{opacity:1;}
+@media (min-width:760px){
+  .vdp-migrate{align-items:center;}
+  .vdp-migrate-body{display:flex;align-items:center;gap:16px;}
+  .vdp-migrate-desc{margin-bottom:0;}
+}
+/* ── Pop-up "Mở bằng trình duyệt" (18/12/2026, vòng 2 19/12/2026) — chỉ
+   khi đang ở trong app trung gian (Zalo, Messenger...). Nằm TRÊN mọi lớp. ── */
+#vdpMoTrinhDuyet{z-index:10003;}
+.vdp-mtd{width:min(440px,100%);position:relative;}
+.vdp-mtd .vdp-modal-head{padding-right:52px;}
+.vdp-mtd-x{position:absolute;top:14px;right:14px;font-size:20px;padding:8px;}
+.vdp-mtd-buoc{margin:2px 0 0;padding-left:22px;display:none;}
+.vdp-mtd-buoc.chon{display:block;}
+.vdp-mtd-buoc li{margin:0 0 9px;line-height:1.55;font-size:14.5px;color:#344054;}
+.vdp-mtd-ghi{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--vdp-warn-text);
+  background:var(--vdp-warn-bg);border-radius:10px;padding:9px 11px;}
+/* Hai che do: "chinh" (moi vao) va "dang-nhap" (bam Dang nhap). */
+.vdp-mtd-dn{display:none;}
+.vdp-mtd.dang-nhap .vdp-mtd-dn{display:block;}
+.vdp-mtd.dang-nhap span.vdp-mtd-dn{display:inline;}
+.vdp-mtd.dang-nhap .vdp-mtd-chinh{display:none;}
+.vdp-mtd .vdp-modal-actions{flex-wrap:wrap;position:sticky;bottom:0;background:var(--vdp-card);
+  border-top:1px solid var(--vdp-border);padding-top:14px;padding-bottom:18px;}
+.vdp-mtd .vdp-modal-actions button{flex:1 1 120px;white-space:nowrap;padding-left:10px;padding-right:10px;}
+</style>
+
+<div class="vdp-overlay" id="vdpDisclaimerOverlay" role="dialog" aria-modal="true" aria-labelledby="vdpDisclaimerTitle">
+  <div class="vdp-modal">
+    <div class="vdp-modal-head">
+      <div class="vdp-eyebrow">Xác nhận trước khi sử dụng</div>
+      <h2 id="vdpDisclaimerTitle">Công cụ hỗ trợ, không thay thế đánh giá lâm sàng</h2>
+    </div>
+    <div class="vdp-modal-body">
+      <p class="vdp-lead">Các thang điểm và gợi ý trên Hỗ trợ LS được thiết kế để <strong>hỗ trợ tra cứu và ra quyết định</strong>, không nên được sử dụng như một chỉ định điều trị độc lập.</p>
+      <ul class="vdp-points">
+        <li><strong>Công cụ chỉ là công cụ.</strong> Một thang điểm không thể phản ánh đầy đủ toàn bộ tình trạng của từng người bệnh.</li>
+        <li><strong>Phác đồ có thể khác nhau giữa các cơ sở.</strong> Không nên áp dụng máy móc một kết quả cho mọi bệnh nhân.</li>
+        <li><strong>Người sử dụng cần tự kiểm chứng và chịu trách nhiệm chuyên môn</strong> khi diễn giải kết quả, bao gồm kiểm tra dữ liệu đầu vào, chống chỉ định và khuyến cáo liên quan.</li>
+      </ul>
+      <div class="vdp-checks">
+        <label class="vdp-check-row">
+          <input type="checkbox" id="vdpProCheck">
+          <span class="vdp-check-main">Tôi xác nhận mình có kiến thức chuyên môn y tế phù hợp để sử dụng và diễn giải kết quả từ công cụ này.</span>
+        </label>
+        <label class="vdp-check-row">
+          <input type="checkbox" id="vdpRememberCheck">
+          <span class="vdp-check-main">Không nhắc lại trên thiết bị này</span>
+        </label>
+      </div>
+    </div>
+    <div class="vdp-modal-actions">
+      <button class="vdp-btn" id="vdpContinueBtn" type="button" disabled="">Tôi hiểu và tiếp tục</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cong dang nhap DUNG CHUNG cho app con. Id co y KHAC
+     #vdpMemberGateOverlay cua vdoctor-hub.html: snippet nay duoc nhet vao
+     chinh hub nua, trung id la hai phan tu cung ten trong mot trang. -->
+<div class="vdp-overlay" id="vdpGateDangNhap" role="dialog" aria-modal="true" aria-labelledby="vdpGateDangNhapTitle">
+  <div class="vdp-modal" style="width:min(420px,100%)">
+    <div class="vdp-modal-head">
+      <div class="vdp-eyebrow" id="vdpGateDangNhapEyebrow">Chỉ dành cho thành viên</div>
+      <h2 id="vdpGateDangNhapTitle">Cần đăng nhập để tiếp tục</h2>
+    </div>
+    <div class="vdp-modal-body">
+      <p class="vdp-lead" id="vdpGateDangNhapLead">Tính năng này chỉ sử dụng cho member, vui lòng
+        đăng nhập bằng Google để tiếp tục sử dụng.</p>
+    </div>
+    <div class="vdp-modal-actions">
+      <button class="vdp-btn-phu" id="vdpGateDangNhapSau" type="button">Để sau</button>
+      <button class="vdp-btn" id="vdpGateDangNhapVao" type="button">Đăng nhập</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pop-up "Mo bang trinh duyet" (18/12/2026, vong 2 19/12/2026 —
+     patch-mo-trinh-duyet-2.py). Hai che do: chinh (moi vao, moi tab mot lan)
+     va dang-nhap (bam Dang nhap, moi lan bam). Chu dien bang JS. -->
+<div class="vdp-overlay" id="vdpMoTrinhDuyet" role="dialog" aria-modal="true" aria-labelledby="vdpMtdTieuDe">
+  <div class="vdp-modal vdp-mtd" id="vdpMtdHop">
+    <button class="vdp-modal-x vdp-mtd-x" id="vdpMtdDong" aria-label="Đóng" type="button">✕</button>
+    <div class="vdp-modal-head">
+      <div class="vdp-eyebrow">Mở bằng trình duyệt</div>
+      <h2 id="vdpMtdTieuDe"><span class="vdp-mtd-chinh">Bạn đang mở ứng dụng trong <span class="vdp-mtd-app">một ứng dụng khác</span></span><span class="vdp-mtd-dn">Vui lòng truy cập bằng trình duyệt để đăng nhập</span></h2>
+    </div>
+    <div class="vdp-modal-body">
+      <div class="vdp-mtd-chinh">
+        <p class="vdp-lead">Trình duyệt bên trong <b class="vdp-mtd-app">ứng dụng này</b> không cài được ứng dụng
+          và không nhận được thông báo bài mới. Mở bằng <b class="vdp-mtd-td">trình duyệt</b> để dùng đầy đủ.</p>
+        <ol class="vdp-mtd-buoc" data-he="ios">
+          <li>Bấm nút <b>•••</b> ở góc màn hình.</li>
+          <li>Chọn <b>Mở bằng trình duyệt</b>.</li>
+          <li>Bấm nút Chia sẻ <b>⬆︎</b> → <b>Thêm vào MH chính</b> để cài app.</li>
+        </ol>
+        <ol class="vdp-mtd-buoc" data-he="android">
+          <li>Bấm nút <b>⋮</b> ở góc trên bên phải.</li>
+          <li>Chọn <b>Mở bằng trình duyệt</b>.</li>
+          <li>Bấm <b>⋮</b> → <b>Cài đặt ứng dụng</b>.</li>
+        </ol>
+      </div>
+      <p class="vdp-lead vdp-mtd-dn">Google không cho đăng nhập bên trong <b class="vdp-mtd-app">ứng dụng này</b>.
+        Bấm <b>Mở trình duyệt</b> để đăng nhập ở đó.</p>
+      <p class="vdp-mtd-ghi" id="vdpMtdGhi" hidden=""></p>
+    </div>
+    <div class="vdp-modal-actions">
+      <button class="vdp-btn-phu" id="vdpMtdThoi" type="button">Để sau</button>
+      <button class="vdp-btn" id="vdpMtdMo" type="button">Mở trình duyệt</button>
+    </div>
+  </div>
+</div>
+<div class="vdp-migrate" id="vdpMigrateBanner" role="alert">
+  <button class="vdp-migrate-x" id="vdpMigrateClose" aria-label="Đóng" type="button">✕</button>
+  <div class="vdp-migrate-icon">📢</div>
+  <div class="vdp-migrate-body">
+    <div>
+      <div class="vdp-migrate-title">Ứng dụng đã chuyển sang địa chỉ mới</div>
+      <div class="vdp-migrate-desc" id="vdpMigrateDesc"></div>
+    </div>
+    <a class="vdp-migrate-cta" id="vdpMigrateCta" href="index.html">Mở địa chỉ mới ›</a>
+  </div>
+</div>
+
+<div class="vdp-install-banner" id="vdpInstallBanner" role="dialog" aria-live="polite">
+  <button class="vdp-banner-close" id="vdpBannerClose" aria-label="Đóng" type="button">✕</button>
+  <div class="vdp-banner-icon">📲</div>
+  <div class="vdp-banner-body">
+    <div class="vdp-banner-title">Cài ứng dụng trên điện thoại</div>
+    <div class="vdp-banner-desc">để dùng công cụ lâm sàng và nhận thông báo về cập nhật điều trị mới nhất!</div>
+    <label class="vdp-banner-remember"><input type="checkbox" id="vdpBannerRememberCheck"> Không nhắc lại</label>
+    <button class="vdp-banner-cta" id="vdpBannerCta" type="button">Cài đặt ›</button>
+  </div>
+</div>
+
+<style>
+/* Khoa cuon dung chung — xem bo dem ngay ben duoi. */
+html.scroll-locked{overflow:hidden;}
+</style>
+<script>
+/* ── KHOÁ CUỘN DÙNG CHUNG ────────────────────────────────────────────
+   Trước đây bốn popup mỗi cái tự bật tắt document.body.style.overflow.
+   Hai popup chồng nhau thì đóng cái sau xoá luôn khoá của cái trước;
+   một popup bị gỡ khỏi DOM mà không chạy nhánh đóng thì khoá nằm lại
+   vĩnh viễn và không có gì gỡ ra được.
+   Bộ đếm này giữ danh sách mã đang khoá, chỉ nhả khi danh sách rỗng.
+   Đặt lớp lên thẻ html chứ không viết inline style lên body, nên đóng
+   popup xong thuộc tính style của body sạch trơn. */
+window.VdoctorKhoaCuon = window.VdoctorKhoaCuon || (function(){
+  /* Dùng object chứ không dùng Set: Set có sẵn ở mọi máy đang hỗ trợ,
+     nhưng object thì không phải nghĩ tới chuyện đó bao giờ nữa. */
+  var dang = {}, dem = 0;
+  function lop(bat){
+    try{ document.documentElement.classList[bat ? 'add' : 'remove']('scroll-locked'); }catch(e){}
+  }
+  return {
+    khoa: function(ma){
+      if(!ma || dang[ma]) return;
+      dang[ma] = 1; dem++; lop(true);
+    },
+    mo: function(ma){
+      if(!ma || !dang[ma]) return;
+      delete dang[ma]; dem--;
+      if(dem <= 0){ dem = 0; lop(false); }
+    },
+    moHet: function(){ dang = {}; dem = 0; lop(false); },
+    dem: function(){ return dem; }
+  };
+})();
+</script>
+
+<!-- ============================================================
+     VDOCTOR TRACKER V2 (Analytics V2 — Release C, 30/08/2026). Dùng
+     CHUNG toàn nền tảng — Hub tự nhúng thẳng bản này (xem
+     inject_tracker_v2() trong build_pwa_worker_vdoctor.py), và được
+     TIÊM vào HTML mọi app con lúc proxy (xem injectTrackerV2() +
+     proxyApp() trong WORKER_TMPL) — giống hệt cơ chế đã dùng cho
+     platform-ui-snippet.html, nên sửa file NÀY rồi build lại là áp
+     dụng cho toàn bộ app con, không cần đụng vào source của từng app.
+
+     Nhiệm vụ: sinh visitor_id/session_id (DÙNG CHUNG 1 khoá localStorage/
+     sessionStorage với modal onboarding ở vdoctor-hub.html — 2 bên luôn
+     ra cùng 1 giá trị vì chạy chung 1 origin vdoctor.icu sau khi proxy),
+     ghi event vào hàng đợi IndexedDB TRƯỚC khi gửi (không mất event khi
+     mất mạng), rồi gửi theo lô qua POST /api/track/batch khi: vừa mở
+     trang, có mạng lại, hàng đợi cục bộ đạt 20 event, hoặc trang chuyển
+     nền. Tự bắn "app_open" ngay khi tải xong — mọi app (Hub + app con)
+     đều được đếm mà KHÔNG cần sửa source riêng của app đó.
+
+     KHÔNG đụng /api/track cũ (route + bảng "events" cũ vẫn chạy song
+     song, xem apiTrack()) — đây là pipeline HOÀN TOÀN MỚI, độc lập.
+     ============================================================ -->
+
+
+
+
+
+<script id="drdtt-phanve-nav-fix">
+(function(){
+  var TITLES = {
+    'huong-dan-lieu-dau': 'Liều Adrenalin Tiêm bắp (IM)',
+    'khang-tri': 'Liều Adrenalin tĩnh mạch',
+    'dac-biet': 'Các trường hợp đặc biệt',
+    'sau-on-dinh': 'Theo dõi sau xử trí',
+    'tham-khao': 'Nguồn tham khảo',
+    'ket-qua': 'Liều và hành động'
+  };
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[data-go-view]');
+    if (!a) return;
+    e.preventDefault();
+    var viewId = a.getAttribute('data-go-view');
+    if (viewId === 'ket-qua') {
+      var res = document.getElementById('ket-qua');
+      var badge = document.getElementById('gradeBadge');
+      var assessed = badge && badge.textContent.trim() && badge.textContent.trim() !== '–';
+      if (!assessed) {
+        // Match live vdoctor.icu/phanve: do not show empty "Chưa phân độ" card
+        try { history.replaceState(null, '', '#ket-qua'); } catch (_) {}
+        return;
+      }
+      if (res) {
+        res.classList.remove('hidden');
+        try { history.replaceState(null, '', '#ket-qua'); } catch (_) {}
+        res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
+    var btn = document.querySelector('.menu-item[data-view="' + viewId + '"]');
+    if (btn) {
+      btn.click();
+      var vt = document.getElementById('viewTitle');
+      if (vt && TITLES[viewId]) vt.textContent = TITLES[viewId];
+      try { history.replaceState(null, '', '#' + viewId); } catch (_) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    var sec = document.getElementById(viewId);
+    if (sec) {
+      document.querySelectorAll('.section.view').forEach(function(v){ v.classList.add('hidden'); });
+      var mc = document.getElementById('menuCard');
+      if (mc) mc.classList.add('hidden');
+      var vb = document.getElementById('viewBar');
+      if (vb) vb.classList.remove('hidden');
+      var vt2 = document.getElementById('viewTitle');
+      if (vt2 && TITLES[viewId]) vt2.textContent = TITLES[viewId];
+      sec.classList.remove('hidden');
+      try { history.replaceState(null, '', '#' + viewId); } catch (_) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+})();
+</script>
+
+<script>document.addEventListener('DOMContentLoaded',function(){
+ const host=window.frameElement
+ if(host?.id==='frame')host.dispatchEvent(new CustomEvent('ue-ready65',{detail:document}))
+},{once:true})</script></body>

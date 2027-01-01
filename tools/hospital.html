@@ -1,0 +1,537 @@
+<!DOCTYPE html><html data-pack67="hospital.html" lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thư viện thuốc</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f3f6fb;--panel:white;--ink:#162741;--dim:#526882;--line:#d7e0ee;--accent:#2659d9;--mint:#087e68;margin:auto;max-width:960px;padding:14px;color:var(--ink);background:var(--bg);font:15px/1.45 system-ui}body.dark{color-scheme:dark;--bg:#101724;--panel:#1c253c;--ink:#eff5ff;--line:#36445c;--dim:#b2c4dd;--accent:#a0bdff;--mint:#83decc}
+h2,p{margin:5px 0 11px}h2{font-size:19px}p,small{color:var(--dim);font-size:14px}button,input,select,textarea{font:inherit;background:var(--panel);color:inherit;min-width:0;border:1px solid var(--line);border-radius:11px;padding:10px;min-height:44px}input,select,textarea{width:100%;font-size:16px}button{font-weight:650;cursor:pointer;color:var(--accent)}.primary{background:#305ee2;border-color:#305ee2;color:white}nav{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}nav button{flex:auto}article,dialog,section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;overflow-wrap:anywhere}#list,.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr))}article{display:flex;flex-direction:column}article nav{margin:auto 0 0}article b{font-size:17px}strong{color:var(--mint);font-size:14px}dialog{width:min(690px,96%);max-height:93dvh;color:inherit}dialog::backdrop{background:#07132999}label{display:block;font-size:14px;font-weight:600;min-width:0}label input,label select,textarea{display:block;margin:5px 0;background:var(--bg);font-weight:400}header{display:flex;align-items:center;justify-content:space-between;gap:6px}header button{border:0;font-size:21px}.error{color:#c94738}.dark .error{color:#ffac98}#review{max-height:25vh;overflow:auto}#review div{padding:7px;border-bottom:1px solid var(--line)}[hidden]{display:none!important}
+#tabs button{font-size:14px;padding:8px 6px}article{padding:12px}article nav{margin-top:8px}article nav button{font-size:14px}article nav button:first-child{background:var(--bg)}article details{padding:9px 0;border-top:1px solid var(--line);margin-top:8px}summary{cursor:pointer;color:var(--accent);font-weight:600}h3{font-size:16px;color:var(--mint);margin:14px 0 7px}textarea{resize:vertical;min-height:70px}fieldset{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;min-width:0}.limits{display:grid;grid-template-columns:minmax(0,1fr) 44px auto 44px minmax(0,1fr);gap:4px;align-items:center}.limits select,.limits input{padding:6px 2px;text-align:center}.limits b{font-size:14px}.limits select{padding-left:4px}#fields input[hidden]{display:none}@media(max-width:375px){.limits{grid-template-columns:1fr 36px auto 36px 1fr;gap:2px}.limits b{font-size:12px}.limits select{padding:0}#fields fieldset{padding:6px}}#bar{background:var(--panel);position:sticky;bottom:-15px;padding:4px 0}#bar button{font-size:14px;padding:8px}#bar p{margin:0}#list{align-items:start}#list article:has(details[open]){grid-column:1/-1}label{display:block;margin-bottom:7px}dialog{overscroll-behavior:contain}dialog header{border-bottom:1px solid var(--line);margin-bottom:10px}
+#fields input[type=file]{padding:8px;font-size:14px}#fields input::file-selector-button{border:none;border-radius:7px;padding:9px;background:var(--panel);color:var(--accent)}#fields .part{background:var(--bg)}#fields .part input,#fields .part textarea{background:var(--panel)}#fields .part textarea{min-height:110px}#fields fieldset header button{font-size:14px;color:var(--accent)}article summary{overflow-wrap:anywhere}
+</style><body>
+<script>document.body.classList.toggle('dark',new URLSearchParams(window.frameElement?.dataset.search67||location.search).get('theme')==='dark')</script>
+<header><h2>Hướng dẫn dùng thuốc</h2><button type="button" id="drive73">Drive và tệp</button></header>
+<input type="search" id="query" placeholder="Tìm hoạt chất, biệt dược, chỉ định…" aria-label="Tìm thuốc">
+<nav id="tabs"><button class="primary">Wiki eMed</button><button>Bơm tiêm điện</button><button>Đã nhập</button><button>Dùng chung</button></nav>
+<strong id="total"></strong><p id="status" role="status"></p><div id="list"></div>
+<dialog id="edit"><form id="form"><header><h2 id="title"></h2><button type="button" id="close" aria-label="Đóng">×</button></header>
+<p id="sub"></p><div id="fields"></div>
+<div id="bar"><p id="err" role="alert" class="error"></p>
+<nav><button type="button" id="del" class="error">Xóa</button><button type="button" id="draft">Lưu nháp</button><button class="primary">Lưu và liên kết</button></nav></div>
+</form></dialog>
+<script>const Hospital=(()=>{
+const wiki=["Abacavir","Acyclovir","Adefovir dipivoxil","Albendazol","Amikacin","Amoxicillin ± acid clavulanic","Ampicillin ± sulbactam","Amphotericin B","Anidulafungin","Artesunat","Atazanavir","Azithromycin","Aztreonam","Caspofungin","Cefaclor","Cefadroxil","Cefalexin","Cefazolin","Cefdinir","Cefepim","Cefixim","Cefoperazon + sulbactam","Cefoperazon","Cefotaxim","Cefpodoxim","Cefprozil","Ceftazidim + avibactam","Ceftazidim","Ceftolozan + tazobactam","Ceftriaxon","Cefuroxim","Ciprofloxacin","Clarithromycin","Clindamycin","Cloramphenicol","Cloroquin","Cloxacillin","Colistin","Daptomycin","Dolutegravir","Doxycyclin","Efavirenz","Elbasvir + grazoprevir","Emtricitabine + tenofovir disoproxil fumarate","Entecavir","Ertapenem","Erythromycin","Ethambutol","Fluconazol","Foscarnet","Fosfomycin","Ganciclovir","Gentamicin","Imipenem + cilastatin + relebactam","Imipenem + cilastatin","Isoniazid","Itraconazol","Ivermectin","Lamivudin","Ledipasvir + sofosbuvir","Ledipasvir","Levofloxacin","Linezolid","Lopinavir + ritonavir","Mebendazol","Meropenem","Metronidazol","Micafungin","Moxifloxacin","Nevirapin","Nitrofurantoin","Norfloxacin","Nystatin","Ofloxacin","Oseltamivir","Oxacillin","Penicillin G","Penicillin V","Piperacillin + tazobactam","Posaconazol","Praziquantel","Primaquin","Pyrazinamid","Quinin sulfat","Ribavirin","Rifampicin","Ritonavir","Saquinavir","Secnidazol","Sofosbuvir + velpatasvir","Sofosbuvir","Spiramycin","Streptomycin","Teicoplanin","Tenofovir alafenamide","Tenofovir disoproxil fumarate","Ticarcillin + clavulanat","Tigecyclin","Tobramycin","Triclabendazol","Trimethoprim + sulfamethoxazol","Valacyclovir","Valganciclovir","Vancomycin","Voriconazol","Zidovudin"],packs=[["Dobutamin","dobutamin",["250mg/5ml"]],["Noradrenalin","noradrenalin",["1mg/1ml","4mg/4ml","5mg/5ml"]],["Adrenalin","adrenalin",["1mg/1ml"]],["Lidocain 2%","lidocain",["40mg/2ml"]],["Amiodarone","amiodarone",["150mg/3ml"]],["Octreotide (XHTH do vỡ giãn TMTQ)","octreotide",["100mcg/1ml"]],["Diaphylin (Aminophylline)","diaphylin",["240mg/5ml"]],["Terbutalin","terbutalin",["1mg/1ml"]],["Nicardipine","nicardipine",["10mg/10ml"]],["Nitroglycerin","nitroglycerin",["5mg/5ml"]],["Esomeprazole (XHTH do loét)","esomeprazole",["40mg"]],["Pantoprazole (XHTH do loét)","pantoprazole",["40mg"]],["Midazolam","midazolam",["15 mg / 3 mL · 5 mg/mL","5 mg / 1 mL · 5 mg/mL","10 mg / 2 mL · 5 mg/mL","50 mg / 10 mL · 5 mg/mL","2 mg / 2 mL · 1 mg/mL","5 mg / 5 mL · 1 mg/mL","10 mg / 10 mL · 1 mg/mL","50 mg / 50 mL · 1 mg/mL","10 mg / 5 mL · 2 mg/mL","50 mg / 25 mL · 2 mg/mL","100 mg / 50 mL · 2 mg/mL"]],["Fentanyl","fentanyl",["100 mcg / 2 mL · 50 mcg/mL","250 mcg / 5 mL · 50 mcg/mL","500 mcg / 10 mL · 50 mcg/mL","1000 mcg / 20 mL · 50 mcg/mL"]],["Atropine","atropine",["0,25 mg / 1 mL · 0,25 mg/mL","0,6 mg / 1 mL · 0,6 mg/mL","1 mg / 1 mL · 1 mg/mL","8 mg / 20 mL · 0,4 mg/mL"]],["Digoxin","digoxin",["500 mcg / 2 mL · 250 mcg/mL"]]]
+const key='uniease.formulary.1', fields=['Mã thuốc','Biệt dược','Hoạt chất','Hàm lượng / quy cách','Dạng bào chế','Đường dùng','Nhà sản xuất','Ghi chú']
+const fold=s=>s.trim().normalize('NFC').toLowerCase().replace(/\s+/g,' ')
+const search=s=>fold(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
+function validate(a){
+ if(!Array.isArray(a)||a.length!==fields.length)throw Error('Cần đủ 8 cột theo mẫu.')
+ return a.map((v,i)=>{
+  if(typeof v!=='string'||v.length>500||/^[\s]*[=+@-]|[\x00-\x1f]/.test(v))throw Error('Kiểm tra cột '+fields[i]+' (tối đa 500 ký tự, không dùng công thức hoặc xuống dòng).')
+  if(!v.trim()&&i<6)throw Error('Thiếu '+fields[i])
+  return v.trim()
+ })
+}
+function read(){const a=JSON.parse(localStorage.getItem(key)||'[]');return a.map(validate)}
+function safe(){try{return read()}catch{return []}}
+function wikiId(a){return wiki.findIndex(n=>fold(n)===fold(a[2]))+1}
+function pack(a){
+ if(!['tĩnh mạch','iv','tiêm tĩnh mạch','truyền tĩnh mạch'].includes(fold(a[5])))return
+ const d=packs.find(([n])=>fold(n)===fold(a[2]))
+ if(!d)return
+ const strength=v=>fold(v.split(' · ')[0]).replace(/ /g,'').replace(',','.').replace(/[μµ]g/g,'mcg')
+ const i=d[2].findIndex(x=>strength(x)===strength(a[3])&&(a[3].includes(' · ')?x===a[3]:true))
+ if(i>=0)return {id:d[1],i,label:d[2][i]}
+}
+function csv(a){return '\uFEFF'+[fields,...a].map(row=>row.map(s=>'"'+s.replaceAll('"','""')+'"').join(',')).join('\r\n')}
+function parse(s,old){
+ const lines=s.replace(/^\uFEFF/,'').split(/\r\n?|\n/).filter(l=>l.trim())
+ if(!lines.length)throw Error('Chưa có dữ liệu.')
+ const sep=['\t',';',','].find(k=>lines[0].split(k).length===8)
+ if(!sep)throw Error('Cần hàng tiêu đề và 8 cột theo mẫu.')
+ const seen=new Set(old.map(r=>fold(r[0])))
+ const result=[]
+ for(const [n,l] of lines.entries()){
+  const row=[];let cell='',quote=false
+  for(let i=0;i<l.length;i++){
+   if(l[i]==='"'){if(quote&&l[i+1]==='"'){cell+='"';i++}else quote=!quote}
+   else if(!quote&&l[i]===sep){row.push(cell);cell=''}
+   else cell+=l[i]
+  }
+  row.push(cell)
+  if(!n){if(row.some((x,i)=>x.trim()!==fields[i])||row.length!==8)throw Error('Hàng tiêu đề chưa đúng mẫu.');continue}
+  try{
+   if(quote)throw Error('Dấu ngoặc kép chưa đóng.')
+   const a=validate(row),id=fold(a[0])
+   if(seen.has(id))throw Error('Trùng mã thuốc '+a[0])
+   seen.add(id);result.push(a)
+  }catch(e){throw Error('Dòng '+(n+1)+' · '+e.message)}
+ }
+ if(!result.length)throw Error('Chưa có dòng thuốc dưới tiêu đề.')
+ return result
+}
+return {key,read,safe,fields,validate,search,fold,pack,packs,wiki,wikiId,parse,csv}
+})()
+</script><script>// Separate, locally authored guidance. Never change calculator inputs or built-in regimens.
+const Guide=(()=>{
+ const key='uniease.drug-guides.v1'
+ const labels={why:'Chỉ định',audience:'Đối tượng',route:'Đường dùng',pack:'Quy cách bơm tiêm điện',contra:'Chống chỉ định',caution:'Thận trọng và tương tác',start:'Liều khởi đầu / liều nạp',maintain:'Liều duy trì và khoảng cách dùng',adjust:'Chỉnh liều, mục tiêu và giới hạn',prepare:'Hoàn nguyên và lượng thuốc cần lấy',fluid:'Dung môi và thể tích cuối',concentration:'Nồng độ sau pha và đơn vị',give:'Cách dùng, tốc độ và thời gian truyền',stable:'Tương hợp, độ ổn định và bảo quản',monitor:'Theo dõi và khi cần đánh giá lại',source:'Nguồn, phiên bản và trang',date:'Ngày đối chiếu'}
+ const read=()=>JSON.parse(localStorage.getItem(key)||'[]')
+ const publicData=()=>JSON.parse(localStorage.getItem(key+'.public76')||'{"version":0,"rows":[]}')
+ const common=()=>[...publicData().rows.map(g=>({...g,shared73:true,public76:true})),...JSON.parse(localStorage.getItem(key+'.shared')||'[]').map(g=>({...g,shared73:true}))]
+ const all=()=>{
+  const mine=read(),ids=new Set(mine.filter(g=>g.ready).map(g=>g.uid))
+  return [...mine,...common().filter(g=>!ids.has(g.uid))]
+ }
+ function files(mode,key,value){
+  return new Promise((resolve,reject)=>{
+   const req=indexedDB.open('uniease.guide-pdfs',1)
+   req.onupgradeneeded=()=>req.result.createObjectStore('pdf')
+   req.onerror=()=>reject(req.error)
+   req.onsuccess=()=>{
+    const db=req.result
+    try{
+     const tx=db.transaction('pdf',mode==='get'?'readonly':'readwrite')
+     const table=tx.objectStore('pdf')
+     const op=mode==='put'?table.put(value,key):table[mode](key)
+     tx.oncomplete=()=>resolve(op.result)
+     tx.onabort=()=>reject(tx.error)
+    }catch(e){reject(e)}finally{db.close()}
+   }
+  })
+ }
+ async function storePDF(f){
+  if(!f.name.toLowerCase().endsWith('.pdf')||await f.slice(0,5).text()!=='%PDF-')throw Error('Tệp không có định dạng PDF hợp lệ.')
+  const key=crypto.randomUUID()
+  await files('put',key,f.slice(0,f.size,'application/pdf'))
+  return {key,name:f.name}
+ }
+ function pdfLink(box,pdf){
+  if(!pdf)return
+  const wrap=add(box,'div','')
+  wrap.style.cssText='margin:10px 0;overflow-wrap:anywhere'
+  const btn=add(wrap,'button','Mở PDF · '+pdf.name)
+  btn.type='button';btn.style.cssText='color:var(--blue,var(--accent,inherit));text-align:left;max-width:100%;white-space:normal;overflow-wrap:anywhere;min-height:44px'
+  btn.onclick=async()=>{
+   const tab=window.open('about:blank','_blank')
+   if(tab)tab.opener=null
+   try{
+    const blob=await files('get',pdf.key)
+    if(!blob)throw Error()
+    const url=URL.createObjectURL(blob)
+    wrap.querySelector('a')?.remove()
+    const download=add(wrap,'a','Tải PDF')
+    download.style.display='block'
+    download.download=pdf.name;download.href=url
+    if(tab)tab.location.replace(url)
+    else download.click()
+    setTimeout(()=>{URL.revokeObjectURL(url);download.remove()},120000)
+   }catch{tab?.close();btn.textContent='Không mở được PDF trên thiết bị này. Hãy kiểm tra tệp trong thư viện.'}
+  }
+ }
+ const oldFields=['adjust','give','prepare','fluid','concentration','stable']
+ function sections(g){return g.parts??oldFields.filter(k=>g[k]).map(k=>({title:labels[k],body:g[k]}))}
+
+ function active(id){try{return all().filter(g=>{try{return g.id===id&&g.ready&&valid(g)}catch{return false}})}catch{return []}}
+ function bounds(b){
+  const num=v=>/^\d+(?:[.,]\d+)?$/.test(v)?Number(v.replace(',','.')):NaN
+  const l=b.low===''?-Infinity:num(b.low),h=b.high===''?Infinity:num(b.high)
+  if(!(h>0&&h>l&&(l===-Infinity||Number.isFinite(l))&&(b.high===''||Number.isFinite(h))))throw Error('Kiểm tra cận của khoảng. Cận trên phải lớn hơn cận dưới.')
+  return [l,h]
+ }
+ function ordered(bands){
+  const sorted=[...bands].sort((a,b)=>bounds(a)[0]-bounds(b)[0])
+  sorted.forEach((b,i)=>{
+   const [l,h]=bounds(b)
+   if(i){
+    const prev=sorted[i-1],end=bounds(prev)[1]
+    if(end>l||end===l&&prev.closed&&!b.open)throw Error('Hai khoảng trùng nhau. Kiểm tra cả dấu bằng ở mốc chuyển liều.')
+   }
+  })
+  return sorted
+ }
+ function band(g,x){
+  if(!Number.isFinite(x)||x<=0)return
+  return ordered(g.bands).find(b=>{const [l,h]=bounds(b);return (x>l||!b.open&&x===l)&&(x<h||b.closed&&x===h)})
+ }
+ const metric=g=>g.metric||'CrCl'
+ const unit=g=>metric(g)==='eGFR'?'mL/phút/1,73 m²':'mL/phút'
+ const range=(b,g={})=>(b.low?b.low+(b.open?' < ':' ≤ '):'')+metric(g)+(b.high?(b.closed?' ≤ ':' < ')+b.high:'')+' '+unit(g)+(!b.low&&!b.high?' · Không giới hạn hai cận':'')
+ function brandName(g,name){
+  return (g.brand||'').replace(/\*\*([^*]+)\*\*/g,'$1').trim()||name+' (chưa đặt tên biệt dược)'
+ }
+ function valid(g){
+  const renal=g.id.startsWith('w')
+  if(renal&&!['CrCl','eGFR'].includes(metric(g)))throw Error('Chọn CrCl hoặc eGFR.')
+  if(!renal&&g.parts?.some(p=>!p.title||(!p.body&&!p.images?.length)))throw Error('Nhập tiêu đề và thêm nội dung hoặc ảnh cho từng mục hoặc xóa mục không dùng.')
+  if(g.date>new Date().toLocaleDateString('sv-SE'))throw Error('Ngày đối chiếu không được ở tương lai.')
+  if(renal){
+   ordered(g.bands)
+   return true
+  }
+  for(const f of ['why','route','contra','caution','monitor','source','date','start','maintain']){
+   if(!g[f]?.trim())throw Error('Cần điền “'+labels[f]+'” hoặc lưu nháp.')
+  }
+  return true
+ }
+ function add(p,tag,text){const a=document.createElement(tag);a.textContent=text;p.append(a);return a}
+ function line(p,label,value){
+  if(!value)return
+  const b=add(p,'div','');b.style.cssText='margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere'
+  add(b,'b',label).style.display='block'
+  add(b,'span',value)
+ }
+ async function photo(box,image){
+  const slot=add(box,'div','Đang mở ảnh…')
+  slot.style.cssText='margin:8px 0;overflow-wrap:anywhere'
+  try{
+   const blob=image.file||await files('get',image.key)
+   if(!blob)throw Error()
+   const img=new Image(),url=URL.createObjectURL(blob)
+   try{img.src=url;await img.decode()}finally{URL.revokeObjectURL(url)}
+   img.alt=image.name||'Ảnh hướng dẫn'
+   img.style.cssText='display:block;max-width:100%;height:auto;max-height:300px;object-fit:contain;margin:auto'
+   slot.replaceChildren()
+   const view=add(slot,'button','')
+   view.type='button';view.style.cssText='display:block;width:100%;padding:3px;cursor:zoom-in'
+   view.append(img)
+   view.onclick=()=>{
+    const dlg=add(document.body,'dialog','')
+    dlg.style.cssText='width:96vw;max-width:96vw;height:92vh;max-height:92vh;overflow:auto;padding:8px'
+    const close=add(dlg,'button','Đóng ảnh')
+    close.style.cssText='position:sticky;top:0;left:0;z-index:1;min-height:44px;background:var(--panel,white);color:var(--accent,#285248)'
+    close.onclick=()=>dlg.close()
+    dlg.append(img)
+    img.style.maxHeight='none';img.style.cursor='zoom-in'
+    img.onclick=()=>{img.style.maxWidth=img.style.maxWidth==='none'?'100%':'none'}
+    dlg.onclose=()=>{img.style.maxWidth='100%';img.style.maxHeight='300px';img.onclick=null;view.append(img);dlg.remove()}
+    dlg.showModal()
+   }
+  }catch{slot.textContent='Không đọc được ảnh '+image.name+'. Kiểm tra lại tệp trên thiết bị.'}
+ }
+ function showDoses(box,b){
+  line(box,labels.start,b.start||'Chưa nhập')
+  line(box,labels.maintain,b.maintain||'Chưa nhập')
+ }
+ function render(box,g,ctx){
+  box.replaceChildren()
+  add(box,'small',g.shared73?'Thư viện dùng chung · Chỉ đọc':'Tự nhập trên thiết bị · Kiểm tra lại với nguồn trước khi dùng.')
+  if(g.brand)add(box,'h3',g.id.startsWith('w')?brandName(g,''):g.brand)
+  pdfLink(box,g.pdf)
+  for(const f of ['why','audience','route',...(g.id.startsWith('w')?[]:['pack']),'contra','caution'])line(box,labels[f],g[f])
+  if(g.id.startsWith('w')){
+   if(!ctx||!g.bands.length){
+    for(const b of ordered(g.bands)){add(box,'strong',range(b,g));showDoses(box,b)}
+   }else{
+    const {x,err,suspect,compare,rates,chosen,basis}=ctx
+    const name=metric(g)
+    const match=metric(ctx)===name
+    const found=match&&band(g,x)
+    let warning=!match||!x?'Mở MLCT và chọn '+(name==='eGFR'?'CKD-EPI 2021 hoặc MDRD để lấy eGFR':'Cockcroft–Gault để lấy CrCl')+' ('+unit(g)+').':suspect?'Kiểm tra đơn vị creatinin và thông tin người bệnh.':!found?'Chưa có khoảng '+name+' phù hợp. Không nội suy.':band(g,Number(x.toFixed(2)))!==found?name+' sát ngưỡng làm tròn. Cần đối chiếu thủ công.':compare&&!chosen&&Object.values(rates).some(v=>band(g,v)!==found)?'Các cách chọn cân nặng dẫn đến lịch khác nhau. Hãy xác nhận cân nặng trong phần CrCl.':''
+    if(warning)line(box,'Chưa hiển thị liều',warning)
+    else {add(box,'strong',range(found,g)+' · '+basis)
+    showDoses(box,found)}
+   }
+  }else for(const f of ['start','maintain'])line(box,labels[f],g[f])
+  if(!g.id.startsWith('w'))for(const f of oldFields)line(box,labels[f],g[f])
+  if(g.id.startsWith('w')||g.parts?.length){
+   const items=sections(g)
+   if(items.length)add(box,'h3','Hiệu chỉnh và cách dùng')
+   for(const item of items){
+    if(item.body&&item.title)line(box,item.title,item.body)
+    else if(item.body)add(box,'div',item.body).style.whiteSpace='pre-wrap'
+    else if(item.title)add(box,'b',item.title)
+    for(const image of item.images||[])photo(box,image)
+   }
+  }
+  for(const f of ['monitor','source','date'])line(box,labels[f],g[f])
+ }
+ function panel(root,id,ctx,pack){
+  if(!root)return
+  const list=active(id).filter(g=>ctx||!g.pack||g.pack===pack)
+  root.hidden=!list.length
+  const signature=JSON.stringify(list)
+  if(root.guideKey!==signature){
+   root.guideKey=signature;root.replaceChildren()
+   if(!list.length)return
+   add(root,'strong','Biệt dược từ Thư viện thuốc')
+   add(root,'div',ctx?'Người lớn, thận ổn định, không lọc máu. Xem riêng từng phác đồ.':'Kiểm tra quy cách trên nhãn thuốc. Hướng dẫn không tự điền vào bơm.')
+   const select=add(root,'select','');select.style.cssText='width:100%;max-width:100%;min-height:44px;font-size:16px;margin:8px 0'
+   select.setAttribute('aria-label','Chọn biệt dược và hướng dẫn')
+   select.add(new Option('Chọn biệt dược…',''))
+   list.forEach((g,i)=>select.add(new Option(ctx?brandName(g,Hospital.wiki[Number(id.slice(1))-1]||"Biệt dược"):[g.shared73?'Dùng chung':'',g.brand,g.pack,g.why,g.audience,g.route,g.source].filter(Boolean).join(' · '),String(i))))
+   const content=add(root,'div','')
+   root.updateGuide=c=>{content.replaceChildren();if(select.value!=='')render(content,list[+select.value],c)}
+   select.onchange=()=>root.updateGuide(root.context)
+  }
+  root.context=ctx
+  if(list.length)root.updateGuide(ctx)
+ }
+ return {publicData,brandName,common,all,photo,metric,unit,files,storePDF,pdfLink,sections,active,key,labels,read,valid,ordered,band,range,render,panel,add}
+})()
+</script><script>const H=Hospital,G=Guide,$=id=>document.getElementById(id),add=G.add
+const drugs=[...H.wiki.map((name,i)=>({name,id:'w'+(i+1),n:i+1})),...H.packs.map(([name,k,packs])=>({name,id:'p'+k,packs,k}))]
+let tab=0,data=[],snapshot,drug,editing,lines=[],controls={},parts=[],brand,pdfFile,attached,busy=false
+function button(p,t,fn){const b=add(p,'button',t);b.type='button';b.onclick=fn;return b}
+function load(){
+ try{data=G.read();snapshot=localStorage.getItem(G.key);render()}catch{$('status').textContent='Không đọc được hướng dẫn tự nhập. Kiểm tra quyền lưu trữ.'}
+}
+$('drive73').onclick=()=>parent.drugDrive73()
+function render(){
+ const shared=G.common()
+ const merged=[...data,...shared.filter(x=>!data.some(g=>g.uid===x.uid&&g.ready))]
+ const box=$('list'),q=H.search($('query').value)
+ box.replaceChildren()
+ for(const d of drugs){
+  const items=(tab===3?shared:tab===2?data:merged).filter(g=>g.id===d.id)
+  if(tab>=2?!items.length:tab===0?!d.n:d.n)continue
+  if(!H.search([d.name,...items.flatMap(g=>[g.brand,g.why,g.audience,d.n?(g.bands.length?G.metric(g):null):g.pack])].join(' ')).includes(q))continue
+  const c=add(box,'article','')
+  add(c,'b',d.name)
+  add(c,'small',d.n?'Bảng liều gốc eMed':'Bơm tiêm điện · '+d.packs.length+' quy cách')
+  const nav=add(c,'nav','')
+  button(nav,d.n?'Tra Wiki eMed':'Mở bơm tiêm',()=>parent.launch(d.n?20:8,d.n||0,'',d.k||''))
+  if(tab!==3)button(nav,'＋ Thêm biệt dược',()=>edit(d))
+  for(const g of items){
+   const details=add(c,'details','')
+   if(d.n){
+    const summary=add(details,'summary',G.brandName(g,d.name))
+    summary.style.overflowWrap='anywhere'
+    if(g.shared73||!g.ready)add(details,'small',g.shared73?'Dùng chung · Chỉ đọc':'Bản nháp')
+   }else add(details,'summary',(g.shared73?'Dùng chung · ':g.ready?'':'Bản nháp · ')+[g.brand,d.n?(g.bands.length?G.metric(g):null):g.pack,g.why,g.audience,g.route].filter(Boolean).join(' · '))
+   const body=add(details,'div','')
+   if(g.ready)details.ontoggle=()=>{if(details.open&&!body.childElementCount)G.render(body,g)}
+   else add(body,'p','Chưa liên kết. Mở bản nháp để tiếp tục nhập.')
+   if(g.public76)button(details,'Xóa khỏi thư viện chung',async e=>{
+    const b=e.currentTarget
+    if(!parent.hasLogin76?.()){add(details,'p','Đăng nhập bằng mã cá nhân trong Drive trước khi xóa.');b.disabled=true;return}
+    if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Xác nhận xóa cho mọi người';return}
+    b.disabled=true
+    const msg=add(details,'p','Đang kiểm tra tài khoản…')
+    try{
+     if(!parent.removePublic76)throw Error('Mở UniEase và đăng nhập trong Drive.')
+     if(await parent.removePublic76(g.uid,g.brand||d.name)){load();$('status').textContent='Đã xóa khỏi Drive. Bản cá nhân trên thiết bị được giữ riêng.'}
+     else msg.remove()
+    }catch(err){msg.textContent=err.message+' Mở Drive để đăng nhập hoặc tải bản mới.'}finally{b.disabled=false}
+   })
+   if(!g.shared73&&G.publicData().rows.some(r=>r.uid===g.uid))add(details,'small','Có bản công khai riêng trong Dùng chung.')
+   if(!g.shared73)button(details,'Chỉnh sửa',()=>edit(d,g))
+  }
+ }
+ $('total').textContent=box.children.length+' thuốc'
+ $('status').textContent=(!box.children.length?'Chưa có kết quả. ':'')+(tab===3?'Bản chỉ đọc. Chọn Drive để nhận cập nhật.':tab===0?'Mỗi biệt dược có PDF và hướng dẫn riêng.':tab===1?'Biệt dược được nhóm theo hoạt chất.':'Gồm cả bản nháp chưa liên kết.')+' Mở Drive để tải bản chung hoặc lưu công khai.'
+}
+Array.from($('tabs').children).forEach((b,i)=>b.onclick=()=>{
+ tab=i;for(const t of $('tabs').children)t.classList.toggle('primary',t===b)
+ $('query').value='';render()
+})
+$('query').oninput=render
+function field(parent,k,v=''){
+ const l=add(parent,'label',G.labels[k])
+ const el=add(l,k==='date'?'input':'textarea','')
+ if(k==='date')el.type='date'
+ else {el.rows=2;el.maxLength=4000}
+ el.value=v
+ return el
+}
+function row(p,b={}){
+ const box=add(p,'fieldset',''),head=add(box,'header','')
+ const title=add(head,'strong','')
+ const refresh=()=>{
+  const metric=controls.metric.value
+  title.textContent=metric+' · '+G.unit({metric})
+  middle.textContent=metric
+  preview.textContent=G.range({low:lo.value.trim(),high:hi.value.trim(),open:a.selectedIndex===1,closed:z.selectedIndex===1},{metric})
+  head.querySelector('button').ariaLabel='Xóa khoảng '+metric
+ }
+ button(head,'×',()=>{lines=lines.filter(l=>l.box!==box);box.remove()})
+ const limits=add(box,'div','');limits.className='limits'
+ function bound(label,ops,i,v){
+  const sel=add(limits,'select','');sel.ariaLabel='Dấu '+label
+  for(const o of ops)sel.add(new Option(o,o))
+  sel.selectedIndex=i?1:0
+  const t=add(limits,'input','');t.inputMode='decimal';t.ariaLabel=label;t.placeholder=label==='Cận dưới'?'−∞':'+∞';t.value=v||''
+  return [sel,t]
+ }
+ const [a,lo]=bound('Cận dưới',['≤','<'],b.open,b.low)
+ limits.prepend(lo)
+ const middle=add(limits,'b','')
+ const [z,hi]=bound('Cận trên',['<','≤'],b.closed,b.high)
+ const preview=add(box,'small','')
+ preview.style.cssText='display:block;margin:6px 0 12px'
+ preview.setAttribute('aria-live','polite')
+ limits.oninput=limits.onchange=refresh
+ refresh()
+ const start=field(box,'start',b.start),maintain=field(box,'maintain',b.maintain)
+ lines.push({box,refresh,get:()=>({low:lo.value.trim(),high:hi.value.trim(),open:a.selectedIndex===1,closed:z.selectedIndex===1,start:start.value.trim(),maintain:maintain.value.trim()})})
+}
+function product(box,g){
+ add(box,'h3','Biệt dược và tài liệu')
+ brand=add(add(box,'label','Tên biệt dược'),'input','')
+ brand.maxLength=200;brand.value=g.brand||'';brand.placeholder=drug.n?'Tên trên nhãn thuốc (tùy chọn)':'Tên trên nhãn thuốc'
+ attached=g.pdf
+ const area=add(box,'div','')
+ function update(){
+  area.replaceChildren()
+  if(attached){G.pdfLink(area,attached);button(area,'Gỡ PDF',()=>{attached=null;update()})}
+ }
+ update()
+ pdfFile=add(add(box,'label','Tệp PDF của biệt dược (tùy chọn)'),'input','')
+ pdfFile.type='file';pdfFile.accept='.pdf,application/pdf'
+ const hint=add(box,'p','PDF lưu trên trình duyệt này. Chọn tệp mới để thay thế tệp cũ khi lưu.')
+ pdfFile.onchange=()=>{hint.textContent=pdfFile.files[0]?.name||'Chưa chọn tệp mới.'}
+}
+function section(holder,item={}){
+ const box=add(holder,'fieldset','');box.className='part'
+ const head=add(box,'header','')
+ add(head,'strong','Mục tùy chỉnh')
+ button(head,'Xóa mục',()=>{parts=parts.filter(p=>p.box!==box);box.remove()})
+ const title=add(add(box,'label','Tiêu đề'),'input','')
+ title.placeholder='Ví dụ: Cách pha';title.value=item.title||'';title.maxLength=200
+ const body=add(add(box,'label','Nội dung'),'textarea','')
+ body.rows=4;body.value=item.body||''
+ const images=[...(item.images||[])]
+ const input=add(box,'input','')
+ input.type='file';input.multiple=true;input.accept='image/jpeg,image/png,image/webp,image/gif,image/avif';input.hidden=true
+ button(box,'＋ Thêm ảnh',()=>input.click())
+ const hint=add(box,'small',' Chọn nhiều ảnh hoặc dán ảnh vào ô Nội dung.')
+ const gallery=add(box,'div','')
+ function show(image){
+  const tile=add(gallery,'div','')
+  G.photo(tile,image)
+  button(tile,'Gỡ ảnh',()=>{images.splice(images.indexOf(image),1);tile.remove()})
+ }
+ images.forEach(show)
+ function insert(list){
+  for(const file of list){
+   if(!/^image\/(jpeg|png|webp|gif|avif)$/.test(file.type)){hint.textContent=' Định dạng chưa hỗ trợ. Chọn JPEG, PNG, WebP, GIF hoặc AVIF.';continue}
+   const image={file,name:file.name||'Ảnh hướng dẫn'}
+   images.push(image);show(image)
+  }
+ }
+ input.onchange=()=>{insert(input.files);input.value=''}
+ body.onpaste=e=>{
+  const files=[...e.clipboardData.files].filter(f=>f.type.startsWith('image/'))
+  if(files.length){e.preventDefault();insert(files)}
+ }
+ parts.push({box,title,body,images})
+ return title
+}
+function edit(d,g={}){
+ delete $('del').dataset.ok;$('del').textContent='Xóa'
+ editing=g;drug=d;parts=[];controls={};lines=[];$('err').textContent='';$('del').hidden=!g.uid
+ $('title').textContent=d.name
+ $('sub').textContent=(d.n?'Wiki eMed · Người lớn, thận ổn định, không lọc máu.':'Bơm tiêm điện.')+' Mỗi phiếu dùng cho một chỉ định. Ghi rõ đơn vị và nguồn. Không nhập dữ liệu người bệnh.'
+ const box=$('fields');box.replaceChildren();product(box,g)
+ function group(title,...keys){
+  add(box,'h3',title)
+  for(const k of keys)controls[k]=field(box,k,g[k])
+ }
+ group('Chỉ định và an toàn','why','audience','route','contra','caution')
+ if(d.n){
+  add(box,'h3','Liều theo chức năng thận')
+  const select=controls.metric=add(add(box,'label','Chỉ số dùng để tra liều'),'select','')
+  for(const metric of ['CrCl','eGFR'])select.add(new Option(metric+' · '+G.unit({metric}),metric))
+  select.value=G.metric(g)
+  const note=add(box,'p','')
+  note.setAttribute('role','status')
+  add(box,'p','Để trống cả khoảng nếu chỉ lưu thông tin biệt dược. Bỏ trống bên trái hoặc bên phải nếu không có giới hạn ở phía đó. Dấu < loại trừ mốc, dấu ≤ bao gồm mốc. Các trường có thể để trống. Khi nhập liều, ghi rõ đơn vị và khoảng cách dùng.')
+  const holder=add(box,'div','')
+  for(const b of g.bands?.length?g.bands:[{}])row(holder,b)
+  const more=button(box,'',()=>row(holder))
+  select.onchange=()=>{
+   more.textContent='＋ Thêm khoảng '+select.value
+   lines.forEach(l=>l.refresh())
+   note.textContent=select.value!==G.metric(g)&&lines.some(l=>Object.values(l.get()).some(v=>typeof v==='string'&&v))?'Các khoảng và liều được giữ nguyên. Kiểm tra lại theo chỉ số mới trước khi liên kết.':''
+   note.hidden=!note.textContent
+  }
+  select.onchange()
+ }else{
+  group('Liều và cách chỉnh','start','maintain','adjust')
+ }
+  add(box,'h3','Hiệu chỉnh và cách dùng')
+  const custom=add(box,'div',''),items=d.n?G.sections(g):(g.parts||[])
+  for(const item of items.length||!d.n?items:[{}])section(custom,item)
+  button(box,'＋ Thêm mục',()=>section(custom).focus())
+ group('Theo dõi và tài liệu','monitor','source','date')
+ add(box,'p','Chỉ liên kết sau khi tự đối chiếu nội dung với nguồn. Dữ liệu tự nhập không thay đổi công thức tính.')
+ $('edit').showModal();$('edit').scrollTop=0
+}
+async function save(ready,del=false){
+ if(busy)return
+ busy=true
+ const buttons=[...$('form').querySelectorAll('button')]
+ const previous=editing.pdf
+ const imageKeys=g=>(g.parts||[]).flatMap(p=>(p.images||[]).map(i=>i.key))
+ const added=[]
+ let uploaded,kept=false
+ try{
+  if(del){
+   if(!parent.drugAccess76)throw Error('Vui lòng mở UniEase và đăng nhập bằng mã cá nhân.')
+   buttons.forEach(b=>b.disabled=true)
+   await parent.drugAccess76()
+   if(!editing.uid||!$('edit').open)return
+  }
+  const next=data.filter(g=>g.uid!==editing.uid)
+  if(!del){
+   const g={uid:editing.uid||crypto.randomUUID(),id:drug.id,ready,brand:brand.value.trim(),bands:lines.map(l=>l.get()).filter(b=>b.low||b.high||b.start||b.maintain),pdf:attached}
+   if(!drug.n&&!g.brand&&(!editing.uid||editing.brand))throw Error('Nhập tên biệt dược.')
+   for(const [k,c] of Object.entries(controls))g[k]=c.value.trim()
+   // Retain existing restrictions and preparation text for previously saved guides.
+   for(const k of drug.n?['pack']:['pack','prepare','fluid','concentration','give','stable'])if(editing[k])g[k]=editing[k]
+   g.parts=parts.map(p=>({title:p.title.value.trim(),body:p.body.value.trim(),images:p.images.map(i=>({...i}))})).filter(p=>p.title||p.body||p.images.length)
+   const file=pdfFile.files[0]
+   if(file)g.pdf={name:file.name}
+   if(ready){G.valid(g);g.bands=G.ordered(g.bands)}
+   if(file||g.parts.some(p=>p.images.some(i=>i.file))){
+    buttons.forEach(b=>b.disabled=true);$('fields').inert=true
+    $('err').textContent='Đang lưu tệp…'
+    for(const part of g.parts)for(const image of part.images){
+     if(!image.file)continue
+     const url=URL.createObjectURL(image.file),test=new Image()
+     try{test.src=url;await test.decode()}catch{throw Error('Không đọc được '+image.name+'. Hãy gỡ ảnh và chọn lại.')}finally{URL.revokeObjectURL(url)}
+     image.key='img-'+crypto.randomUUID()
+     await G.files('put',image.key,image.file)
+     added.push(image.key);delete image.file
+    }
+   }
+   if(file){
+    uploaded=await G.storePDF(file);g.pdf=uploaded
+   }
+   kept=!!previous&&g.pdf?.key===previous.key
+   next.push(g)
+  }
+  if(localStorage.getItem(G.key)!==snapshot)throw Error('Dữ liệu đã đổi ở tab khác. Hãy mở lại thư viện.')
+  localStorage.setItem(G.key,JSON.stringify(next))
+  uploaded=null
+  added.length=0
+  const retained=new Set([...next,...G.common()].flatMap(imageKeys))
+  for(const key of imageKeys(editing))if(!retained.has(key))G.files('delete',key).catch(()=>{})
+  if(previous&&!kept&&![...next,...G.common()].some(g=>g.pdf?.key===previous.key))G.files('delete',previous.key).catch(()=>{})
+  $('edit').close();load()
+ }catch(e){
+  for(const key of added)G.files('delete',key).catch(()=>{})
+  if(uploaded)G.files('delete',uploaded.key).catch(()=>{})
+  $('err').textContent=e.name==='QuotaExceededError'?'Thiết bị không đủ dung lượng. Phiếu chưa được lưu.':e.message
+ }finally{busy=false;buttons.forEach(b=>b.disabled=false);$('fields').inert=false}
+}
+$('edit').oncancel=e=>{if(busy)e.preventDefault()}
+$('form').onsubmit=e=>{e.preventDefault();save(true)}
+$('draft').onclick=()=>{if(!editing.ready||confirm('Chuyển thành nháp sẽ gỡ liên kết với tiện ích. Tiếp tục?'))save(false)}
+$('del').onclick=()=>{
+ if(!parent.hasLogin76?.()){$('err').textContent='Đăng nhập bằng mã cá nhân trong Drive trước khi xóa.';return}
+ const b=$('del')
+ if(b.dataset.ok===editing.uid){delete b.dataset.ok;save(false,true);return}
+ b.dataset.ok=editing.uid;b.textContent='Xác nhận xóa'
+ $('err').textContent='Chỉ xóa bản cá nhân trên máy. Bản trên Drive có nút xóa riêng trong Dùng chung.'
+}
+$('close').onclick=()=>$('edit').close()
+load()
+
+if(parent.publicInfo76)parent.publicInfo76().then(meta=>{
+ if(meta.version>G.publicData().version){
+  const b=button($('status').parentElement,'Có bản chung v'+meta.version+' · Mở Drive để tải',()=>parent.drugDrive73())
+  $('status').before(b)
+ }
+}).catch(()=>{})
+</script>
+<script>document.addEventListener('DOMContentLoaded',function(){
+ const host=window.frameElement
+ if(host?.id==='frame')host.dispatchEvent(new CustomEvent('ue-ready65',{detail:document}))
+},{once:true})</script>

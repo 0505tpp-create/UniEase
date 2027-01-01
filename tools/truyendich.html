@@ -1,0 +1,163 @@
+<!doctype html>
+<html data-pack67="truyendich.html" lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chuyển đổi tốc độ truyền</title>
+<style>
+:root{color-scheme:light;--page:#f6f8fc;--paper:#fff;--text:#162645;--muted:#566884;--line:#dfe6f2;--blue:#2e56d4;--tint:#edf3ff;--field:#f4f7fd;--error:#b52d35;--teal:#007663}
+:root.dark{color-scheme:dark;--page:#101725;--paper:#1b263c;--text:#eff4ff;--muted:#b3c1dc;--line:#354663;--blue:#a5bfff;--tint:#23385e;--field:#141f34;--error:#ffa79f;--teal:#70e4c9}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text);font:16px/1.45 system-ui,-apple-system,sans-serif}
+button,input{font:inherit;color:inherit;background:none;border:0;min-width:0}button{cursor:pointer;min-height:44px;font-weight:600}button:focus-visible,summary:focus-visible{outline:3px solid var(--blue)}button:active{transform:scale(.98)}
+main{margin:auto;max-width:900px;padding:24px 16px max(32px,env(safe-area-inset-bottom))}
+.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:16px;background:var(--paper);border:1px solid var(--line);gap:4px}
+.tabs button{color:var(--muted);border-radius:12px;font-size:15px}.tabs button[aria-pressed=true]{background:#315de5;color:white}
+.panel{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:16px;margin:0}small,.minor,details{font-size:14px;color:var(--muted)}.minor{margin:8px 0 0}
+.reset{display:flex;align-items:center;gap:5px;color:var(--blue);font-size:14px;padding:0 2px}
+.factors{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:6px}
+.factors button{border-radius:12px;border:1px solid var(--line);font-variant-numeric:tabular-nums;background:var(--field)}
+.factors button[aria-pressed=true]{background:var(--tint);color:var(--blue);border:2px solid var(--blue)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;border-top:1px solid var(--line);padding-top:20px;margin-top:18px}
+.direction{display:grid;grid-template-columns:1fr 48px 1fr;gap:6px;align-items:center;text-align:center;background:var(--tint);border-radius:14px;padding:6px;color:var(--blue);font-weight:650}
+#swap{background:var(--paper);display:grid;place-items:center;border-radius:11px;box-shadow:0 2px 6px #14336515}
+label{display:block;font-size:15px;font-weight:600;margin:15px 0 6px}label small{font-weight:400}
+.field{display:flex;align-items:center;border:1px solid var(--line);border-radius:13px;background:var(--field);padding:0 14px;gap:10px}
+.field:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px var(--tint)}
+.field:has([aria-invalid=true]){border-color:var(--error)}
+.field span{color:var(--muted);font-size:15px;white-space:nowrap}
+input{width:100%;height:54px;outline:none;font-size:20px;font-weight:600;padding:0}
+input::placeholder{font-size:16px;font-weight:400;color:var(--muted);opacity:.8}
+#error{color:var(--error);font-size:14px;margin-top:8px}#error:empty{display:none}
+.output{padding:18px;background:var(--tint);border-radius:16px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.outputHeader{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.outputHeader small{color:var(--blue);font-weight:600}
+.metric{margin-top:14px;color:var(--muted);font-size:14px}.metric+.metric{border-top:1px solid var(--line);padding-top:12px}
+.value{display:flex;align-items:baseline;gap:7px;color:var(--blue);flex-wrap:wrap;font-weight:600;font-size:16px}
+.value b{line-height:1.25;font-size:32px;letter-spacing:-.7px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.duration b{font-size:24px;color:var(--teal)}
+details{margin-top:16px;background:var(--paper);border-radius:16px;border:1px solid var(--line);padding:0 17px}
+summary{padding:14px 0;cursor:pointer;font-weight:600;color:var(--text)}details p{margin:0 0 12px}a{color:var(--blue)}
+[hidden]{display:none!important}
+@media(max-width:680px){main{padding:12px 12px 36px}.panel{padding:10px 14px 14px;margin-top:10px}.calc{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:14px;margin-top:14px}.field input{height:48px}label{margin-top:12px}.output{padding:14px}.metric{margin-top:10px}.minor{font-size:13px}.tabs button{font-size:14px}.value b{font-size:28px}.duration b{font-size:22px}}
+@media(max-width:365px){.panel{padding-inline:10px}main{padding-inline:8px}h2,label{font-size:14px}.tabs button{font-size:13px}.reset{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<nav class="tabs" aria-label="Cách tính"><button id="rateMode" aria-pressed="true">Đổi tốc độ</button><button id="timeMode" aria-pressed="false">Theo thời gian</button></nav>
+<section class="panel">
+<div class="row"><h2>Hệ số dây truyền <small>(giọt/mL)</small></h2><button class="reset" id="reset"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Làm lại</button></div>
+<div class="factors" role="group" aria-label="Số giọt trên mỗi mL">
+<button aria-pressed="false">10</button><button aria-pressed="false">12</button><button aria-pressed="false">15</button><button aria-pressed="true">20</button><button aria-pressed="false">60</button>
+</div>
+<p class="minor">Kiểm tra hệ số trên bao bì dây truyền trước khi tính.</p>
+<div class="calc">
+<div>
+<section id="byRate">
+<div class="direction"><span id="from">mL/h</span><button id="swap" aria-label="Đảo chiều chuyển đổi" title="Đảo chiều chuyển đổi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg></button><span id="to">giọt/phút</span></div>
+<label for="speed">Tốc độ truyền</label><div class="field"><input id="speed" inputmode="decimal" autocomplete="off" placeholder="Ví dụ 120" aria-describedby="speedUnit"><span id="speedUnit">mL/h</span></div>
+<label for="volume">Lượng dịch truyền <small>(không bắt buộc)</small></label><div class="field"><input id="volume" inputmode="decimal" autocomplete="off" placeholder="Để trống nếu chỉ đổi tốc độ" aria-label="Lượng dịch truyền (mL)"><span>mL</span></div>
+</section>
+<section id="byTime" hidden>
+<h2>Tính tốc độ từ thể tích và thời gian</h2>
+<label for="total">Tổng lượng dịch truyền</label><div class="field"><input id="total" inputmode="decimal" autocomplete="off" placeholder="Ví dụ 500" aria-label="Tổng lượng dịch truyền (mL)"><span>mL</span></div>
+<label for="minutes">Thời gian truyền</label><div class="field"><input id="minutes" inputmode="decimal" autocomplete="off" placeholder="Ví dụ 240" aria-label="Thời gian truyền (phút)"><span>phút</span></div>
+</section>
+<div id="error" role="alert"></div>
+</div>
+<section class="output" aria-live="polite" aria-atomic="true">
+<div class="outputHeader"><h2>Kết quả</h2><small id="factorText">Dây 20 giọt/mL</small></div>
+<p id="hint" class="minor">Nhập tốc độ truyền để xem kết quả.</p>
+<div id="resultCard" hidden>
+<div id="hourBox" class="metric">Tốc độ theo thể tích<div class="value"><b id="hour"></b> mL/h</div></div>
+<div id="dropBox" class="metric">Tốc độ nhỏ giọt<div class="value"><b id="drops"></b> giọt/phút</div><small id="round"></small></div>
+<div id="durationBox" class="metric">Thời gian truyền dự tính<div class="value duration"><b id="duration"></b></div></div>
+</div>
+</section>
+</div>
+</section>
+<details><summary>Công thức và cách làm tròn</summary>
+<p>Giọt/phút = mL/h × hệ số dây truyền ÷ 60.</p>
+<p>mL/h = giọt/phút × 60 ÷ hệ số dây truyền.</p>
+<p>mL/h = tổng mL × 60 ÷ thời gian (phút).</p>
+<p>Thời gian (phút) = tổng mL × 60 ÷ tốc độ (mL/h).</p>
+<p>Thời gian dự tính dùng tốc độ chưa làm tròn. Số giọt nguyên được hiển thị riêng để đối chiếu.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://www.ncbi.nlm.nih.gov/books/NBK596732/">Open RN · Nursing Skills, chương 5, mục 5.14–5.15</a></p>
+</details>
+</main>
+<script>
+document.documentElement.classList.toggle('dark',new URLSearchParams(window.frameElement?.dataset.search67||location.search).get('theme')==='dark')
+const $=id=>document.getElementById(id)
+const factors=[...document.querySelectorAll('.factors button')]
+let timed=false,reverse=false,factor=20,exact=null
+const fmt=n=>n.toLocaleString('vi-VN',{maximumFractionDigits:3,useGrouping:false})
+function duration(seconds){
+ if(seconds<1)return 'Dưới 1 giây'
+ const s=Math.round(seconds),h=Math.floor(s/3600),m=Math.floor(s%3600/60),rest=s%60
+ return [h&&h+' giờ',m&&m+' phút',rest&&rest+' giây'].filter(Boolean).join(' ')
+}
+function compute(timed,reverse,factor,a,b){
+ const hour=timed?a*60/b:reverse?a*60/factor:a
+ const drops=timed?a*factor/b:reverse?a:a*factor/60
+ return {hour,drops,seconds:timed||b===null?null:b*3600/hour}
+}
+function read(id){
+ const el=$(id),text=el.value.trim()
+ const n=/^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(text)?Number(text.replace(',','.')):NaN
+ el.setAttribute('aria-invalid',String(!!text&&!(n>0&&Number.isFinite(n))))
+ return !text?null:n>0&&Number.isFinite(n)?n:NaN
+}
+function update(){
+ const a=timed?read('total'):exact??read('speed'),b=read(timed?'minutes':'volume')
+ $('error').textContent='';$('resultCard').hidden=true;$('hint').hidden=false
+ $('hint').textContent=timed?'Nhập tổng lượng dịch và thời gian truyền.':'Nhập tốc độ truyền để xem kết quả.'
+ $('factorText').textContent='Dây '+factor+' giọt/mL'
+ if(Number.isNaN(a)||Number.isNaN(b)){$('error').textContent='Nhập số lớn hơn 0. Dùng dấu phẩy hoặc dấu chấm cho phần thập phân.';return}
+ if(a===null||(timed&&b===null))return
+ const r=compute(timed,reverse,factor,a,b)
+ if([r.hour,r.drops,r.seconds].some(n=>n!==null&&(!Number.isFinite(n)||n<=0||n>Number.MAX_SAFE_INTEGER))){$('error').textContent='Giá trị ngoài phạm vi tính. Hãy kiểm tra đơn vị.';return}
+ $('hourBox').hidden=!timed&&!reverse;$('dropBox').hidden=!timed&&reverse
+ $('durationBox').hidden=r.seconds===null
+ $('hour').textContent=r.hour<0.001?'< 0,001':fmt(r.hour)
+ $('drops').textContent=r.drops<0.001?'< 0,001':fmt(r.drops)
+ const rounded=Math.round(r.drops)
+ $('round').textContent=r.drops<1?'Dưới 1 giọt/phút':Math.abs(r.drops-rounded)>1e-8?'Làm tròn ≈ '+rounded+' giọt/phút':''
+ $('duration').textContent=r.seconds===null?'':duration(r.seconds)
+ $('hint').hidden=true;$('resultCard').hidden=false
+}
+function mode(next){
+ timed=next
+ $('rateMode').setAttribute('aria-pressed',!timed);$('timeMode').setAttribute('aria-pressed',timed)
+ $('byRate').hidden=timed;$('byTime').hidden=!timed
+ $('from').textContent=$('speedUnit').textContent=reverse?'giọt/phút':'mL/h'
+ $('to').textContent=reverse?'mL/h':'giọt/phút'
+ $('speed').placeholder=reverse?'Ví dụ 40':'Ví dụ 120'
+ update()
+}
+$('swap').onclick=()=>{
+ const a=exact??read('speed')
+ if(Number.isNaN(a))return update()
+ const converted=a===null?null:reverse?a*60/factor:a*factor/60
+ if(converted!==null&&(!Number.isFinite(converted)||converted<=0||converted>Number.MAX_SAFE_INTEGER))return update()
+ exact=converted
+ $('speed').value=exact===null?'':exact.toLocaleString('vi-VN',{maximumSignificantDigits:12,useGrouping:false})
+ reverse=!reverse;mode(false)
+}
+$('rateMode').onclick=()=>mode(false);$('timeMode').onclick=()=>mode(true)
+for(const el of factors)el.onclick=()=>{
+ factor=Number(el.textContent)
+ for(const item of factors)item.setAttribute('aria-pressed',item===el)
+ update()
+}
+for(const id of ['speed','volume','minutes','total'])$(id).oninput=()=>{if(id==='speed')exact=null;update()}
+$('reset').onclick=()=>{
+ for(const id of ['speed','volume','minutes','total']){$(id).value='';$(id).removeAttribute('aria-invalid')}
+ exact=null;reverse=false;mode(timed)
+}
+</script>
+<script>document.addEventListener('DOMContentLoaded',function(){
+ const host=window.frameElement
+ if(host?.id==='frame')host.dispatchEvent(new CustomEvent('ue-ready65',{detail:document}))
+},{once:true})</script></body></html>
