@@ -5,6 +5,7 @@ let queue49=Promise.resolve()
 async function versions49(){return (await photoTxn('readonly',s=>s.get(historyKey49)))||[]}
 function enqueue49(fn){
  const p=queue49.then(async()=>{
+  if(window.tempBook6)return photoTxn('readwrite',s=>s.put(fn(s.get(historyKey49).result||[]),historyKey49))
   const db=await photoDB()
   return new Promise((ok,no)=>{
    const tx=db.transaction('images','readwrite'),s=tx.objectStore('images'),req=s.get(historyKey49)
@@ -208,14 +209,15 @@ async function storage49(){
  }
 }
 const schemes49={
- auto:['Theo UniEase'],vintage:['Vintage','#923d2c','#fcf5e6','#ede1c9','#392c22'],night55:['Đen OLED','#e9eaed','#000000','#101012','#ffffff',1],ice56:['Xanh băng','#88ccff','#0b1523','#15263a','#f0f7ff',1],device:['Theo thiết bị'],forest:['Forest Green','#087568','#fafffd','#ebf5f1','#163a34'],white:['Minimal White','#364354','#ffffff','#f5f6f8','#1e2837'],paper:['Warm Paper','#975921','#fff8e6','#f5edd7','#493523'],blue:['Ocean Blue','#095fb9','#f8fcff','#eaf4ff','#153556'],midnight:['Midnight','#9ebeff','#121827','#090f1b','#edf3ff',1],lavender:['Lavender','#7444af','#fcfaff','#f2edff','#38284f'],coffee:['Coffee','#844e32','#fffaf6','#f2e6dd','#462e25'],cyber:['Cyberdeck','#52eddf','#101d2b','#08131f','#e2fff8',1],custom:['Tự chọn','#315de5','#fff','#f5f7fc','#172743']
+ auto:['Theo UniEase'],softUI:['Soft UI','#155e54','#edf1ee','#e6ebe8','#202e2c'],vintage:['Vintage','#923d2c','#fcf5e6','#ede1c9','#392c22'],night55:['Đen OLED','#e9eaed','#000000','#101012','#ffffff',1],ice56:['Xanh băng','#88ccff','#0b1523','#15263a','#f0f7ff',1],device:['Theo thiết bị'],forest:['Forest Green','#087568','#fafffd','#ebf5f1','#163a34'],white:['Minimal White','#364354','#ffffff','#f5f6f8','#1e2837'],paper:['Warm Paper','#975921','#fff8e6','#f5edd7','#493523'],blue:['Ocean Blue','#095fb9','#f8fcff','#eaf4ff','#153556'],midnight:['Midnight','#9ebeff','#121827','#090f1b','#edf3ff',1],lavender:['Lavender','#7444af','#fcfaff','#f2edff','#38284f'],coffee:['Coffee','#844e32','#fffaf6','#f2e6dd','#462e25'],cyber:['Cyberdeck','#52eddf','#101d2b','#08131f','#e2fff8',1],custom:['Tự chọn','#315de5','#fff','#f5f7fc','#172743']
 }
-let appDark49=false,appVintage52=true,appNight55=false
-function theme49(dark=appDark49,vintage=appVintage52,night=appNight55){
+let appSoft=false,appDark49=false,appVintage52=true,appNight55=false
+function theme49(dark=appDark49,vintage=appVintage52,night=appNight55,soft=appSoft){
+ appSoft=soft
  appNight55=night
  appVintage52=vintage
  appDark49=dark
- const root=document.documentElement,choice=prefs.scheme||'auto',mode=choice==='auto'?(vintage?'vintage':dark?(night?'night55':'ice56'):'auto'):choice,s=schemes49[mode]||schemes49.auto
+ const root=document.documentElement,choice=prefs.scheme||'auto',mode=choice==='auto'?(soft?'softUI':vintage?'vintage':dark?(night?'night55':'ice56'):'auto'):choice,s=schemes49[mode]||schemes49.auto
  root.classList.toggle('dark',mode==='auto'?dark:mode==='device'?matchMedia('(prefers-color-scheme:dark)').matches:!!s[5])
  for(const v of ['page','list','text','accent','accent-dark','accent-soft','line','muted','hover','selected'])root.style.removeProperty('--'+v)
  if(s[1]){
@@ -284,15 +286,7 @@ function markdown49(n){
  }
  return (n.title?'# '+n.title+'\n\n':'')+walk(root).trim()
 }
-async function word49(rows){
- const w=parent.archive49.writer('docx'),xml=(path,t)=>w.add(path,new TextEncoder().encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+t))
- const ns='http://schemas.openxmlformats.org/'
- await xml('[Content_Types].xml','<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')
- await xml('_rels/.rels','<Relationships xmlns="'+ns+'package/2006/relationships"><Relationship Id="rId1" Type="'+ns+'officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')
- const p=(t,b=false)=>'<w:p><w:r><w:rPr>'+(b?'<w:b/><w:sz w:val="32"/>':'<w:sz w:val="24"/>')+'</w:rPr><w:t xml:space="preserve">'+el('span','',t.replace(/[\x00-\x08\x0B-\x1F]/g,'')).innerHTML+'</w:t></w:r></w:p>'
- await xml('word/document.xml','<w:document xmlns:w="'+ns+'wordprocessingml/2006/main"><w:body>'+rows.map(n=>(n.title?p(n.title,true):'')+readable49(n.body).split('\n').map(x=>p(x)).join('')).join('<w:p/>')+'</w:body></w:document>')
- return new Blob([await w.finish()],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})
-}
+async function word49(rows){return word7(rows)}
 async function print49(rows){
  const win=window.open('','_blank')
  if(!win)throw Error('Hãy cho phép cửa sổ bật lên để in hoặc lưu PDF.')
@@ -342,7 +336,7 @@ function export49(n=null,folderId=null){
  const picks=el('div','picks49'),chosen=new Set()
  for(const r of visible49().filter(x=>!x.deletedAt)){const l=el('label','check47',displayName(r)),x=el('input');x.type='checkbox';x.onchange=()=>{x.checked?chosen.add(r.id):chosen.delete(r.id);refresh()};l.prepend(x);picks.append(l)}
  box.append(picks)
- const fmt=select49(box,'Định dạng',[['zip','ZIP · đầy đủ tệp'],['json','JSON · đầy đủ tệp'],['pdf','PDF · in kèm ảnh'],['docx','Word · văn bản'],['png','PNG · văn bản'],['md','Markdown'],['txt','TXT']], 'zip',()=>refresh())
+ const fmt=select49(box,'Định dạng',[['zip','ZIP · đầy đủ tệp'],['json','JSON · đầy đủ tệp'],['pdf','PDF · in kèm ảnh'],['docx','Word · kèm ảnh và bảng'],['png','PNG · văn bản'],['html','HTML · văn bản và ảnh'],['md','Markdown'],['txt','TXT']], 'zip',()=>refresh())
  const info=el('p'),out=el('div','file58'),status=el('p')
  status.setAttribute('role','status')
  let generation=0,url=''
@@ -379,7 +373,8 @@ function export49(n=null,folderId=null){
     }
     const pack=bundle(await snapshot(data))
     blob=type==='zip'?await parent.archive49.pack(pack,report):new Blob([JSON.stringify(pack)],{type:'application/json'})
-   }else if(type==='docx')blob=await word49(records)
+   }else if(type==='html')blob=await html6(records)
+   else if(type==='docx')blob=await word49(records)
    else if(type==='png')blob=await png49(records)
    else blob=new Blob([records.map(r=>type==='md'?markdown49(r):[r.title,readable49(r.body)].filter(Boolean).join('\n')).join('\n\n---\n\n')],{type:'text/plain;charset=utf-8'})
    if(!active()||records.some(blocked49))return

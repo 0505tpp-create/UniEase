@@ -23,7 +23,7 @@ function entry48(n){
 const smart48=new Map([['today','Hôm nay'],['pending','Việc chưa xong'],['unsynced','Chưa đồng bộ'],['photo','Có hình ảnh'],['pdf','Có PDF'],['audio','Có ghi âm'],['review','Cần ôn tập'],['important','Quan trọng']])
 function smartTest(key,n){
  if(key==='today')return day48(n.updatedAt)===day48(Date.now())||day48(n.createdAt)===day48(Date.now())
- if(key==='unsynced')return !n.anchor
+ if(key==='unsynced')return !synced6(n)
  if(key==='review')return entry48(n).cards.some(due48)||entry48(n).tags.some(t=>fold48(t)==='#ontap')
  if(key==='important')return entry48(n).tags.some(t=>fold48(t)==='#quantrong')
  return !!entry48(n)[key]
@@ -63,7 +63,7 @@ function tree48(nav,active){
   const chain=branch(f.parent)
   if(chain.some(p=>hidden.has(p.id)))continue
   const row=navRow(f.id,f.name,'▱',counts.get(f.id)||0,true)
-  row.style.paddingLeft=Math.min(48,chain.length*13)+'px'
+  window.folderDrag6?.(row,f);row.style.paddingLeft=Math.min(48,chain.length*13)+'px'
   const style=prefs.icons49?.[f.id],symbol=row.querySelector('.nav-icon')
   if(style){symbol.textContent=style.icon;symbol.style.color=style.color}
   if(parents.has(f.id)){
@@ -86,15 +86,18 @@ function tree48(nav,active){
 }
 function notesForView(){
  return visible49().filter(n=>view==='trash'?n.deletedAt:!n.deletedAt&&(
- view==='all'||view==='recent'&&recentIds.includes(n.id)||view==='pinned'&&n.pinned||view==='unfiled'&&!n.folderId||
- (folder(view)?under(n.folderId,view):smart48.has(view)?smartTest(view,n):view.startsWith('#')&&entry48(n).tags.includes(view))))
+ view==='archive7'?prefs.archive7?.includes(n.id):!prefs.archive7?.includes(n.id)&&(view==='all'||view==='recent'&&recentIds.includes(n.id)||view==='pinned'&&n.pinned||view==='unfiled'&&!n.folderId||
+ (folder(view)?under(n.folderId,view):smart48.has(view)?smartTest(view,n):view.startsWith('#')&&entry48(n).tags.includes(view)))))
 }
-function viewName(){return folder(view)?.name||smart48.get(view)||(view.startsWith('#')?view:null)||({recent:'Đã xem gần đây',all:'Tất cả ghi chú',pinned:'Đã ghim',trash:'Thùng rác',unfiled:'Chưa phân loại'})[view]||'Tất cả ghi chú'}
+function viewName(){if(view==='archive7')return 'Đã lưu trữ';return folder(view)?.name||smart48.get(view)||(view.startsWith('#')?view:null)||({recent:'Đã xem gần đây',all:'Tất cả ghi chú',pinned:'Đã ghim',trash:'Thùng rác',unfiled:'Chưa phân loại'})[view]||'Tất cả ghi chú'}
 let filters48={}
 const kinds48={photo:'Ảnh',pdf:'PDF',audio:'Ghi âm',table:'Bảng',todo:'Checklist',cards:'Flashcard'}
 function matches48(n,query,f){
  const q=fold48(query.trim()),d=entry48(n)
- if(q&&!d.full.includes(q)&&!fold48(folderPath(n.folderId)).includes(q))return false
+ if(q&&window.search7){if(!search7(n,q,d))return false}else if(q){
+ const structured=/^(?:in:|has:|is:|today$|\d+d$)/.test(q)
+ if((structured||(!d.full.includes(q)&&!fold48(folderPath(n.folderId)).includes(q)))&&!window.match6?.(n,q,d))return false
+ }
  if(f.folder&&!under(n.folderId,f.folder))return false
  if(f.from||f.to){const date=day48(n[f.date||'updatedAt']);if(date<f.from||f.to&&date>f.to)return false}
  return !f.types||f.types.every(key=>key==='cards'?d.cards.length:d[key])
@@ -178,7 +181,7 @@ function suggest48(){
  const s=getSelection(),node=s.anchorNode
  if(!canEdit()||!s.isCollapsed||node?.nodeType!==3||!page47.contains(node)||node.parentElement.closest('a'))return
  const m=node.data.slice(0,s.anchorOffset).match(/\[\[([^\[\]\n]*?)(\]\])?$/)
- if(!m)return
+ if(!m)return window.slash7?.(s,node,strip)
  const r=s.getRangeAt(0).cloneRange();r.setStart(node,s.anchorOffset-m[0].length)
  const targets=refTargets(m[1]),exact=targets.filter(n=>fold48(displayName(n))===fold48(m[1]))
  if(m[2]&&exact.length===1){putLink(exact[0],r);return}
@@ -218,7 +221,7 @@ function cards48(n){
  const all=(n?[n]:visible49().filter(r=>!r.deletedAt)).flatMap(x=>entry48(x).cards)
  const box=showDialog('Ôn Flashcard'),due=all.filter(due48)
  box.append(el('p','',all.length?due.length+' thẻ đến hạn · '+all.length+' thẻ '+(n?'trong ghi chú':'trong thư viện'):'Khi chỉnh sửa, chọn ＋ rồi chọn Tạo Flashcard.'))
- if(due.length)action47(box,'Ôn thẻ đến hạn',()=>study48(due))
+ if(all.length)action(box,'Luyện tập và thống kê',()=>study6(all));if(due.length)action47(box,'Ôn thẻ đến hạn',()=>study48(due))
  if(all.length)action(box,'Ôn tất cả',()=>study48(all))
  if(n&&canEdit()){
   action(box,'Tạo Flashcard',makeCard)
@@ -238,7 +241,7 @@ function editCard48(c){
  action(box,'Xóa thẻ',()=>confirmAction('Xóa thẻ?',c.front,()=>{if(canEdit()&&page47.contains(d)){d.remove();finish()}},'Xóa thẻ',true),'danger')
 }
 function study48(cards){
- let i=0;const repeat=[]
+ let i=0,started=Date.now();const repeat=[]
  function draw(){
   if(i===cards.length){
    const box=showDialog('Đã ôn '+i+' thẻ')
@@ -247,15 +250,15 @@ function study48(cards){
    action(box,'Hoàn tất',closeDialog);renderNav();renderList();return
   }
   const c=cards[i],box=showDialog('Ôn tập · '+(i+1)+' / '+cards.length),front=el('div','face48',c.front)
-  box.append(el('small','',displayName(c.n)),front)
+  box.append(cmd('Mở nguồn · '+displayName(c.n),()=>{closeDialog();openNote(c.n.id);const card=[...page47.querySelectorAll('details[data-card]')].find(x=>c.n.id+':'+x.dataset.card===c.id);card?.scrollIntoView({block:'center'})}),front)
   const show=action47(box,'Hiển thị đáp án',()=>{
    show.remove();const row=el('div','grades48')
    box.append(el('div','answer48',c.back),row)
-   const interval=Math.min(90,Math.max(3,(prefs.reviews?.[c.id]?.days||0)*2))
-   for(const [name,days,time] of [['Chưa nhớ',0,'10 phút'],['Khó',1,'1 ngày'],['Đã nhớ',interval,interval+' ngày']]){
+   const options=plan7(c)
+   for(const [name,days,time,card,grade] of options){
     const b=cmd(name,()=>{
-     prefs.reviews??={};prefs.reviews[c.id]={days,next:Date.now()+(days?days*86400000:600000)}
-     if(days<2)repeat.push(c);savePref();i++;draw()
+     prefs.reviews??={};prefs.reviews[c.id]={days,card,next:+card.due,at:Date.now()}
+     prefs.log6=[...(prefs.log6||[]),{id:c.id,t:Date.now(),ms:Math.min(600000,Date.now()-started),days}].slice(-3000);started=Date.now();if(grade<=2)repeat.push(c);savePref();i++;draw()
     });b.append(el('small','',time));row.append(b)
    }
   })
@@ -368,7 +371,7 @@ function pickOCR(){
   const b=cmd('Nhận dạng ảnh',()=>ocr48(src),'');b.append(img);grid.append(b)
  }).catch(()=>{})
 }
-function ocr48(src){
+function ocr48(src,file6){
  stopMedia48()
  const box=showDialog('Nhận dạng chữ tiếng Việt'),status=el('p','','Đang tải bộ nhận dạng. Lần đầu cần kết nối mạng.'),text=el('textarea','dialog-input'),frame=el('iframe')
  text.rows=7;text.placeholder='Kiểm tra lại nội dung trước khi chèn';text.hidden=true
@@ -376,31 +379,11 @@ function ocr48(src){
   if(!text.value.trim()||note()!==n||!canEdit())return
   closeDialog();format('insertText','\n'+text.value.trim()+'\n')
  });apply.hidden=true
- // Run the OCR package in a separate opaque origin without access to the notebook.
- frame.hidden=true;frame.sandbox='allow-scripts'
- const timeout=setTimeout(()=>finish(''),120000)
- function cleanup(){clearTimeout(timeout);window.removeEventListener('message',receive);frame.remove()}
- cancel48=cleanup
- function finish(str){
-  cleanup();if(!box.isConnected)return
-  status.textContent=str?'Kiểm tra lại tên, số và đơn vị trước khi lưu.':'Không đọc được chữ hoặc không tải được bộ nhận dạng. Thử ảnh rõ hơn và kiểm tra mạng.'
-  text.hidden=apply.hidden=false;text.value=str
-  if(!str)action(box,'Thử lại',()=>ocr48(src))
- }
- function receive(e){
-  if(!frame.contentWindow||e.source!==frame.contentWindow)return
-  if(e.data?.ready)frame.contentWindow.postMessage({src},'*')
-  if(typeof e.data?.result==='string')finish(e.data.result)
-  if(typeof e.data?.progress==='number')status.textContent='Đang nhận dạng · '+Math.round(100*e.data.progress)+'%'
- }
- window.addEventListener('message',receive)
- frame.srcdoc=`<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; worker-src blob:; connect-src https://cdn.jsdelivr.net blob: data:; img-src data: blob:"><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script><script>
- onmessage=async e=>{
-  if(e.source!==parent||!e.data.src)return
-  try{
-   const worker=await Tesseract.createWorker('vie',1,{cacheMethod:'none',workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/vie@1.0.0/4.0.0_best_int',logger:m=>{if(m.status==='recognizing text')parent.postMessage({progress:m.progress},'*')},errorHandler:()=>parent.postMessage({result:''},'*')})
-   const out=await worker.recognize(e.data.src);parent.postMessage({result:out.data.text.trim()},'*');worker.terminate()
-  }catch{parent.postMessage({result:''},'*')}
- };parent.postMessage({ready:true},'*')</script>`
- box.append(frame)
+
+ ocr7(src).then(str=>{
+  if(!box.isConnected||n!==note()||blocked49(n))return
+  if(str&&file6)cacheText7(file6,str)
+  status.textContent=str?'Kiểm tra lại tên, số và đơn vị trước khi lưu.':'Không nhận dạng được chữ.'
+  text.value=str;text.hidden=apply.hidden=!str
+ }).catch(()=>{status.textContent='Chưa tải được bộ nhận dạng. Thử lại khi có mạng.'})
 }

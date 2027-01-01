@@ -1,0 +1,107 @@
+.float7,
+.peek7 {
+  position: fixed;
+  z-index: 98;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  background: var(--page);
+  color: var(--text);
+  border-radius: 9px;
+}
+.float7 {
+  width: 32px;
+  height: 29px;
+  touch-action: none;
+  cursor: grab;
+  opacity: 0.85;
+}
+.peek7 {
+  width: min(310px, 94vw);
+  padding: 14px;
+  font-size: 14px;
+  pointer-events: none;
+  max-height: 38vh;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.drop7 {
+  outline: 2px dashed var(--accent);
+}
+.off7 {
+  display: none !important;
+}
+.note-body [data-kind='three'] {
+  display: block;
+  columns: 3;
+  column-gap: 1.5em;
+}
+@media (max-width: 650px) {
+  .note-body [data-kind='three'] {
+    columns: 1;
+  }
+}
+.map7 svg {
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+  background: var(--list);
+  touch-action: none;
+  border-radius: 12px;
+  cursor: grab;
+}
+.map7 svg [data-id] {
+  cursor: pointer;
+}
+#dialog .calendar7 {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-block: 14px;
+  text-align: center;
+}
+.calendar7 button {
+  font-size: 13px;
+  border: 0;
+  color: var(--text);
+  background: var(--list);
+  border-radius: 6px;
+  padding: 7px 0;
+}
+.calendar7 small {
+  display: block;
+  color: var(--accent);
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  #dialog .grid6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #dialog .grid6 button {
+    min-height: 43px;
+    font-size: 14px;
+    padding: 9px;
+  }
+  #dialog .label6 {
+    font-size: 11px;
+  }
+}
+#dialog .select7 {
+  max-height: 35vh;
+  overflow: auto;
+}
+#suggest48:not([hidden]) {
+  overflow-x: auto;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+#dialog .grid6[hidden],
+#dialog .grid6 button[hidden],
+#dialog .label6[hidden] {
+  display: none !important;
+}
+#dialog input[type='search'] {
+  font-size: 16px;
+  margin: 6px 0;
+  width: 100%;
+  min-height: 40px;
+}

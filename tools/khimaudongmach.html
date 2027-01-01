@@ -553,7 +553,7 @@ html[data-drdtt-theme="night"] {
 </script>
 <!-- /VDOCTOR TOP HEADER -->
 
-<div class="ptr-indicator" id="ptrIndicator"><div class="ptr-spinner" id="ptrSpinner"></div></div>
+
 <div class="applayout">
   <div class="app-header">
     <button class="back-btn" type="button" id="btnHub" title="Về trang chủ" aria-label="Về trang chủ">‹</button>
@@ -1396,26 +1396,7 @@ if(false /* UniEase handles offline storage at app scope */&&location.protocol==
   }).catch(()=>{}); // mo thang kmdm.*.workers.dev: khong co /api/me, giu an nut
 })();
 
-(function initPullToRefresh(){
-  const indicator=$('ptrIndicator'),spinner=$('ptrSpinner');
-  if(!indicator||!spinner)return;
-  const threshold=70,maxPull=120;
-  let startY=0,pull=0,pulling=false,refreshing=false;
-  const topNow=()=>window.scrollY||document.documentElement.scrollTop||0;
-  const setPull=(px,animate)=>{pull=px;indicator.classList.toggle('animate',!!animate);indicator.style.transform=`translate(-50%,${px-60}px)`};
-  document.addEventListener('touchstart',event=>{if(refreshing)return;pulling=topNow()<=0;startY=event.touches[0].clientY},{passive:true});
-  document.addEventListener('touchmove',event=>{
-    if(!pulling||refreshing)return;
-    const dy=event.touches[0].clientY-startY;
-    if(dy<=0||topNow()>0){pulling=false;indicator.classList.remove('visible');setPull(0,true);return}
-    indicator.classList.add('visible');setPull(Math.min(dy*.5,maxPull),false);
-  },{passive:true});
-  document.addEventListener('touchend',()=>{
-    if(!pulling||refreshing)return;pulling=false;
-    if(pull>=threshold){refreshing=true;spinner.classList.add('spin');setPull(46,true);setTimeout(()=>location.reload(),200)}
-    else{indicator.classList.remove('visible');setPull(0,true)}
-  },{passive:true});
-})();
+/* UniEase preserves form state during vertical overscroll. */
 </script>
 <meta charset="utf-8">
 <!-- Cloudflare Web Analytics — nhúng qua platform-ui-snippet.html nên tự

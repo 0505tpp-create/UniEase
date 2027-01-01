@@ -1,1 +1,102 @@
 .head nav:has(.ueTabs){display:flex;min-width:0}.ueTabs,.ueTabs>div,.ueTabs>div>div{min-width:0;max-width:100%}.ueTabs>div>div{overflow-x:auto;scrollbar-width:none}.ueTabs [role=tablist]{display:flex;gap:4px}.head nav .ueTabs [role=tab]{position:relative;min-width:0;white-space:nowrap;flex:1;justify-content:center;background:transparent;border:0;border-radius:11px}.head nav .ueTabs [aria-selected=true]{background:var(--wash,#537bff15);color:var(--blue)}.vintage .head nav .ueTabs [aria-selected=true]{background:#f6e5c2;color:#28483e;border-radius:7px}.ueIcon{display:inline-flex;align-items:center;justify-content:center}.ueMark{position:absolute;bottom:1px;left:26%;right:26%;height:3px;background:currentColor;border-radius:5px}.ueTabs button:focus-visible,.ueSwitch button:focus-visible,.ueCheck button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}@media(max-width:700px){.head nav .ueTabs{width:100%}.ueTabs [role=tablist]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}}#ueControls,#ueTasks{display:grid;gap:12px;min-width:0;grid-template-columns:100%}.ueSwitch,.ueTask,.ueCheck{display:flex;align-items:center;gap:10px;min-width:0;min-height:46px}.ueSwitch{flex-direction:row-reverse;justify-content:space-between;font-weight:600}.ueSwitch label{flex:1;cursor:pointer}#panel .ueSwitch button{display:flex;flex:none;align-items:center;justify-content:flex-start;min-height:28px;height:28px;width:48px;min-width:48px;border:0;border-radius:18px;padding:3px;background:var(--muted);box-shadow:none}#panel .ueSwitch button[aria-checked=true]{background:var(--blue);justify-content:flex-end}.ueSwitch button>div{width:22px;height:22px;border-radius:50%;background:var(--paper);box-shadow:0 1px 4px #0003}.ueProgress{display:grid;gap:7px;color:var(--muted)}.ueProgress progress{display:block;width:100%;height:6px;accent-color:var(--blue);border:0;border-radius:5px;overflow:hidden}.ueProgress progress::-webkit-progress-bar{background:var(--line)}.ueProgress progress::-webkit-progress-value{background:var(--blue)}.ueTask{border-bottom:1px solid var(--line);padding-bottom:6px}#panel .ueCheck{flex:1;cursor:pointer;overflow-wrap:anywhere}#panel .ueCheck button{position:relative;display:grid;place-items:center;flex:none;min-width:22px;width:22px;min-height:22px;height:22px;padding:0;border:2px solid var(--muted);border-radius:7px;background:var(--paper)}#panel .ueCheck button[aria-checked=true]{border-color:var(--blue);background:var(--blue);color:var(--paper)}.ueCheck button[aria-checked=true]+span{color:var(--muted);text-decoration:line-through}.ueCheck svg{width:17px;height:17px}#ueTasks input{min-width:0;flex:1}
+
+.appearance52 button[value=softUI]{--chip:#c9dbd5;--sheet:#e6ebe8;--stripe:#31655d}
+
+@media(min-width:490px){.appearance52{grid-template-columns:repeat(5,minmax(0,1fr))}}
+body.softUI{--base:#e6ebe8;--paper:#ebefec;--line:#c7d2cd;--blue:#155e54;--muted:#50605c;--wash:#dae6e1;--lift:4px 5px 9px #384f472e,-4px -4px 9px #ffffffdf;--dip:inset 3px 3px 6px #354a4433,inset -3px -3px 6px #ffffffeb;--mini:2px 3px 5px #334b432d,-2px -2px 5px #fff;color:#1d2b28;background:var(--base);accent-color:var(--blue)}
+.softUI header,.softUI .head nav,.softUI :is(#viewer,#frame,#bookFrame,#bookShell,#bookShell .row){background:var(--base);color:inherit;border-color:transparent}
+.softUI header{box-shadow:none}
+.softUI .brand rect{fill:#24695e}
+.softUI .brand path{stroke:white}
+.softUI .brand circle{fill:#cbe5da}
+.softUI .head nav .ueTabs [aria-selected=true],.softUI nav button.active,.softUI #content .finder,.softUI .appearance52 button[aria-pressed=true]{background:#e2e9e5;color:var(--blue);box-shadow:var(--dip)}
+.softUI #content .finder{border-color:transparent}
+.softUI .finder input{background:transparent;box-shadow:none}
+.softUI input::placeholder{color:var(--muted)}
+.softUI #content :is(.grid,.med)>button,.softUI .appearance52 button[aria-pressed=false],.softUI :is(.round,#quickNote,.soft){background:var(--paper);border:1px solid #ffffff73;box-shadow:var(--lift);color:inherit;transition:none}
+.softUI #content :is(.grid,.med)>button:hover,.softUI .finder:focus-within{border-color:#86a59d}
+.softUI #content .icon,.softUI .sortRow .icon{background:transparent;color:var(--blue);box-shadow:none}
+.softUI #content :is(.grid,.med)>button:active,.softUI :is(.round,#quickNote,.soft):active{box-shadow:var(--dip)}
+.softUI .primary{background:var(--blue)!important;color:white;box-shadow:var(--mini)}
+.softUI dialog{background:var(--paper);color:#1d2b28}
+.softUI dialog::backdrop{background:#172e2855}
+.softUI :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.softUI .toolLabel small,.softUI .compactTip{color:var(--muted)}
+@media(max-width:700px){.softUI .head nav{box-shadow:none}.softUI #content :is(.grid,.med)>button{box-shadow:3px 4px 6px #344b442b,-3px -3px 6px #ffffffde}}
+
+#toolWait button{margin:10px auto}
+body.softUI{
+ --lift:6px 7px 11px #344b4459,-6px -6px 10px #fff,inset 1px 1px 1px #fff;
+ --dip:inset 5px 5px 8px #293e385c,inset -5px -5px 8px #fff,0 1px 1px white;
+ --mini:3px 4px 6px #334b4352,-3px -3px 6px #fff;
+}
+.softUI #content :is(.grid,.med){gap:16px}
+.softUI #content :is(.grid,.med)>button{box-shadow:var(--lift)}
+.softUI #content :is(.grid,.med)>button:active{box-shadow:var(--dip)}
+.softUI #content .finder{background:#dce5e1;box-shadow:var(--dip);margin-bottom:17px}
+.softUI .head nav .ueTabs [aria-selected=true]{box-shadow:var(--dip)}
+.softUI #viewer>.row,.softUI #bookShell>.row{box-shadow:none;z-index:1}
+.softUI :is(#viewer,#bookShell)>.row button{background:var(--paper);box-shadow:var(--mini)}
+.softUI :is(#viewer,#bookShell)>.row button:active{box-shadow:var(--dip)}
+@media(max-width:700px){
+ body.softUI{--lift:4px 5px 7px #344b445c,-4px -4px 7px white,inset 1px 1px 1px white}
+ .softUI #content :is(.grid,.med){gap:12px}
+}
+
+/* Soft UI • all tools */
+
+.softUI #content .section:has(+ #query) h2{margin:0;min-width:0}
+.softUI #content button.link{
+ padding-inline:12px;background:var(--paper);color:var(--blue);
+ box-shadow:var(--mini);border-radius:12px;flex:none
+}
+.softUI #content button.link:active{box-shadow:var(--dip);background:var(--wash)}
+.softUI #content #query{
+ background:#dce5e1;color:#1d2b28;box-shadow:var(--dip);border:1px solid #ccd7d2;
+ border-radius:14px;padding-inline:16px;width:100%
+}
+.softUI #content #query:focus{outline:2px solid var(--blue);outline-offset:2px}
+.softUI #content .filters{padding:6px}
+.softUI #content .filters button{background:var(--paper);border-color:transparent;box-shadow:var(--mini)}
+.softUI #content .filters button:is(.active,:active){background:var(--wash);color:var(--blue);box-shadow:var(--dip)}
+@media(max-width:400px){
+ 
+ .softUI #content button.link{padding-inline:8px}
+}
+
+/* Soft UI • navigation and actions */
+.softUI .head .ueTabs [role=tablist]{padding:6px;gap:8px}
+.softUI .head nav .ueTabs [role=tab],.softUI .head nav>button,.softUI .head button.brand{
+ background:var(--paper);box-shadow:var(--mini);border-radius:12px;transition:none
+}
+.softUI .head nav .ueTabs [role=tab]:is([aria-selected=true],:active),
+.softUI .head nav>button:is(.active,:active),.softUI .head button.brand:active{
+ background:var(--wash);color:var(--blue);box-shadow:var(--dip)
+}
+.softUI .head button.brand{padding:4px 7px}
+.softUI #content .visit{background:transparent;border:0;box-shadow:none;gap:9px}
+.softUI #content :is(.visitMain,.forgetVisit){background:var(--paper);box-shadow:var(--mini)}
+.softUI #content :is(.visitMain,.forgetVisit):active{box-shadow:var(--dip)}
+.softUI #content .visitLog{gap:13px}
+.softUI #content .historyHead{gap:8px}
+.softUI #content .filters{gap:10px}
+.softUI #content .section:has(+ #query){margin-bottom:14px}
+.softUI #content .section:has(+ #query) h2{margin:0}
+.softUI :is(#modal,#panel) button:where(:not([role=switch],[role=checkbox],.primary,[aria-pressed=true],:disabled)){
+ box-shadow:var(--mini)
+}
+.softUI :is(#modal,#panel) button:is(:active,[aria-pressed=true],.active):not(:disabled){box-shadow:var(--dip)}
+body.softUI :is(button:disabled,button[aria-disabled=true]){box-shadow:none!important;cursor:default}
+@media(max-width:700px){
+ .softUI .head .ueTabs [role=tablist]{padding:5px;gap:6px}
+ .softUI .head nav .ueTabs [role=tab]{padding-inline:2px;min-width:0}
+ .softUI #content button.link{padding-inline:7px;min-height:38px}
+ .softUI #content .sortActions{gap:7px}
+}
+@media(max-width:360px){
+ .softUI .head nav .ueTabs [role=tab]{font-size:12px}
+ .softUI #content .sortActions button.link{padding-inline:4px;font-size:12px}
+}
+@media(max-width:700px){
+ .softUI .head nav:has(.ueTabs){padding-block:1px calc(1px + env(safe-area-inset-bottom))}
+}

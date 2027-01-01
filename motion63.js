@@ -26,6 +26,7 @@ const motion63=(()=>{
  .motionOption62 input[type=checkbox]{flex:none;width:22px;height:22px;min-height:0;accent-color:var(--blue);margin:0}
  `
  function apply(doc){
+  if(doc?.head){if(doc!==document&&doc.defaultView?.frameElement?.id!=="bookFrame"&&data.softUI)doc.documentElement.setAttribute("data-tool-soft","");soft71.mount(doc)}
   if(!doc?.head)return
   const root=doc.documentElement
   root.toggleAttribute('data-ue-motion',enabled&&!reduce.matches)

@@ -314,3 +314,83 @@ details[data-card] p{margin:10px 0 0}
 .file58 summary{padding:10px 0;color:var(--accent);cursor:pointer}
 .file58 p{margin-top:0}
 .dialog-inner>p[role=status]:empty,.file58:empty{display:none}
+
+[data-scheme=softUI] .sidebar{--side-text:#243a35;--side-muted:#45625b;--sidebar:#e6ebe8;--sidebar-deep:#d7e1dc;color:var(--side-text)}
+[data-scheme=softUI] :is(.search,.list-panel .active){background:#e4ebe7;box-shadow:inset 3px 3px 6px #354a442b,inset -3px -3px 7px white}
+[data-scheme=softUI] :is(.new-button,.note-card:not(.selected)){background:#edf1ee;color:#155e54;box-shadow:3px 4px 7px #344b442b,-3px -3px 7px #fff}
+[data-scheme=softUI] .sidebar :is(.folder-menu,.add-folder):hover{color:var(--accent)}
+[data-scheme=softUI] .sidebar .nav-row.active{background:var(--selected);box-shadow:inset 3px 0 var(--accent)}
+
+:root[data-scheme=softUI]{
+ --raised:5px 6px 10px #344b4452,-5px -5px 9px white,inset 1px 1px 1px #ffffffec;
+ --pressed:inset 4px 4px 7px #30483f55,inset -4px -4px 7px white,0 1px 1px white;
+ --key:2px 3px 5px #31473f47,-2px -2px 5px white;
+ --well:#dfe7e3;
+}
+[data-scheme=softUI] :is(.sidebar,.list-panel,.editor-panel){background:var(--list)}
+[data-scheme=softUI] :is(.sidebar .new-button,.note-list .note-card:not(.selected),.mobile-list-footer .new-button){
+ background:var(--page);color:var(--text);box-shadow:var(--raised);border-radius:13px
+}
+[data-scheme=softUI] .note-list{padding-block:6px 16px}
+[data-scheme=softUI] .note-list .note-card{margin-block:6px 7px}
+[data-scheme=softUI] .nav-row{margin-block:9px;background:var(--page);box-shadow:var(--key);border-radius:11px}
+[data-scheme=softUI] :is(.sidebar .nav-row.active,.search,.note-list .note-card.selected,.list-panel .active,.tool[aria-pressed=true],.tool.active){
+ box-shadow:var(--pressed);background:var(--well);color:var(--accent);border-color:transparent
+}
+[data-scheme=softUI] :is(.editor-top,.list-header,.editor-footer){background:var(--page);border-color:transparent;box-shadow:none}
+[data-scheme=softUI] .toolbar{margin:10px 10px 4px;padding:8px;gap:7px;border:0;border-radius:14px;background:transparent;box-shadow:none}
+[data-scheme=softUI] .toolbar .tool:not(.active):not([aria-pressed=true]):not(:disabled){background:var(--page);box-shadow:var(--key);color:var(--text)}
+[data-scheme=softUI] .editor-actions .icon{background:var(--page);box-shadow:var(--key);border-radius:10px}
+[data-scheme=softUI] .editor>.canvas{box-sizing:border-box;margin:12px;max-width:calc(100% - 24px);background:var(--page);border-radius:16px;box-shadow:none}
+[data-scheme=softUI] .app.focus .editor>.canvas{margin-inline:auto}
+[data-scheme=softUI] .sidebar .nav-row:active,[data-scheme=softUI] .app button:active:not(:disabled){box-shadow:var(--pressed)}
+[data-scheme=softUI] .search:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:700px){
+ [data-scheme=softUI] .editor>.canvas{margin:9px;max-width:calc(100% - 18px);padding:18px 14px}
+ [data-scheme=softUI] .toolbar{margin:7px 6px 2px}
+}
+
+/* Soft UI • create and overflow controls */
+:root[data-scheme=softUI] #app :is(#newNote,#mobileNew){
+ background:linear-gradient(150deg,#24786b,#10554c);
+ color:white;border:1px solid #175f54;
+ box-shadow:5px 6px 9px #26463e66,-5px -5px 9px white,inset 1px 2px 2px #ffffff59,inset -2px -3px 4px #062d2859;
+}
+:root[data-scheme=softUI] #newNote kbd{
+ background:#10594f;border:1px solid #ffffff45;
+ box-shadow:none
+}
+:root[data-scheme=softUI] #app :is(#newNote,#mobileNew):active{
+ background:#155c52;box-shadow:inset 5px 5px 8px #00241fa3,inset -4px -4px 7px #54ad9980,0 1px 1px white
+}
+:root[data-scheme=softUI] #app :is(#listMore,#noteMore){
+ background:linear-gradient(145deg,#f4faf7,#dce8e3);color:#155e54;
+ border:1px solid #ffffff80;border-radius:11px;
+ box-shadow:4px 5px 7px #2e4a4159,-4px -4px 7px white,inset 1px 1px 1px white;
+}
+:root[data-scheme=softUI] #app :is(#listMore,#noteMore):is(:active,[aria-expanded=true]){
+ background:var(--well);box-shadow:var(--pressed)
+}
+:root[data-scheme=softUI] #app .title-line{
+ border-radius:14px;padding:7px 9px;margin:-3px -5px 10px;
+ background:transparent;box-shadow:none
+}
+:root[data-scheme=softUI] #app .title-line #sectionTitle{color:var(--text)}
+@media(min-width:760px){
+ :root[data-scheme=softUI] #app .editor-actions{gap:8px}
+}
+
+/* Controls carry depth. Group labels, toolbar and reading surfaces stay flat. */
+:root[data-scheme=softUI] #app :is(.nav-row,.nav-row.active,.local-card,.empty-art,.title-line,.editor-footer,.editor-top,.list-header,.toolbar,.canvas){
+ box-shadow:none
+}
+:root[data-scheme=softUI] #app .nav-row{background:transparent;gap:6px}
+:root[data-scheme=softUI] #app :is(.nav-main,.folder-menu,.footer-button,.small-link,.secondary,.add-folder,.icon,.docTab,#plusTab){
+ box-shadow:var(--key);border-radius:10px;background:var(--page);color:var(--accent)
+}
+:root[data-scheme=softUI] #app .small-link{padding:5px 8px}
+:root[data-scheme=softUI] #app :is(.nav-row.active .nav-main,.docTab.active,.icon.active){
+ box-shadow:var(--pressed);background:var(--well)
+}
+:root[data-scheme=softUI] #app button:not(.new-button):is(:active,[aria-selected=true],[aria-pressed=true],.selected){box-shadow:var(--pressed)}
+:root[data-scheme=softUI] #app button:is(:disabled,[aria-disabled=true]){box-shadow:none!important;cursor:default}

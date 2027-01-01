@@ -31,7 +31,7 @@ const recent=(()=>{
    const old=rows.filter((r,n)=>n>=max||r.at<Date.now()-span)
    if(old.length)erase(old.map(r=>r.id))
  }
- async function init(){
+ async function init(){if(window.tempBook6)return
    try{
      db=await new Promise((ok,no)=>{
        const open=indexedDB.open('UniEaseRecents',1)
@@ -254,5 +254,5 @@ const recent=(()=>{
    }
    d.showModal();f.srcdoc=html
  }
- return {record,watch,finish,open,home,show,forget,clear,historyPage,clock}
+ return {resultArea,record,watch,finish,open,home,show,forget,clear,historyPage,clock}
 })()

@@ -25,7 +25,7 @@ const archives=(()=>{
    let pos=0
    async function add(path,value){
      fail(!seen.has(path));seen.add(path)
-     const name=enc.encode(path),b=value instanceof Uint8Array?value:enc.encode(JSON.stringify(value))
+     const name=enc.encode(path),b=ArrayBuffer.isView(value)&&value.BYTES_PER_ELEMENT===1?value:enc.encode(JSON.stringify(value))
      const common=[20,2048,0,time,date,[crc(b)],[b.length],[b.length],name.length,0]
      const h=head([0x04034b50],...common)
      content.push(h,name,b)
