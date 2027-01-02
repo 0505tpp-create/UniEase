@@ -105,3 +105,90 @@
   width: 100%;
   min-height: 40px;
 }
+
+/* 7.2. The editor scrolls below its persistent formatting controls. */
+html,body {height:100%;overflow:hidden;overflow:clip}
+#app {height:100%;min-height:0;grid-template-rows:minmax(0,1fr);overflow:clip}
+#app .editor-panel, #primary, #editor {min-height:0;overflow:clip}
+#primary #toolbar:not([hidden]) {
+  display:flex;position:sticky;top:0;z-index:5;flex:none;
+  min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;
+  background:var(--list);overscroll-behavior-x:contain
+}
+#primary .canvas {overflow:auto;overscroll-behavior-y:contain;scroll-padding-block:12px;min-height:0}
+#app.focus #primary.writing #toolbar {margin-right:126px}
+#app.focus #primary.writing .canvas {padding-top:18px}
+#app.focus:has(#primary.writing) #endFocus {top:5px;right:6px;max-width:114px;min-height:38px;padding:6px}
+@media (max-height:420px){
+ #primary.writing #tabs,#primary.writing .editor-footer:not(:has(.error)){display:none}
+ #app #primary.writing .editor-top{height:42px;padding-block:1px}
+ #app #primary.writing #toolbar {padding-block:3px;margin-block:0}
+ #app #primary.writing .canvas{margin-block:0;padding-block:12px}
+ #app #primary.writing #noteBody{font-size:max(16px,var(--reading-size,17px))}
+}
+@media(max-width:760px) and (max-height:320px){
+ #app[data-layout=split]:has(#primary.writing) #side:not(:focus-within){flex-basis:24%}
+ #app[data-layout=split]:has(#side:focus-within) #side{flex-basis:52%}
+}
+@media(max-height:185px){
+ #app #primary.writing .editor-top{height:35px}
+ #app #primary.writing #toolbar .tool{min-height:32px;height:32px}
+ #app #primary.writing #toolbar{padding-block:1px}
+ #app #primary.writing #suggest48{max-height:34px}
+}
+
+.voice73{display:grid;gap:10px;margin:12px 0}
+.voice73>div,.voice73 label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.voice73 select{padding:8px;border:1px solid var(--line);border-radius:10px;color:var(--text);background:var(--page);min-width:0;max-width:100%;font:inherit}
+.voice73 select:first-child{flex:1 1 130px}
+.voice73 input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.voice73 small{line-height:1.45;color:var(--muted)}
+.voice73 button{flex:1;white-space:nowrap}
+.voice73 button[hidden]{display:none!important}
+#listen73 svg{display:block;margin:auto}
+@media(max-width:380px){#primary.writing #listen73{width:29px}}
+
+/* OCR workspace */
+#dialog:has(.ocr74){width:min(1020px,96vw);max-width:96vw;max-height:94dvh;overflow:auto}
+.ocr74 .line74,.ocr74 .flags74{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}
+.ocr74 .line74[hidden],.ocr74 [hidden]{display:none!important}
+.ocr74 .line74 label{display:flex;align-items:center;gap:6px;font-size:14px;margin:0}
+.ocr74 input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.ocr74 select,.ocr74 button:not(.icon,.primary){padding:8px 12px;min-height:38px;background:var(--page);color:var(--text);border:1px solid var(--line);border-radius:12px;font:inherit;font-size:14px}
+.ocr74 select{flex:1;min-width:85px;max-width:100%}
+.ocr74 button:not(:disabled):hover{border-color:var(--accent)}
+.ocr74 button:not(:disabled):active{box-shadow:inset 2px 2px 5px #0002}
+.ocr74 button:disabled{opacity:.5}
+.ocr74 .pair74{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pair74>div{min-width:0}
+.ocr74 .stage74{position:relative;display:table;max-width:100%;margin:0 auto 9px;touch-action:none;cursor:crosshair}
+.ocr74 canvas{display:block;width:auto;height:auto;max-width:100%;max-height:43dvh;border-radius:6px}
+.ocr74 .mark74{position:absolute;border:2px solid #087c70;background:#23ad932b;pointer-events:none}
+.ocr74 .flags74{max-height:130px;overflow:auto;padding:5px}
+.ocr74 .flags74 button{color:var(--accent);font-size:13px;overflow-wrap:anywhere;min-height:32px}
+.ocr74 small{display:block;margin-top:10px;color:var(--muted);line-height:1.45}
+.ocr74 textarea{margin:0 0 10px;tab-size:10}
+.ocr74 .voice73{border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:740px){
+ .ocr74 .pair74{grid-template-columns:100%;gap:2px}
+ .ocr74 canvas{max-height:29dvh}
+ .ocr74 textarea{height:145px}
+ .ocr74 .line74{gap:6px}
+ .ocr74 .line74 button{padding:7px 9px}
+}
+.ocr74 .detail74 canvas{width:min(100%,420px);max-height:140px;object-fit:contain;margin:5px auto}
+.ocr74 .flags74 button:focus{outline:2px solid var(--accent)}
+
+.voice73 select[hidden]{display:none!important}
+.voice73 select[aria-label^="Giọng"]{flex:1 1 135px;text-overflow:ellipsis}
+.voice73 select[aria-label="Tốc độ đọc"]{min-width:84px;cursor:pointer}
+.voice73 select[aria-label="Ngôn ngữ đọc"]{flex:1 1 154px}
+
+.pack77{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--page);margin:6px 0}
+.pack77 summary{cursor:pointer;font-size:15px;color:var(--accent);font-weight:650}
+.pack77 progress{width:100%;height:9px;accent-color:var(--accent)}
+.pack77 p{font-size:14px;line-height:1.45;margin:10px 0}
+.pack77 .packButtons77{display:flex;gap:9px;flex-wrap:wrap;margin-block:9px}
+.pack77 [hidden]{display:none!important}
+.pack77 button{min-height:40px;flex:1;padding-inline:12px}
+.pack77 small{color:var(--muted);line-height:1.45}

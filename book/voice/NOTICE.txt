@@ -1,0 +1,11 @@
+VieNeu-TTS
+Copyright 2025-2026 Pham Nguyen Ngoc Bao
+
+This product includes software and models developed by
+Pham Nguyen Ngoc Bao (https://github.com/pnnbao97/VieNeu-TTS).
+
+UniEase browser port for speech synthesis, 2027. Custom JavaScript inference, streaming, text processing and preset projections adapted from VieNeu-TTS 3.9.2, Apache-2.0. Preset data from the package. No voice cloning or microphone enrollment.
+VieNeu-TTS v3 Turbo INT8 ONNX files, Pham Nguyen Ngoc Bao, Apache-2.0, https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo
+MOSS Audio Tokenizer Nano ONNX decoder, OpenMOSS Team, Apache-2.0, https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX
+Sea-G2P, Apache-2.0. Lexicon converted and filtered to a Vietnamese-English subset for local playback.
+ONNX Runtime Web 1.22.0, Microsoft Corporation, MIT. See ORT-LICENSE.txt.

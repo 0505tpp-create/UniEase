@@ -360,30 +360,3 @@ function dictate48(){
  const stop=action(box,'Dừng đọc',()=>stopMedia48());stop.hidden=true
  action(box,'Chèn văn bản',()=>{if(text.value.trim()){stopMedia48();closeDialog();format('insertText',text.value.trim())}})
 }
-function pickOCR(){
- const box=showDialog('Đọc chữ từ ảnh'),picker=el('input');picker.type='file';picker.accept='image/*';picker.hidden=true
- box.append(picker);action47(box,'Chọn ảnh trên thiết bị',()=>picker.click())
- picker.onchange=async()=>{const file=picker.files[0];if(file&&file.type!=='image/svg+xml')ocr48(await asData48(file))}
- const grid=el('div','editGrid');box.append(grid)
- for(const id of note().photos)photoData(id).then(src=>{
-  if(!src.startsWith('data:image/jpeg;'))return
-  const img=el('img','ocrThumb');img.src=src;img.alt='Chọn ảnh trong ghi chú'
-  const b=cmd('Nhận dạng ảnh',()=>ocr48(src),'');b.append(img);grid.append(b)
- }).catch(()=>{})
-}
-function ocr48(src,file6){
- stopMedia48()
- const box=showDialog('Nhận dạng chữ tiếng Việt'),status=el('p','','Đang tải bộ nhận dạng. Lần đầu cần kết nối mạng.'),text=el('textarea','dialog-input'),frame=el('iframe')
- text.rows=7;text.placeholder='Kiểm tra lại nội dung trước khi chèn';text.hidden=true
- box.append(status,text);const n=note(),apply=action47(box,'Chèn văn bản',()=>{
-  if(!text.value.trim()||note()!==n||!canEdit())return
-  closeDialog();format('insertText','\n'+text.value.trim()+'\n')
- });apply.hidden=true
-
- ocr7(src).then(str=>{
-  if(!box.isConnected||n!==note()||blocked49(n))return
-  if(str&&file6)cacheText7(file6,str)
-  status.textContent=str?'Kiểm tra lại tên, số và đơn vị trước khi lưu.':'Không nhận dạng được chữ.'
-  text.value=str;text.hidden=apply.hidden=!str
- }).catch(()=>{status.textContent='Chưa tải được bộ nhận dạng. Thử lại khi có mạng.'})
-}

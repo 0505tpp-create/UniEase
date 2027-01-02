@@ -246,7 +246,243 @@ function appearance49(){
  action47(box,'Xong',closeDialog)
 }
 function spacing49(box){select49(box,'Khoảng cách dòng',[1.3,1.5,1.7,2,2.3].map(v=>[v,String(v).replace('.',',')]),prefs.leading49||1.7,x=>{prefs.leading49=x;savePref();theme49()})}
-function speech49(){window.speechSynthesis?.cancel()}
+let releaseVoice73
+function speech49(){
+ if(releaseVoice73)releaseVoice73()
+ else window.speechSynthesis?.cancel()
+}
+function chunks73(text){
+ const parts=[]
+ for(let line of text.split(/\r?\n/)){
+  line=line.replace(/\s+/g,' ').trim()
+  while(line.length>76){
+   const head=line.slice(0,76)
+   let i=Math.max(...['. ','! ','? ','; ', ', '].map(x=>head.lastIndexOf(x)))
+   if(i<26)i=head.lastIndexOf(' ')
+   const size=i<1?76:i+1
+   parts.push(line.slice(0,size).trim())
+   line=line.slice(size).trimStart()
+  }
+  if(line)parts.push(line)
+ }
+ return parts
+}
+function listen73(selectedText=''){
+ const n=note()
+ if(!n||blocked49(n))return
+ const box=showDialog(selectedText?'Nghe đoạn đã chọn':'Nghe ghi chú')
+ const text=el('textarea','dialog-input')
+ text.rows=5;text.readOnly=true;text.setAttribute('aria-label','Nội dung đọc')
+ text.value=selectedText||[n.title,readable49(n.body).replace(/\[Ảnh\]/gi,'')].filter(Boolean).join('\n')
+ text.placeholder='Ghi chú chưa có văn bản. Bạn có thể chọn ảnh để đọc.'
+ box.append(text)
+ voice73(box,text)
+ action(box,'Đọc chữ từ ảnh',pickOCR)
+}
+// Keep punctuation and numbers with the surrounding language.
+function speechParts76(text,mode){
+ const parts=[]
+ const shared=new Set('an to do may me in can no on go he my ba day ten ho hai'.split(' '))
+ const vi=new Set('anh em ba con cho trong khi theo sau xem ghi nay mai nam sang hay sao mang tim gan da ho tai tay ban toi la mot va co the nay xin cam on chao khong duoc dau tien ngay ten thuoc dung benh nhan doc hoc tieng viet noi dung cua tren nay nen chi ra vao di lam hai bon nam sau bay tam chin muoi luc tu thi se can thoi gian phut'.split(' '))
+ const en=new Set('hello hi welcome i you my your this that here there are is am be it was we they he she and or if please read check use for at of in on to from by with as an a how what why which can should must may will do not take good day new case care test note book sun red blue dose pain drug side time rate heart lung blood low high risk out up down no yes thank thanks have has me us see see need help go now let make one two three four five six seven eight nine ten than then more all each result acute kidney liver oral food per before after today next step first line type any keep open turn off unit'.split(' '))
+ function guess(t){
+  if(mode!=='auto')return mode
+  const w=t.toLowerCase()
+  if(/[^a-z]/i.test(w))return 'vi'
+  if(shared.has(w))return ''
+  if(en.has(w))return 'en'
+  if(vi.has(w))return 'vi'
+  if(w.length>7||/[fjwz]|[bdghklrsvy]$|[a-z]{3}tion|^(bl|br|cl|cr|dr|fl|fr|gl|gr|pl|pr|sc|sh|sl|sm|sn|sp|st|sw|tr[aeiou].*[aeiou]|wh)/.test(w)&&!/(ng|nh|ch)$/.test(w))return 'en'
+  if(!/^(?:ngh?|nh|kh|ph|ch|th|tr|gi|qu|gh|[bcdghklmnpqrstvx])?[aeiouy]{1,3}(?:ch|ng|nh|[cmnpt])?$/.test(w))return 'en'
+  return ''
+ }
+ for(const line of text.normalize('NFC').split(/\r?\n/)){
+  const words=Array.from(line.matchAll(/\p{L}+(?:['’\-]\p{L}+)*/gu),m=>({at:m.index,lang:guess(m[0])}))
+  // Inherit ambiguous short words from the surrounding phrase.
+  for(let i=0;i<words.length;i++){
+   const w=words[i]
+   if(w.lang)continue
+   const left=words[i-1],right=words[i+1]
+   const before=left&&!/[.!?;:]/.test(line.slice(left.at,w.at))?left.lang:''
+   const after=right&&!/[.!?;:]/.test(line.slice(w.at,right.at))?right.lang:''
+   w.lang=before||after||''
+  }
+  let last='',start=0
+  function add(end){
+   for(const chunk of chunks73(line.slice(start,end)))parts.push({text:chunk,lang:last||(mode==='en'?'en':'vi')})
+   start=end
+  }
+  for(const w of words){
+   if(!w.lang)continue
+   if(last&&last!==w.lang)add(w.at)
+   last=w.lang
+  }
+  add(line.length)
+ }
+ return parts
+}
+function voice73(box,text,fromImage=false){
+ speech49()
+ const synth=window.speechSynthesis,n=note()
+ const panel=el('div','voice73'),row=el('div'),controls=el('div'),info=el('small'),settings=el('div')
+ function select(name){
+  const s=el('select');s.setAttribute('aria-label',name);s.title=name;return s
+ }
+ const mode=select('Ngôn ngữ đọc'),rate=select('Tốc độ đọc')
+ const aiVoice=select('Giọng AI')
+ for(const [name,region] of [['Mai Anh','Nữ · Bắc'],['Hải Đăng','Nam · Bắc'],['Thùy Dung','Nữ · Nam'],['Minh Đức','Nam · Bắc']])aiVoice.add(new Option(name+' · '+region,name))
+ if([...aiVoice.options].some(x=>x.value===prefs.aiVoice77))aiVoice.value=prefs.aiVoice77
+ aiVoice.onchange=()=>{prefs.aiVoice77=aiVoice.value;savePref()}
+ let ai=null,installed=false
+ const menus={vi:select('Giọng tiếng Việt'),en:select('Giọng tiếng Anh')}
+ for(const [name,value] of [['Việt + Anh · Tự động','auto'],['Tiếng Việt','vi'],['English','en']])mode.add(new Option(name,value))
+ mode.value=['vi','en'].includes(prefs.mode76)?prefs.mode76:'auto'
+ for(let i=5;i<=20;i++)rate.add(new Option((i/10).toFixed(1).replace('.',',')+'×',String(i/10)))
+ rate.value=String(prefs.rate73||1)
+ if(rate.selectedIndex<0)rate.value='1'
+ const play=cmd('Đọc thành tiếng',start),pause=cmd('Tạm dừng',toggle),stop=cmd('Dừng',()=>cancel('Đã dừng.'))
+ play.className='primary';pause.className=stop.className='secondary'
+ controls.append(play,pause,stop);row.append(mode,rate)
+ settings.append(menus.vi,menus.en,aiVoice)
+ panel.append(row,settings,controls,info);box.append(panel)
+ const pack=pack77(panel,(ready,choose)=>{
+  if(done)return
+  installed=ready
+  if(ready&&!mode.querySelector('[value=ai]')){
+   mode.add(new Option('AI · Việt + Anh','ai'),0)
+  }
+  if(ready&&(choose||prefs.mode76==='ai'))mode.value='ai'
+  if(!ready){
+   if(mode.value==='ai')mode.value='vi'
+   mode.querySelector('[value=ai]')?.remove()
+  }
+  scan()
+ })
+ info.setAttribute('role','status')
+ let voices={vi:[],en:[]},parts=[],index=0,current=null,done=false,paused=false,awaitVoice=false,offset=0,refresh=false
+ const valid=()=>!done&&box.isConnected&&$('dialog').open&&n===note()&&!blocked49(n)
+ const key=l=>l==='vi'?'voice73':'voiceEn76'
+ const available=()=>mode.value==='ai'?installed:mode.value==='auto'?voices.vi.length||voices.en.length:voices[mode.value].length
+ function scan(){
+  if(!valid())return
+  if(current||ai){refresh=true;return}
+  refresh=false
+  const local=(synth?.getVoices()||[]).filter(v=>v.localService)
+  for(const l of ['vi','en']){
+   voices[l]=local.filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===l)
+   const menu=menus[l],prefix=l==='vi'?'Việt':'Anh'
+   menu.replaceChildren(...voices[l].map((v,i)=>new Option(prefix+' · '+v.name,String(i))))
+   if(!voices[l].length)menu.add(new Option('Thiếu giọng '+prefix,''))
+   const i=voices[l].findIndex(v=>v.voiceURI===prefs[key(l)])
+   if(i>=0)menu.selectedIndex=i
+   menu.hidden=mode.value!=='auto'&&mode.value!==l
+  }
+  aiVoice.hidden=mode.value!=='ai'
+  const missing=!voices.vi.length?'Việt':'Anh'
+  info.textContent=mode.value==='ai'?'Một giọng cho cả tiếng Việt và Anh. Đoạn đầu có thể cần vài giây để chuẩn bị.':!synth||!window.SpeechSynthesisUtterance?'Trình duyệt chưa hỗ trợ đọc thành tiếng.':
+   !available()?'Hãy cài giọng đọc cho ngôn ngữ đã chọn trên thiết bị rồi thử lại.':
+   mode.value==='auto'&&(!voices.vi.length||!voices.en.length)?'Thiếu giọng '+missing+'. Toàn bài sẽ dùng giọng '+(voices.vi.length?'Việt.':'Anh.'):
+   'Dùng giọng trên thiết bị. Có thể đổi tốc độ khi đang nghe.'
+  idle()
+  if(awaitVoice&&available()&&prefs.autoImage73)start()
+ }
+ function idle(){
+  play.hidden=false;pause.hidden=stop.hidden=true
+  play.disabled=!text.value.trim()||(mode.value!=='ai'&&(!synth||!window.SpeechSynthesisUtterance))
+  pack.lock(false);aiVoice.disabled=false
+  mode.disabled=false
+  for(const l of ['vi','en'])menus[l].disabled=!voices[l].length
+ }
+ function cancel(msg){
+  awaitVoice=false
+  if(ai){ai.dispose();ai=null}
+  const running=!!current
+  current=null;parts=[];paused=false;offset=0
+  if(running){synth.cancel();if(synth.paused)synth.resume()}
+  idle();if(refresh&&!done)scan()
+  if(msg)info.textContent=msg
+ }
+ function progress(){
+  const pending=current.rate!==Number(rate.value)
+  info.textContent=(paused?'Tạm dừng':'Đang đọc')+' · '+(/^vi/i.test(current.lang)?'Việt':'Anh')+' · '+(index+1)+' / '+parts.length+' · '+rate.selectedOptions[0].text+(pending?' · áp dụng ở từ hoặc cụm tiếp theo':'')
+  pause.textContent=paused?'Tiếp tục':'Tạm dừng'
+  pause.setAttribute('aria-label',pause.textContent)
+ }
+ function next(){
+  if(!valid())return dispose()
+  if(index>=parts.length){current=null;return cancel('Đã đọc xong.')}
+  const part=parts[index],l=voices[part.lang].length?part.lang:(voices.vi.length?'vi':'en')
+  const u=current=new SpeechSynthesisUtterance(part.text.slice(offset))
+  u.voice=voices[l][menus[l].selectedIndex];u.lang=u.voice.lang.replace('_','-');u.rate=Number(rate.value)
+  u.onboundary=e=>{
+   if(current!==u||paused||u.rate===Number(rate.value)||e.name==='sentence')return
+   const i=e.charIndex
+   if(!Number.isInteger(i)||i<=0||i>=u.text.length||!/\s/.test(u.text[i-1]))return
+   offset+=i;current=null;synth.cancel();next()
+  }
+  u.onend=()=>{if(current===u){index++;offset=0;next()}}
+  u.onerror=()=>{if(current===u)cancel('Không phát được giọng đọc. Hãy bấm Đọc thành tiếng để thử lại.')}
+  progress()
+  try{synth.speak(u)}catch{u.onerror()}
+ }
+ function start(){
+  if(!valid()||current||ai||!text.value.trim())return
+  awaitVoice=false
+  if(!available())scan()
+  if(!available()||play.disabled)return
+  pack.lock(true)
+  if(mode.value==='ai'){
+   play.hidden=true;pause.hidden=stop.hidden=false;mode.disabled=aiVoice.disabled=true
+   try{
+    ai=playAI77(text.value,aiVoice.value,rate,(msg,hold)=>{
+     info.textContent=msg
+     pause.textContent=hold?'Tiếp tục':'Tạm dừng'
+     pause.setAttribute('aria-label',pause.textContent)
+    },cancel)
+   }catch(e){cancel(e.message)}
+   return
+  }
+  parts=speechParts76(text.value,mode.value);index=0;offset=0;paused=false
+  play.hidden=true;pause.hidden=stop.hidden=false;mode.disabled=menus.vi.disabled=menus.en.disabled=true
+  if(synth.paused)synth.resume()
+  next()
+ }
+ function toggle(){
+  if(ai)return ai.toggle()
+  if(!current)return
+  paused=!paused
+  if(paused)synth.pause();else synth.resume()
+  if(current)progress()
+ }
+ function dispose(){
+  if(done)return
+  done=true;cancel();pack.dispose();observer.disconnect()
+  synth?.removeEventListener('voiceschanged',scan)
+  $('dialog').removeEventListener('close',closed)
+  window.removeEventListener('pagehide',dispose)
+  if(releaseVoice73===dispose)releaseVoice73=null
+ }
+ function closed(){if(!$('dialog').open)dispose()}
+ const observer=new MutationObserver(()=>{if(!valid())dispose()})
+ observer.observe($('dialogContent'),{childList:true})
+ observer.observe($('dialog'),{attributes:true,attributeFilter:['open']})
+ releaseVoice73=dispose
+ $('dialog').addEventListener('close',closed)
+ window.addEventListener('pagehide',dispose)
+ synth?.addEventListener('voiceschanged',scan)
+ mode.onchange=()=>{prefs.mode76=mode.value;savePref();scan()}
+ for(const l of ['vi','en'])menus[l].onchange=()=>{prefs[key(l)]=voices[l][menus[l].selectedIndex]?.voiceURI;savePref()}
+ rate.onchange=()=>{prefs.rate73=Number(rate.value);savePref();if(ai)ai.speed();if(current)progress()}
+ text.addEventListener('input',()=>cancel('Bấm Đọc thành tiếng để nghe nội dung đã sửa.'))
+ if(fromImage){
+  const label=el('label'),auto=el('input')
+  auto.type='checkbox';auto.checked=!!prefs.autoImage73
+  auto.onchange=()=>{awaitVoice=false;prefs.autoImage73=auto.checked;savePref()}
+  label.append(auto,' Tự đọc sau khi nhận dạng ảnh');panel.prepend(label)
+ }
+ scan()
+ return ()=>{if(valid()){awaitVoice=fromImage&&!!prefs.autoImage73;scan()}}
+}
 function reader49(){
  const n=note(),box=showDialog('Đọc tài liệu'),progress=canvas.scrollTop/Math.max(1,canvas.scrollHeight-canvas.clientHeight)
  box.append(el('p','',canvas.scrollHeight<=canvas.clientHeight?'Đã hiển thị toàn bộ nội dung':'Đã đọc '+Math.round(progress*100)+'%'))
@@ -254,14 +490,7 @@ function reader49(){
  action(box,'Đánh dấu vị trí này',()=>{prefs.bookmarks49??={};prefs.bookmarks49[n.id]=canvas.scrollTop;savePref();closeDialog();toast('Đã đánh dấu')})
  if(prefs.bookmarks49?.[n.id]!=null)action(box,'Đến vị trí đã đánh dấu',()=>{closeDialog();canvas.scrollTop=prefs.bookmarks49[n.id]})
  action(box,'Mục lục',outline)
- if(window.speechSynthesis){
-  action(box,'Đọc thành tiếng',()=>{
-   speech49();const u=new SpeechSynthesisUtterance([n.title,readable49(n.body)].join('. '));u.lang='vi-VN'
-   const voice=speechSynthesis.getVoices().find(v=>v.lang.startsWith('vi')&&v.localService)
-   if(!voice){toast('Thiết bị chưa có giọng đọc tiếng Việt ngoại tuyến.');return}
-   u.voice=voice;speechSynthesis.speak(u);closeDialog();$('stop49').hidden=false;u.onend=u.onerror=()=>$('stop49').hidden=true
-  })
- }
+ action(box,'Đọc thành tiếng',()=>listen73())
 }
 function markdown49(n){
  const root=el('div');root.innerHTML=cleanHTML(n.body)

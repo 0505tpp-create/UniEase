@@ -653,24 +653,76 @@ pin49.subscribe(() => {
 })
 let indexing7 = false,
   stop7 = false
-async function ocr7(src) {
-  if (!window.Tesseract)
-    await new Promise((ok, no) => {
-      const s = el('script')
-      s.src = new URL('tesseract.min.js', asset7)
-      s.onload = ok
-      s.onerror = no
-      document.head.append(s)
-    })
-  const worker = await Tesseract.createWorker('vie', 1, {
-    workerPath: new URL('worker.min.js', asset7).href,
-    corePath: new URL('tesseract-core-lstm.wasm.js', asset7).href,
-    langPath: asset7.href.slice(0, -1),
-    cacheMethod: 'none',
-    workerBlobURL: false,
+const loads75=new Map(), failed75=new Set()
+async function load75(file,code){
+  if(window.ocrData75?.[code])return
+  if(loads75.has(file))return loads75.get(file)
+  const task=new Promise((ok,no)=>{
+    const script=el('script'),url=new URL(file,asset7)
+    function finish(){
+      clearTimeout(timer);script.remove()
+      if(window.ocrData75?.[code])ok()
+      else no(new Error('Không tải được book/vendor/'+file+'. '+(navigator.onLine?'Kiểm tra tệp đã đăng lên trang và bấm Thử lại.':'Hãy kết nối mạng để tải tệp còn thiếu.')))
+    }
+    const timer=setTimeout(finish,45000)
+    script.onload=script.onerror=finish
+    if(failed75.has(file))url.searchParams.set("retry75",Date.now())
+    script.src=url.href;document.head.append(script)
   })
+  loads75.set(file,task)
+  try{await task;failed75.delete(file)}catch(err){failed75.add(file);throw err}finally{loads75.delete(file)}
+}
+function bytes75(code){
+  const str=atob(window.ocrData75[code]),bytes=new Uint8Array(str.length)
+  for(let i=0;i<str.length;i++)bytes[i]=str.charCodeAt(i)
+  return {code,data:bytes}
+}
+async function worker74(lang='vie+eng',report=()=>{}){
+  if(!window.Worker||!window.WebAssembly)throw Error('Trình duyệt thiếu Worker hoặc WebAssembly. Hãy mở Sổ Tay bằng Safari hoặc Chrome phiên bản mới.')
+  report('Đang tải bộ nhận dạng tiếng Việt…')
+  await load75('engine75.js','vie')
+  let warning=''
+  if(lang.includes('eng')){
+    report('Đang tải dữ liệu tiếng Anh…')
+    try{await load75('english75.js','eng')}
+    catch(e){
+      if(lang==='eng')throw e
+      warning='Đang dùng tiếng Việt vì chưa tải được english75.js. '
+      lang='vie'
+    }
+  }
+  async function start(codes,blob){
+    const path=blob?URL.createObjectURL(new Blob(['(',ocrThread75.toString(),')()'],{type:'text/javascript'})):new URL('engine75.js',asset7).href
+    let timer,late=false
+    try{
+      const init=Tesseract.createWorker(codes.split('+').map(bytes75),1,{
+        workerPath:path,workerBlobURL:false,cacheMethod:'none',errorHandler:()=>{},
+        corePath:new URL('engine75.js',asset7).href,langPath:asset7.href.slice(0,-1)
+      })
+      const limit=new Promise((_,fail)=>{timer=setTimeout(()=>{late=true;fail(Error('Hết thời gian khởi động'))},25000)})
+      init.then(w=>{if(late)w.terminate()},()=>{})
+      return await Promise.race([init,limit])
+    }finally{clearTimeout(timer);if(blob)URL.revokeObjectURL(path)}
+  }
+  report('Đang khởi động bộ nhận dạng…')
+  let worker
+  try{worker=await start(lang,true)}
+  catch(first){
+    try{worker=await start(lang,false)}
+    catch(second){
+      if(lang==='vie+eng'){
+        try{worker=await start('vie',true);warning='Chỉ khởi động được tiếng Việt. '}catch{}
+      }
+      if(!worker)throw Error('Không khởi động được OCR. '+String(first?.message||first).slice(0,100)+' · '+String(second?.message||second).slice(0,100)+'. Thử mở Sổ Tay ở tab riêng rồi quét lại.')
+    }
+  }
+  worker.warning75=warning
+  return worker
+}
+async function ocr7(src){
+  const worker=await worker74()
   try {
-    return (await worker.recognize(src)).data.text.trim()
+    return (await worker.recognize(src,{rotateAuto:true})).data.text.trim()
   } finally {
     await worker.terminate()
   }
@@ -707,12 +759,13 @@ async function indexFiles7(ids, status) {
             isEvalSupported: false,
           }).promise
           try {
-            for (let i = 1; i <= doc.numPages && !stop7; i++)
-              text +=
-                ' ' +
-                (await (await doc.getPage(i)).getTextContent()).items
-                  .map((x) => x.str)
-                  .join(' ')
+            for (let i=1;i<=doc.numPages&&!stop7;i++){
+              const page=await doc.getPage(i)
+              let raw=(await page.getTextContent()).items.map(x=>x.str).join(' ').trim()
+              if(!raw&&!stop7) raw=await ocr7(await raster74(page))
+              text+=' '+raw
+              page.cleanup()
+            }
           } finally {
             await doc.destroy()
           }
@@ -1298,3 +1351,57 @@ function findCommand7(b) {
       b.querySelector('.grid6:not([hidden]) button:not([hidden])')?.click()
   }
 }
+
+// Only reveal the insertion point on input or a resize. Scrolling by hand
+// must never snap a long note back to the cursor.
+;(() => {
+  let frame = 0
+  function reveal() {
+    frame = 0
+    const editor = document.activeElement
+    if (editor !== page47 && editor !== $('sideBody') && editor !== $('noteTitle') && editor !== $('sideTitle')) return
+    const area = editor === page47 || editor === $('noteTitle') ? canvas : sideScroll
+    let rect
+    if (editor.tagName === 'INPUT') rect = editor.getBoundingClientRect()
+    else {
+      const selection = getSelection()
+      if (!selection.rangeCount || !selection.isCollapsed || !editor.contains(selection.anchorNode)) return
+      const range = selection.getRangeAt(0)
+      rect = range.getBoundingClientRect()
+      if (!rect.height) {
+        const node = range.startContainer
+        const line = node.nodeType === 1 ? node : node.parentElement
+        if (!line || line.clientHeight > area.clientHeight) return
+        rect = line.getBoundingClientRect()
+      }
+    }
+    const box = area.getBoundingClientRect()
+    const gap = Math.max(0, Math.min(12,(box.height - rect.height) / 2))
+    if (rect.bottom > box.bottom - gap) area.scrollTop += rect.bottom - box.bottom + gap
+    else if (rect.top < box.top + gap) area.scrollTop -= box.top + gap - rect.top
+  }
+  function schedule() { if (!frame) frame = requestAnimationFrame(reveal) }
+  for (const x of [page47, $('sideBody'), $('noteTitle'), $('sideTitle')]) {
+    x.addEventListener('input', schedule)
+    x.addEventListener('compositionend', schedule)
+  }
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(schedule)
+    observer.observe(canvas)
+    observer.observe(sideScroll)
+  } else window.addEventListener('resize', schedule)
+  if (window === window.top && window.visualViewport) {
+    const vv = window.visualViewport
+    function align() {
+      const fit = Math.abs(vv.scale - 1) < .02 && vv.height > 0 && (vv.offsetTop > 0 || vv.height < innerHeight - 1)
+      const style = $('app').style
+      style.height = fit ? Math.floor(vv.height)+'px' : ''
+      style.position = fit ? 'fixed' : ''
+      style.top = fit ? Math.max(0,vv.offsetTop)+'px' : ''
+      style.width = fit ? '100%' : ''
+    }
+    vv.addEventListener('resize', align)
+    vv.addEventListener('scroll', align)
+    align()
+  }
+})()

@@ -152,3 +152,42 @@ window.bridge6.details7=id=>Guide.active('w'+id).map(g=>{
  viewer.addEventListener('close',()=>{if(!viewer.open)bubble.hidden=true})
  new MutationObserver(()=>{if(bookShell.open)bubble.hidden=true}).observe(bookShell,{attributes:true,attributeFilter:['open']})
 })()
+
+// The keyboard can pan the visual viewport without resizing the layout viewport.
+// Resize the notebook host, since a child iframe cannot see that offset itself.
+;(() => {
+ const vv = window.visualViewport
+ if (!vv) return
+ const css = document.createElement('style')
+ css.textContent = `
+ #bookShell[open][data-fit72] {
+   position:fixed!important;top:var(--book-top72)!important;bottom:auto!important;
+   margin-block:0!important;min-height:0!important;max-height:var(--book-h72)!important;
+   height:var(--book-h72)!important;overflow:clip
+ }
+ #bookShell[open][data-fit72].float6 {left:0!important;right:auto!important;width:100%!important;max-width:100%!important}
+ #bookShell[open][data-short72]>.row{padding-block:0}
+ #bookShell[open][data-short72]>.row button{min-height:32px;padding-block:2px}
+ #bookShell[open][data-tiny72]>.row{display:none}
+ `
+ document.head.append(css)
+ let frame = 0
+ function align(){
+   frame = 0
+   const h = Math.floor(vv.height)
+   const top = Math.max(0,Math.round(vv.offsetTop))
+   const fit = bookShell.open && Math.abs(vv.scale - 1)<.02 && h>0 &&
+     (top>0 || h<window.innerHeight-1)
+   if(fit){
+     bookShell.style.setProperty('--book-top72',top+'px')
+     bookShell.style.setProperty('--book-h72',h+'px')
+   }
+   bookShell.toggleAttribute('data-fit72',fit)
+   bookShell.toggleAttribute('data-short72',bookShell.open && h<440)
+   bookShell.toggleAttribute('data-tiny72',bookShell.open && h<225 && fit)
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(align)}
+ for(const event of ['resize','scroll'])vv.addEventListener(event,schedule,{passive:true})
+ window.addEventListener('resize',schedule)
+ new MutationObserver(schedule).observe(bookShell,{attributes:true,attributeFilter:['open','class']})
+})()

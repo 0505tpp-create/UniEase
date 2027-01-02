@@ -1,5 +1,7 @@
+UniEase 7.5 packages the Vietnamese model and worker/core with Tesseract.js in engine75.js, and the English model in english75.js. Initialization uses language codes for embedded datasets. Modified worker startup error handling releases failed workers and rejects initialization. Original components and terms follow.
 ts-fsrs 5.2.0 · Open Spaced Repetition · MIT (FSRS-LICENSE.txt)
 Tesseract.js 5.1.1 and tesseract.js-core 5.1.1 · Apache-2.0 (LICENSE.md and Tesseract-core-LICENSE.txt)
+English model eng.traineddata.gz from @tesseract.js-data/eng 1.0.0 (4.0.0_best_int), naptha/tessdata. Same license and attribution as Vietnamese below.
 Vietnamese language model vie.traineddata.gz from @tesseract.js-data/vie 1.0.0 (4.0.0_best_int), naptha/tessdata. Tesseract language data is distributed under Apache-2.0. Package attribution below.
 MIT License
 

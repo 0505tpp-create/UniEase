@@ -118,7 +118,7 @@ function bubble6(){
  preserveSelection()
  const r=selectionRange.getBoundingClientRect()
  if(!r.width||r.bottom<0||r.top>innerHeight){bar6.hidden=true;return}
- const items=[['Ngăn tạm',()=>collect6()]]
+ const selected73=s.toString();const items=[['Nghe',()=>listen73(selected73)],['Ngăn tạm',()=>collect6()]]
  if(canEdit())items.unshift(['B',()=>format('bold')],['I',()=>format('italic')],['Tô màu',inkMenu],['Che',()=>wrap6('cloze')],['Ghim',()=>wrap6('bookmark')],['Thẻ',makeCard])
  if(canEdit())items.push(['Sao kiểu',markStyle6],...(style6?[['Dán kiểu',()=>{const x=el('span','',selectionRange.toString());Object.assign(x.style,style6);insertRich(x.outerHTML)}]]:[]),['2 cột',()=>wrap6('columns')],['3 cột',()=>wrap6('three')],['Điền khuyết',cloze7])
  bar6.replaceChildren(...items.map(([name,fn])=>cmd(name,()=>{bar6.hidden=true;fn()})))
